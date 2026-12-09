@@ -2,8 +2,10 @@
 the CPU: server in a thread, fake actors on duplex Pipes."""
 
 import multiprocessing as mp
+import sys
 import threading
 import time
+import traceback
 
 import numpy as np
 import pytest
@@ -56,7 +58,10 @@ class Harness:
             except (EOFError, OSError):
                 break
             self.thread.join(0.01)
-        assert not self.thread.is_alive()
+        if self.thread.is_alive():
+            frame = sys._current_frames().get(self.thread.ident)
+            where = "".join(traceback.format_stack(frame)) if frame else "(no frame)"
+            pytest.fail(f"server thread still running 5 s after kill; it is at:\n{where}")
 
 
 def items_for(models, n, seed):
