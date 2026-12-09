@@ -56,12 +56,15 @@ class Harness:
                 if self.ctrl.poll(0.05):
                     self.ctrl.recv()
             except (EOFError, OSError):
+                # the server closed its end while the thread is still exiting:
+                # wait for the thread, not only for the pipe
+                self.thread.join(max(0.0, deadline - time.monotonic()))
                 break
             self.thread.join(0.01)
         if self.thread.is_alive():
             frame = sys._current_frames().get(self.thread.ident)
             where = "".join(traceback.format_stack(frame)) if frame else "(no frame)"
-            pytest.fail(f"server thread still running 5 s after kill; it is at:\n{where}")
+            pytest.fail(f"server thread still running after kill; it is at:\n{where}")
 
 
 def items_for(models, n, seed):
