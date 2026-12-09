@@ -40,7 +40,7 @@ WEIGHTS_FILE = "model.safetensors"
 KINDS = ("run", "bot", "external")
 
 # the folder that holds the checkout; parents of this file: core, bgrl (package),
-# bgrl (checkout), that folder
+# the checkout (any name), that folder
 _MMD = Path(__file__).resolve().parents[3]
 
 

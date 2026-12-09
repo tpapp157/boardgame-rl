@@ -8,6 +8,7 @@ from pathlib import Path
 
 import pytest
 
+import bgrl.core.resolve as resolve_module
 from bgrl.core.errors import ConfigError
 from bgrl.core.resolve import list_checkpoints, read_latest, resolve, runs_root
 
@@ -75,8 +76,9 @@ def test_runs_root_precedence(tmp_path, monkeypatch):
     assert runs_root(tmp_path / "cli") == tmp_path / "cli"
     assert runs_root() == tmp_path / "env"
     monkeypatch.delenv("BGRL_RUNS")
-    r = runs_root()
-    assert r.name == "runs" and (r.parent / "bgrl" / "bgrl" / "core" / "resolve.py").is_file()
+    # runs/ beside the checkout, whatever the checkout folder is called
+    checkout = Path(resolve_module.__file__).resolve().parents[2]
+    assert runs_root() == checkout.parent / "runs"
 
 
 def test_resolve_torch_free():
