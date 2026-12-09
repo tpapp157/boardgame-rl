@@ -1,0 +1,41 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Awaiting",
+ "type": "object",
+ "properties": {
+  "kind": {
+   "type": "string",
+   "enum": [
+    "external",
+    "agent",
+    "over",
+    "crashed"
+   ]
+  },
+  "seats": {
+   "type": "array",
+   "items": {
+    "type": "integer"
+   }
+  },
+  "thinking": {
+   "type": "boolean"
+  },
+  "simultaneous": {
+   "type": "array",
+   "items": {
+    "type": "integer"
+   }
+  },
+  "submitted": {
+   "type": "array",
+   "items": {
+    "type": "integer"
+   }
+  }
+ },
+ "required": [
+  "kind"
+ ],
+ "additionalProperties": false
+}

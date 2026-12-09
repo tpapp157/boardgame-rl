@@ -1,0 +1,18 @@
+{
+ "clocks": {
+  "cycle": 3,
+  "epoch": 4,
+  "step": 8000
+ },
+ "config_segment": 0,
+ "created": "2026-11-30T10:00:00+00:00",
+ "framework_version": "0.3.0",
+ "game": "sidegame.game:GAME",
+ "parent": null,
+ "run_id": "asym_a",
+ "step": 8000,
+ "streams": [
+  "win"
+ ],
+ "weights_hash": "0000000000000000000000000000000000000000000000000000000000000004"
+}

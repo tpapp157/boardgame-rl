@@ -1,0 +1,23 @@
+<GAME> -- SOURCES AND EXTRACTION LOG
+================================================================================
+<date>. Precedence when sources disagree: <e.g. FAQ > living rules > rulebook>.
+
+1. MATERIALS (source/)
+================================================================================
+# One row per file or link. Kind: rulebook | reference | faq | aid | scenario
+# | strategy | image | digital | link. Text: real text / image-only / mixed.
+  File / link                     Kind       Version / date   Text
+  <Game>_Rulebook.pdf             rulebook   <v, date>        real text
+  board_top.jpg                   image      -                -
+  <url>                           link       -                -
+
+2. EXTRACTION
+================================================================================
+# Tool and output per source; anything lost or garbled and how it was fixed.
+  <file> -> <file>_raw.txt   PyMuPDF get_text(); pages <n-m> image-only,
+                             read visually (marked [VISUAL] in RULES.txt)
+  <file> page <n> image xref <x> -> data_transcription/<name>.png
+
+3. MISSING / WANTED
+================================================================================
+  * <material not available and what it would resolve>

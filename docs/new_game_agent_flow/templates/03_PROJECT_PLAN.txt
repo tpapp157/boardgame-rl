@@ -1,0 +1,113 @@
+<GAME> ON BGRL -- HIGH-LEVEL PROJECT PLAN
+================================================================================
+Version <n>, <date>. Task prefix: <P>. Status: <planning | ...>.
+# v2+: "v<n-1> kept as <P>_PROJECT_PLAN_v<n-1>.txt. Folds in reviews
+# reviews/REVIEW_*.txt; citations (A3), (B6) point to their findings."
+
+Purpose: give a reviewer enough of the game, the design and the risks to
+judge the approach without reading the rulebook; be the basis for the
+detailed docs and task list. Decisions D<n> are PROPOSALS with a recommended
+default; work may proceed on a default until the owner overrides it.
+# Mark a section N/A (one line why) rather than deleting it.
+
+0. CHANGES IN v<n> / REVIEW DISPOSITION          (v2+; template 05)
+================================================================================
+
+SOURCES AND READ ALSO
+================================================================================
+  ../source/..., ../data_transcription/..., docs/RULES.txt
+  bgrl version; bgrl docs and code read; bundled games used as examples;
+  related bgrl issues / discussions (links).
+
+1. GOAL AND SCOPE
+================================================================================
+  In scope / out of scope (expansions, variants, player counts).
+  The owner's goal (a strong agent, a sparring partner, a research
+  question) and budget (hardware, time).
+
+2. THE GAME IN BRIEF (implementer's summary; RULES.txt is authoritative)
+================================================================================
+2.1 Components   2.2 Flow of a turn / round   2.3 Actions   2.4 Scoring, end
+
+3. WHAT IS NEW FOR BGRL (and how well it fits)
+================================================================================
+# Each new trait (geometry, player count, hidden info, chance, action kinds,
+# horizon, card text, ...) -> existing bgrl support (doc/file) | gap.
+
+4. KEY DECISIONS (proposals; the owner may override)
+================================================================================
+D1  <title>
+    Options: (a) ... (b) ...
+    Default: (a). Why: <...>. [Q<n> if an owner question is still open]
+# Typical: variant/scope, first-phase variant, board representation, action
+# decomposition, hidden-info model, chance, outcome/value streams,
+# shaping, model/trunk, bgrl version pin.
+
+5. PACKAGE LAYOUT (target)
+================================================================================
+
+6. DATA (what is transcribed, form in the package, invariant tests)
+================================================================================
+
+7. RULES ENGINE DESIGN
+================================================================================
+7.1 State   7.2 Phases / decision frames   7.3 Hidden information
+7.4 Chance  7.5 Bounds (max decisions, termination argument)
+7.6 House-rule register
+    H1  G<n>/R<n>: <ruling>. Spec key: <key or none>. Source: <owner|review>
+7.7 Engine tests (-> RULES_COMPLIANCE.txt)
+
+8. ACTION SPACE
+================================================================================
+# Heads, cells, masks, multi-step decompositions; estimated decisions/game.
+
+9. ENCODER AND MODEL
+================================================================================
+
+10. BOTS AND EVALUATION
+================================================================================
+# Scripted bots (random, greedy, heuristic), eval specs, exit tournament.
+
+11. TRAINING PLAN
+================================================================================
+# Stages S1..Sn: variant, players, opponents, shaping (and when it anneals
+# to 0), the gate to move on, compute estimate.
+  Runs are started with `bgrl-run --run-file runs/<p>_v1.json --cycles N`
+  (bgrl docs/running.md, "Run files").
+  Starting point for the run file's "set" (bgrl docs/running.md, "Rows per
+  game"):
+    "learner.cap_unit": "seat",
+    "learner.cap": 64,
+    "selfplay.min_games": 5000
+  # cap: near the decisions one seat makes in a game (sec 8), at most ~256.
+  # Trade-off: 'seat' keeps more rows of each game, but self-play stops at a
+  # row quota, so a round then has FEWER games and fewer independent
+  # outcomes. min_games is the floor that prevents this; a higher floor costs
+  # self-play time, and its extra rows are only trained on if
+  # steps_per_epoch * batch_size covers them. Set it from the compute
+  # estimate, and check the
+  # "epoch draw" line (games, discarded rows) in the first cycle reports.
+
+12. TRAPS AND DIAGNOSTICS
+================================================================================
+  T1  <degenerate behaviour>. Signal: <metric>. Mitigation: <...>
+
+13. INTERACTIVE PLAY AND RENDERING
+================================================================================
+
+14. RISKS
+================================================================================
+
+15. TASKS (high level; the detailed list goes in <P>_NN_TASKS.txt)
+================================================================================
+# Phases and their exit artefact (something trainable or testable).
+
+16. SIZE ESTIMATE
+================================================================================
+
+17. OPEN ITEMS AND OWNER QUESTIONS
+================================================================================
+  Q1  <question>. Default: <...>. Blocks: <task | nothing>.
+
+18. NEXT STEPS
+================================================================================

@@ -1,0 +1,23 @@
+<GAME> -- PROGRESS LOG
+================================================================================
+Append-only session log, newest entry last. Refresh CURRENT STATUS at the end
+of every session.
+
+CURRENT STATUS (<date>)
+  Done: <task ids>   In progress: <id (agent)>   Blocked: <id: reason>
+  Training: <run id, checkpoint, latest eval numbers>
+  Tests: <n passed (suite, device, time)>
+  Next: <the next unblocked tasks / owner decisions>
+  Open owner questions: <Q ids or none>
+  Standing owner decisions: <date: decision>
+
+
+--------------------------------------------------------------------------------
+<date>  <P>-nn <title> (<agent>)
+--------------------------------------------------------------------------------
+  Changed: <files, what>
+  Decisions: <made in-session, with reason; owner overrides>
+  Findings: <what is worth remembering>
+  Tests: <counts>
+  Feedback: <BGRL_FEEDBACK entries added / changed>
+  Open issues: <...>

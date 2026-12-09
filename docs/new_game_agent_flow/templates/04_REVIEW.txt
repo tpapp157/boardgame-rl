@@ -1,0 +1,46 @@
+<GAME> -- REVIEW <letter>: <ROLE>
+================================================================================
+Reviewer:  <role and focus>
+Date:      <date>
+Reviewed:  docs/<P>_PROJECT_PLAN.txt, version <n>
+Read:      <every file read, with sections; bgrl code paths checked>
+Method:    read-only; no code written or run unless stated.
+Severity:  HIGH = wrong rules / wrong learning signal / forces rework if not
+           fixed before the named task; MED = measurable time, throughput
+           or a conformance failure; LOW = friction, docs, polish.
+
+1. EXECUTIVE SUMMARY
+================================================================================
+Verdict: <READY | READY AFTER FIXES | NEEDS ANOTHER PASS>, one paragraph.
+Top 5: <id severity one line> x5
+
+2. FINDINGS (ranked, most severe first)
+================================================================================
+<L>1  <SEVERITY>  <title>
+--------------------------------------------------------------------------------
+Plan ref:  <D<n>, sec n.n, H<n>>
+Problem:   <what is wrong or missing>
+Evidence:  <rule [Rnn] / FAQ / file:line / estimate (marked as such)>
+Fix:       <concrete change to the plan>
+Cost if ignored: <...>
+
+3. GAPS (missing rules, cases, data, tasks)
+================================================================================
+  G<L>1  <what the plan does not cover>; proposed house rule / task.
+
+4. TRAPS AND RISKS (learning reviewers: degenerate optima + their signal)
+================================================================================
+
+5. POSITIVES (what the plan gets right -- keep these)
+================================================================================
+
+6. BGRL FRAMEWORK NOTES (for BGRL_FEEDBACK.txt)
+================================================================================
+# Only what bgrl itself should change or keep, and what matters to other games
+# too (guide, phase 7, "What belongs in the feedback"). Problems of this game,
+# its rulebook or its plan go in sections 2-4. "None" is a fine answer.
+  <gap or strength in bgrl, which games it affects, file:line,
+   VERIFIED|SUSPECTED>
+
+7. QUESTIONS FOR THE OWNER
+================================================================================

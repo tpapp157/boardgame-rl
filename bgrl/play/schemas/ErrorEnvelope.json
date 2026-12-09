@@ -1,0 +1,41 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "ErrorEnvelope",
+ "type": "object",
+ "properties": {
+  "error": {
+   "type": "object",
+   "properties": {
+    "code": {
+     "type": "string",
+     "enum": [
+      "bad_request",
+      "unauthorized",
+      "not_found",
+      "stale_version",
+      "not_awaited",
+      "illegal_move",
+      "ambiguous_move",
+      "engine_error"
+     ]
+    },
+    "message": {
+     "type": "string"
+    },
+    "details": {
+     "type": "object"
+    }
+   },
+   "required": [
+    "code",
+    "message",
+    "details"
+   ],
+   "additionalProperties": false
+  }
+ },
+ "required": [
+  "error"
+ ],
+ "additionalProperties": false
+}

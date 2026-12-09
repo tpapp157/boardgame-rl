@@ -1,0 +1,487 @@
+{
+ "data": [
+  {
+   "customdata": [
+    [
+     "+210",
+     "[+190, +232]",
+     "65"
+    ],
+    [
+     "+236",
+     "[+216, +258]",
+     "66"
+    ],
+    [
+     "+198",
+     "[+178, +220]",
+     "67"
+    ],
+    [
+     "+251",
+     "[+231, +273]",
+     "68"
+    ],
+    [
+     "+244",
+     "[+224, +266]",
+     "69"
+    ],
+    [
+     "\u2013",
+     "",
+     "70"
+    ],
+    [
+     "+262",
+     "[+242, +284]",
+     "71"
+    ]
+   ],
+   "error_y": {
+    "array": [
+     22.0,
+     22.0,
+     22.0,
+     22.0,
+     22.0,
+     null,
+     22.0
+    ],
+    "arrayminus": [
+     20.0,
+     20.0,
+     20.0,
+     20.0,
+     20.0,
+     null,
+     20.0
+    ],
+    "color": "#257de0",
+    "symmetric": false,
+    "thickness": 1,
+    "type": "data",
+    "width": 0
+   },
+   "hovertemplate": "<b>%{fullData.name}</b><br>Elo: %{customdata[0]}<br>95% CI: %{customdata[1]}<br>cycle: %{customdata[2]}<extra></extra>",
+   "legendgroup": "hx_ts_mixaug",
+   "marker": {
+    "color": "#257de0",
+    "line": {
+     "color": "#ffffff",
+     "width": 2
+    },
+    "size": 8
+   },
+   "meta": {
+    "no_smooth": true,
+    "role": "dots",
+    "run": "hx_ts_mixaug"
+   },
+   "mode": "markers",
+   "name": "hx_ts_mixaug",
+   "showlegend": false,
+   "type": "scatter",
+   "x": [
+    130000,
+    132000,
+    134000,
+    136000,
+    138000,
+    140000,
+    142000
+   ],
+   "y": [
+    210.0,
+    236.0,
+    198.0,
+    251.0,
+    244.0,
+    null,
+    262.0
+   ]
+  },
+  {
+   "hoverinfo": "skip",
+   "legendgroup": "hx_ts_mixaug",
+   "line": {
+    "color": "#257de0",
+    "width": 0
+   },
+   "meta": {
+    "no_smooth": true,
+    "role": "band",
+    "run": "hx_ts_mixaug"
+   },
+   "mode": "lines",
+   "showlegend": false,
+   "type": "scatter",
+   "x": [
+    130000,
+    132000,
+    134000,
+    136000,
+    138000,
+    140000,
+    142000
+   ],
+   "y": [
+    210.0,
+    229.5,
+    223.0,
+    239.75,
+    244.0,
+    245.75,
+    253.75
+   ]
+  },
+  {
+   "fill": "tonexty",
+   "fillcolor": "rgba(37,125,224,0.1)",
+   "hoverinfo": "skip",
+   "legendgroup": "hx_ts_mixaug",
+   "line": {
+    "color": "#257de0",
+    "width": 0
+   },
+   "meta": {
+    "no_smooth": true,
+    "role": "band",
+    "run": "hx_ts_mixaug"
+   },
+   "mode": "lines",
+   "showlegend": false,
+   "type": "scatter",
+   "x": [
+    130000,
+    132000,
+    134000,
+    136000,
+    138000,
+    140000,
+    142000
+   ],
+   "y": [
+    210.0,
+    216.5,
+    204.0,
+    207.0,
+    210.0,
+    226.5,
+    232.5
+   ]
+  },
+  {
+   "hoverinfo": "skip",
+   "legendgroup": "hx_ts_mixaug",
+   "line": {
+    "color": "#257de0",
+    "width": 2
+   },
+   "meta": {
+    "no_smooth": true,
+    "role": "median",
+    "run": "hx_ts_mixaug"
+   },
+   "mode": "lines",
+   "name": "hx_ts_mixaug (median of 5)",
+   "showlegend": false,
+   "type": "scatter",
+   "x": [
+    130000,
+    132000,
+    134000,
+    136000,
+    138000,
+    140000,
+    142000
+   ],
+   "y": [
+    210.0,
+    223.0,
+    210.0,
+    223.0,
+    236.0,
+    240.0,
+    247.5
+   ]
+  },
+  {
+   "legendgroup": "hx_ts_3p",
+   "line": {
+    "color": "#c8c8c8",
+    "shape": "linear",
+    "width": 1
+   },
+   "meta": {
+    "no_smooth": false,
+    "role": "series",
+    "run": "hx_ts_3p"
+   },
+   "mode": "lines",
+   "name": "hx_ts_3p",
+   "showlegend": false,
+   "type": "scatter",
+   "x": [
+    120000.0,
+    125000.0,
+    130000.0
+   ],
+   "y": [
+    150.0,
+    190.0,
+    205.0
+   ]
+  }
+ ],
+ "layout": {
+  "annotations": [
+   {
+    "align": "left",
+    "arrowcolor": "#c2c2c2",
+    "arrowhead": 0,
+    "arrowwidth": 1,
+    "ax": 14,
+    "axref": "pixel",
+    "ay": 262.0,
+    "ayref": "y",
+    "font": {
+     "color": "#666666",
+     "size": 13
+    },
+    "name": "end-label",
+    "showarrow": true,
+    "text": "hx_ts_mixaug",
+    "x": 1,
+    "xanchor": "left",
+    "xref": "paper",
+    "y": 262.0,
+    "yanchor": "middle",
+    "yref": "y"
+   }
+  ],
+  "hovermode": "x unified",
+  "margin": {
+   "r": 108
+  },
+  "shapes": [],
+  "showlegend": false,
+  "template": {
+   "layout": {
+    "colorscale": {
+     "diverging": [
+      [
+       0.0,
+       "#0f4a96"
+      ],
+      [
+       0.125,
+       "#2370cd"
+      ],
+      [
+       0.25,
+       "#6aabf1"
+      ],
+      [
+       0.375,
+       "#b6d5f8"
+      ],
+      [
+       0.5,
+       "#efefef"
+      ],
+      [
+       0.625,
+       "#fbd0b9"
+      ],
+      [
+       0.75,
+       "#f59a6b"
+      ],
+      [
+       0.875,
+       "#d3581a"
+      ],
+      [
+       1.0,
+       "#8f3a0c"
+      ]
+     ],
+     "sequential": [
+      [
+       0.0,
+       "#cce3fd"
+      ],
+      [
+       0.1667,
+       "#9dc8f7"
+      ],
+      [
+       0.3333,
+       "#6aabf1"
+      ],
+      [
+       0.5,
+       "#338ced"
+      ],
+      [
+       0.6667,
+       "#2370cd"
+      ],
+      [
+       0.8333,
+       "#1757ac"
+      ],
+      [
+       1.0,
+       "#0e3d7e"
+      ]
+     ]
+    },
+    "colorway": [
+     "#257de0",
+     "#8c5a2b",
+     "#00857a",
+     "#7b2f9e"
+    ],
+    "font": {
+     "color": "#191919",
+     "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
+     "size": 14
+    },
+    "hoverlabel": {
+     "bgcolor": "#ffffff",
+     "bordercolor": "#c2c2c2",
+     "font": {
+      "color": "#191919",
+      "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "size": 14
+     }
+    },
+    "hovermode": "closest",
+    "legend": {
+     "bgcolor": "rgba(0,0,0,0)",
+     "font": {
+      "color": "#666666"
+     },
+     "orientation": "h",
+     "x": 1,
+     "xanchor": "right",
+     "y": 1.02,
+     "yanchor": "bottom"
+    },
+    "margin": {
+     "b": 48,
+     "l": 56,
+     "r": 24,
+     "t": 40
+    },
+    "paper_bgcolor": "#ffffff",
+    "plot_bgcolor": "#ffffff",
+    "title": {
+     "font": {
+      "color": "#191919",
+      "size": 16
+     },
+     "x": 0,
+     "xanchor": "left"
+    },
+    "xaxis": {
+     "automargin": true,
+     "gridcolor": "#e7e7e7",
+     "gridwidth": 1,
+     "linecolor": "#c2c2c2",
+     "linewidth": 1,
+     "showline": true,
+     "showspikes": true,
+     "spikecolor": "#666666",
+     "spikedash": "solid",
+     "spikemode": "across",
+     "spikesnap": "cursor",
+     "spikethickness": 1,
+     "tickcolor": "#c2c2c2",
+     "tickfont": {
+      "color": "#666666",
+      "size": 13
+     },
+     "ticklen": 4,
+     "ticks": "outside",
+     "title": {
+      "font": {
+       "color": "#666666",
+       "size": 14
+      }
+     },
+     "zeroline": false
+    },
+    "yaxis": {
+     "automargin": true,
+     "gridcolor": "#e7e7e7",
+     "gridwidth": 1,
+     "linecolor": "#c2c2c2",
+     "linewidth": 1,
+     "showline": true,
+     "tickcolor": "#c2c2c2",
+     "tickfont": {
+      "color": "#666666",
+      "size": 13
+     },
+     "ticklen": 4,
+     "ticks": "outside",
+     "title": {
+      "font": {
+       "color": "#666666",
+       "size": 14
+      }
+     },
+     "zeroline": false
+    }
+   }
+  },
+  "title": {
+   "text": "Strength (refit)"
+  },
+  "uirevision": "strength",
+  "xaxis": {
+   "title": {
+    "text": "training step"
+   },
+   "unifiedhovertitle": {
+    "text": "step %{x:,.0f}"
+   }
+  },
+  "yaxis": {
+   "title": {
+    "text": "Elo vs bot:random"
+   }
+  }
+ },
+ "meta": {
+  "encoding": [
+   {
+    "label": "checkpoint (bar = 95% CI)",
+    "mark": "dot"
+   },
+   {
+    "label": "rolling median (5)",
+    "mark": "line"
+   },
+   {
+    "label": "checkpoint spread (rolling IQR, 5)",
+    "mark": "band"
+   }
+  ],
+  "gutter_px": 108,
+  "mode": "light",
+  "scale": {
+   "y": "elo_mini:refit"
+  },
+  "size": {
+   "aspect": 2.4,
+   "kind": "single",
+   "max_h": 420,
+   "min_h": 220
+  },
+  "x": "step"
+ }
+}

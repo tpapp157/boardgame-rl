@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="386" height="292" viewBox="0 0 386 292">
+<g id="bgrl-static">
+<rect x="0" y="0" width="386" height="292" fill="#faf8f3"/>
+<text x="14" y="29.48" font-family="DejaVu Sans" font-size="13" font-weight="bold" fill="#8a867e">Prize</text>
+<text x="180" y="20.02" font-family="DejaVu Sans" font-size="11" fill="#8a867e">Taken</text>
+<rect x="6" y="80" width="374" height="60" rx="4" fill="none" stroke="#c8c4bb" stroke-width="1"/>
+<rect x="14" y="88" width="22" height="18" rx="3" fill="#0072b2"/>
+<text x="17.14" y="101.01" font-family="DejaVu Sans" font-size="11" font-weight="bold" fill="#ffffff">P0</text>
+<text x="40" y="100.02" font-family="DejaVu Sans" font-size="11" fill="#8a867e">you</text>
+<rect x="6" y="146" width="374" height="60" rx="4" fill="none" stroke="#c8c4bb" stroke-width="1"/>
+<rect x="14" y="154" width="22" height="18" rx="3" fill="#d55e00"/>
+<text x="17.14" y="167.01" font-family="DejaVu Sans" font-size="11" font-weight="bold" fill="#ffffff">P1</text>
+<rect x="6" y="212" width="374" height="60" rx="4" fill="none" stroke="#c8c4bb" stroke-width="1"/>
+<rect x="14" y="220" width="22" height="18" rx="3" fill="#000000"/>
+<text x="17.14" y="233.01" font-family="DejaVu Sans" font-size="11" font-weight="bold" fill="#ffffff">P2</text>
+</g>
+<g id="bgrl-dynamic">
+<rect x="60" y="12" width="36" height="50" rx="4" fill="#ffffff" stroke="#e69f00" stroke-width="2" data-anchor="prize"/>
+<text x="71.74" y="43.56" font-family="DejaVu Sans" font-size="18" font-weight="bold" fill="#1a1a1a">6</text>
+<text x="14" y="54.02" font-family="DejaVu Sans" font-size="11" fill="#8a867e">round 1/6</text>
+<text x="40" y="122.75" font-family="DejaVu Sans" font-size="12" font-weight="bold" fill="#1a1a1a" data-anchor="score:p0">0 pts</text>
+<rect x="120" y="86" width="36" height="50" rx="4" fill="#ffffff" stroke="#0072b2" stroke-width="2" data-anchor="hand:me:1"/>
+<text x="131.74" y="117.56" font-family="DejaVu Sans" font-size="18" font-weight="bold" fill="#1a1a1a">1</text>
+<rect x="162" y="86" width="36" height="50" rx="4" fill="#ffffff" stroke="#0072b2" stroke-width="2" data-anchor="hand:me:2"/>
+<text x="173.74" y="117.56" font-family="DejaVu Sans" font-size="18" font-weight="bold" fill="#1a1a1a">2</text>
+<rect x="204" y="86" width="36" height="50" rx="4" fill="#ffffff" stroke="#0072b2" stroke-width="2" data-anchor="hand:me:3"/>
+<text x="215.74" y="117.56" font-family="DejaVu Sans" font-size="18" font-weight="bold" fill="#1a1a1a">3</text>
+<rect x="246" y="86" width="36" height="50" rx="4" fill="#ffffff" stroke="#0072b2" stroke-width="2" data-anchor="hand:me:4"/>
+<text x="257.74" y="117.56" font-family="DejaVu Sans" font-size="18" font-weight="bold" fill="#1a1a1a">4</text>
+<rect x="288" y="86" width="36" height="50" rx="4" fill="#ffffff" stroke="#0072b2" stroke-width="2" data-anchor="hand:me:5"/>
+<text x="299.74" y="117.56" font-family="DejaVu Sans" font-size="18" font-weight="bold" fill="#1a1a1a">5</text>
+<rect x="330" y="86" width="36" height="50" rx="4" fill="#ffffff" stroke="#0072b2" stroke-width="2" data-anchor="hand:me:6"/>
+<text x="341.74" y="117.56" font-family="DejaVu Sans" font-size="18" font-weight="bold" fill="#1a1a1a">6</text>
+<text x="40" y="188.75" font-family="DejaVu Sans" font-size="12" font-weight="bold" fill="#1a1a1a" data-anchor="score:p1">0 pts</text>
+<rect x="120" y="152" width="36" height="50" rx="4" fill="#8a867e" stroke="#1a1a1a" stroke-width="1" data-anchor="hand:p1:0"/>
+<rect x="162" y="152" width="36" height="50" rx="4" fill="#8a867e" stroke="#1a1a1a" stroke-width="1" data-anchor="hand:p1:1"/>
+<rect x="204" y="152" width="36" height="50" rx="4" fill="#8a867e" stroke="#1a1a1a" stroke-width="1" data-anchor="hand:p1:2"/>
+<rect x="246" y="152" width="36" height="50" rx="4" fill="#8a867e" stroke="#1a1a1a" stroke-width="1" data-anchor="hand:p1:3"/>
+<rect x="288" y="152" width="36" height="50" rx="4" fill="#8a867e" stroke="#1a1a1a" stroke-width="1" data-anchor="hand:p1:4"/>
+<rect x="330" y="152" width="36" height="50" rx="4" fill="#8a867e" stroke="#1a1a1a" stroke-width="1" data-anchor="hand:p1:5"/>
+<text x="40" y="254.75" font-family="DejaVu Sans" font-size="12" font-weight="bold" fill="#1a1a1a" data-anchor="score:p2">0 pts</text>
+<rect x="120" y="218" width="36" height="50" rx="4" fill="#8a867e" stroke="#1a1a1a" stroke-width="1" data-anchor="hand:p2:0"/>
+<rect x="162" y="218" width="36" height="50" rx="4" fill="#8a867e" stroke="#1a1a1a" stroke-width="1" data-anchor="hand:p2:1"/>
+<rect x="204" y="218" width="36" height="50" rx="4" fill="#8a867e" stroke="#1a1a1a" stroke-width="1" data-anchor="hand:p2:2"/>
+<rect x="246" y="218" width="36" height="50" rx="4" fill="#8a867e" stroke="#1a1a1a" stroke-width="1" data-anchor="hand:p2:3"/>
+<rect x="288" y="218" width="36" height="50" rx="4" fill="#8a867e" stroke="#1a1a1a" stroke-width="1" data-anchor="hand:p2:4"/>
+<rect x="330" y="218" width="36" height="50" rx="4" fill="#8a867e" stroke="#1a1a1a" stroke-width="1" data-anchor="hand:p2:5"/>
+</g>
+<g id="bgrl-overlay">
+<rect x="204" y="86" width="36" height="50" rx="3" fill="#ede1d8" fill-opacity="0.174"/>
+<rect x="246" y="86" width="36" height="50" rx="3" fill="#90bed7" fill-opacity="0.348"/>
+<rect x="288" y="86" width="36" height="50" rx="3" fill="#d55e00" fill-opacity="0.550"/>
+<rect x="330" y="86" width="36" height="50" rx="3" fill="#0072b2" fill-opacity="0.550"/>
+</g>
+</svg>

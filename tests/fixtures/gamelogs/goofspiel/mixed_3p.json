@@ -1,0 +1,29 @@
+{
+ "digest_kind": "state_digest",
+ "digest_version": 1,
+ "encoder_version": "goofspiel-1-fixed",
+ "format_version": 1,
+ "game": "bgrl.games.goofspiel:GAME",
+ "game_module_version": null,
+ "play_mode": "normal",
+ "plies": [
+  {"agent_info":{"behavior_prob":0.2,"sampled":true,"temperature":1.0},"blocks_undo":false,"controller_kind":"bot","digest":{"current_player":1,"hands":[[2,3,4,5],[1,2,3,4,5],[1,2,3,4,5]],"n_pending":1,"points":[0,0,0],"prize":4,"round":0},"label":"Bid 1","move":1,"notation":"b1","phase":"bid","ply":0,"seat":0,"slot":0},
+  {"agent_info":{"behavior_prob":null,"sampled":false,"temperature":1.0},"blocks_undo":false,"controller_kind":"bot","digest":{"current_player":2,"hands":[[2,3,4,5],[1,2,4,5],[1,2,3,4,5]],"n_pending":2,"points":[0,0,0],"prize":4,"round":0},"label":"Bid 3","move":3,"notation":"b3","phase":"bid","ply":1,"seat":1,"slot":1},
+  {"agent_info":{"behavior_prob":0.2,"sampled":true,"temperature":1.0},"blocks_undo":true,"controller_kind":"bot","digest":{"current_player":0,"hands":[[2,3,4,5],[1,2,4,5],[2,3,4,5]],"n_pending":0,"points":[0,4,0],"prize":2,"round":1},"label":"Bid 1","move":1,"notation":"b1","phase":"bid","ply":2,"seat":2,"slot":2},
+  {"agent_info":{"behavior_prob":0.25,"sampled":true,"temperature":1.0},"blocks_undo":false,"controller_kind":"bot","digest":{"current_player":1,"hands":[[3,4,5],[1,2,4,5],[2,3,4,5]],"n_pending":1,"points":[0,4,0],"prize":2,"round":1},"label":"Bid 2","move":2,"notation":"b2","phase":"bid","ply":3,"seat":0,"slot":0},
+  {"agent_info":{"behavior_prob":null,"sampled":false,"temperature":1.0},"blocks_undo":false,"controller_kind":"bot","digest":{"current_player":2,"hands":[[3,4,5],[2,4,5],[2,3,4,5]],"n_pending":2,"points":[0,4,0],"prize":2,"round":1},"label":"Bid 1","move":1,"notation":"b1","phase":"bid","ply":4,"seat":1,"slot":1},
+  {"agent_info":{"behavior_prob":0.25,"sampled":true,"temperature":1.0},"blocks_undo":true,"controller_kind":"bot","digest":{"current_player":0,"hands":[[3,4,5],[2,4,5],[2,3,5]],"n_pending":0,"points":[0,4,2],"prize":5,"round":2},"label":"Bid 4","move":4,"notation":"b4","phase":"bid","ply":5,"seat":2,"slot":2},
+  {"agent_info":{"behavior_prob":0.3333333333333333,"sampled":true,"temperature":1.0},"blocks_undo":false,"controller_kind":"bot","digest":{"current_player":1,"hands":[[4,5],[2,4,5],[2,3,5]],"n_pending":1,"points":[0,4,2],"prize":5,"round":2},"label":"Bid 3","move":3,"notation":"b3","phase":"bid","ply":6,"seat":0,"slot":0},
+  {"agent_info":{"behavior_prob":null,"sampled":false,"temperature":1.0},"blocks_undo":false,"controller_kind":"bot","digest":{"current_player":2,"hands":[[4,5],[4,5],[2,3,5]],"n_pending":2,"points":[0,4,2],"prize":5,"round":2},"label":"Bid 2","move":2,"notation":"b2","phase":"bid","ply":7,"seat":1,"slot":1},
+  {"agent_info":{"behavior_prob":0.3333333333333333,"sampled":true,"temperature":1.0},"blocks_undo":true,"controller_kind":"bot","digest":{"current_player":0,"hands":[[4,5],[4,5],[3,5]],"n_pending":0,"points":[5,4,2],"prize":3,"round":3},"label":"Bid 2","move":2,"notation":"b2","phase":"bid","ply":8,"seat":2,"slot":2},
+  {"agent_info":{"behavior_prob":0.5,"sampled":true,"temperature":1.0},"blocks_undo":false,"controller_kind":"bot","digest":{"current_player":1,"hands":[[5],[4,5],[3,5]],"n_pending":1,"points":[5,4,2],"prize":3,"round":3},"label":"Bid 4","move":4,"notation":"b4","phase":"bid","ply":9,"seat":0,"slot":0},
+  {"agent_info":{"behavior_prob":null,"sampled":false,"temperature":1.0},"blocks_undo":false,"controller_kind":"bot","digest":{"current_player":2,"hands":[[5],[4],[3,5]],"n_pending":2,"points":[5,4,2],"prize":3,"round":3},"label":"Bid 5","move":5,"notation":"b5","phase":"bid","ply":10,"seat":1,"slot":1},
+  {"agent_info":{"behavior_prob":0.5,"sampled":true,"temperature":1.0},"blocks_undo":true,"controller_kind":"bot","digest":{"current_player":0,"hands":[[],[],[]],"n_pending":0,"points":[9,4,2],"prize":0,"round":5},"label":"Bid 5","move":5,"notation":"b5","phase":"bid","ply":11,"seat":2,"slot":2}
+ ],
+ "result": {"raw_outcome":{"points":[9.0,4.0,2.0]},"reason":"terminal","returns":{"margin":[6.0,-1.5,-4.5],"win":[1.0,0.0,0.0]},"truncated":false},
+ "seed": 2,
+ "seed_scheme": "SeedSequence-v1",
+ "slots": [{"agent_id":"bot:random","controller":"bot:random","settings":{"on_failure":"forfeit","seats":[0],"temperature":null},"slot":0},{"agent_id":"bot:greedy1","controller":"bot:greedy1","settings":{"on_failure":"forfeit","seats":[1],"temperature":null},"slot":1},{"agent_id":"bot:random","controller":"bot:random","settings":{"on_failure":"forfeit","seats":[2],"temperature":null},"slot":2}],
+ "spec": {"n_cards":5,"num_players":3},
+ "spoiled_by": []
+}

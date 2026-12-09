@@ -1,0 +1,121 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "SessionSettings",
+ "type": "object",
+ "properties": {
+  "spec": {
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "preset": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "seed": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "slots": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "temperatures": {
+   "type": "array",
+   "items": {
+    "type": [
+     "number",
+     "null"
+    ]
+   }
+  },
+  "play_mode": {
+   "type": "string",
+   "enum": [
+    "normal",
+    "diagnostic"
+   ]
+  },
+  "playback": {
+   "$ref": "#/$defs/Playback"
+  },
+  "handoff": {
+   "type": "string",
+   "enum": [
+    "none",
+    "curtain"
+   ]
+  },
+  "history": {
+   "type": "string",
+   "enum": [
+    "on",
+    "off"
+   ]
+  },
+  "keyframe_every": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "on_failure": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "enum": [
+     "forfeit",
+     "random_move",
+     "abandon"
+    ]
+   }
+  },
+  "timeouts": {
+   "$ref": "#/$defs/Timeouts"
+  }
+ },
+ "required": [],
+ "additionalProperties": false,
+ "$defs": {
+  "Playback": {
+   "type": "object",
+   "properties": {
+    "mode": {
+     "type": "string",
+     "enum": [
+      "manual",
+      "auto"
+     ]
+    },
+    "delay_ms": {
+     "type": "integer"
+    }
+   },
+   "required": [],
+   "additionalProperties": false
+  },
+  "Timeouts": {
+   "type": "object",
+   "properties": {
+    "startup_s": {
+     "type": "number"
+    },
+    "decide_s": {
+     "type": "number"
+    },
+    "game_s": {
+     "type": "number"
+    }
+   },
+   "required": [],
+   "additionalProperties": false
+  }
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "config_segment": 1,
+ "created": "2026-11-15T15:50:43+00:00",
+ "cycle": 40,
+ "framework_version": "0.1.0",
+ "game": "lotsocards.game:GAME",
+ "parent": null,
+ "round": 41,
+ "run_id": "lt_v4",
+ "schema_hash": "4b6d13c481b1c7cdedcdcc54b3f97ee37570fe05dd28f8ee8e1a9155ea3ae13c",
+ "updated": "2026-11-16T00:28:30+00:00"
+}

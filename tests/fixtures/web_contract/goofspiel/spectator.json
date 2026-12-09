@@ -1,0 +1,94 @@
+{
+ "acting_seat": 0,
+ "awaiting": {
+  "kind": "external",
+  "seats": [
+   0
+  ],
+  "simultaneous": [],
+  "submitted": [],
+  "thinking": false
+ },
+ "capabilities": {
+  "branch": true,
+  "normal_undo": true,
+  "reasons": [],
+  "save_load": true
+ },
+ "curtain": false,
+ "device": "cpu",
+ "game": "bgrl.games.goofspiel:GOOFSPIEL",
+ "head_ply": 0,
+ "history_epoch": 0,
+ "legal": [],
+ "legal_seat": null,
+ "over": null,
+ "phase": "bid",
+ "play_mode": "normal",
+ "playback": {
+  "delay_ms": 0,
+  "mode": "manual"
+ },
+ "ply": 0,
+ "prompt": "Bid on the 4",
+ "seed_fingerprint": "7902699be42c",
+ "since_my_turn": [],
+ "slots": [
+  {
+   "controller_kind": "external",
+   "forfeited": false,
+   "label": "external:human",
+   "seats": [
+    0
+   ],
+   "slot": 0,
+   "thinking": false
+  },
+  {
+   "controller_kind": "bot",
+   "forfeited": false,
+   "label": "bot:random",
+   "seats": [
+    1
+   ],
+   "slot": 1,
+   "thinking": false
+  }
+ ],
+ "spec_summary": "n_cards=4, num_players=2",
+ "spoiled": false,
+ "submitted": [],
+ "text_format_version": 1,
+ "turn": 0,
+ "turn_unit": "round",
+ "undo_depth": 0,
+ "union_view": false,
+ "version": 0,
+ "view": {
+  "players": [
+   {
+    "hand_count": 4,
+    "label": "P0",
+    "score": 0,
+    "seat": 0
+   },
+   {
+    "hand_count": 4,
+    "label": "P1",
+    "score": 0,
+    "seat": 1
+   }
+  ],
+  "public": {
+   "prize": 4,
+   "revealed_prizes": [],
+   "round": 0,
+   "won": [
+    [],
+    []
+   ]
+  }
+ },
+ "viewing_past": false,
+ "warnings": []
+}

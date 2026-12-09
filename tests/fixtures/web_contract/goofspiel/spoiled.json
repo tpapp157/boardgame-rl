@@ -1,0 +1,193 @@
+{
+ "acting_seat": 0,
+ "awaiting": {
+  "kind": "external",
+  "seats": [
+   1
+  ],
+  "simultaneous": [
+   0,
+   1
+  ],
+  "submitted": [
+   0
+  ],
+  "thinking": false
+ },
+ "capabilities": {
+  "branch": true,
+  "normal_undo": true,
+  "reasons": [],
+  "save_load": true
+ },
+ "curtain": false,
+ "device": "cpu",
+ "game": "bgrl.games.goofspiel:GOOFSPIEL",
+ "head_ply": 0,
+ "history_epoch": 0,
+ "legal": [
+  {
+   "anchor_paths": [
+    [
+     "hand:me:1"
+    ]
+   ],
+   "group": "bid",
+   "hints": {
+    "blocks_undo": false
+   },
+   "id": "m0",
+   "label": "Bid 1",
+   "move": 1,
+   "notation": "b1"
+  },
+  {
+   "anchor_paths": [
+    [
+     "hand:me:2"
+    ]
+   ],
+   "group": "bid",
+   "hints": {
+    "blocks_undo": false
+   },
+   "id": "m1",
+   "label": "Bid 2",
+   "move": 2,
+   "notation": "b2"
+  },
+  {
+   "anchor_paths": [
+    [
+     "hand:me:3"
+    ]
+   ],
+   "group": "bid",
+   "hints": {
+    "blocks_undo": false
+   },
+   "id": "m2",
+   "label": "Bid 3",
+   "move": 3,
+   "notation": "b3"
+  },
+  {
+   "anchor_paths": [
+    [
+     "hand:me:4"
+    ]
+   ],
+   "group": "bid",
+   "hints": {
+    "blocks_undo": false
+   },
+   "id": "m3",
+   "label": "Bid 4",
+   "move": 4,
+   "notation": "b4"
+  }
+ ],
+ "legal_seat": 1,
+ "over": null,
+ "phase": "bid",
+ "play_mode": "diagnostic",
+ "playback": {
+  "delay_ms": 0,
+  "mode": "manual"
+ },
+ "ply": 0,
+ "prompt": "Bid on the 4",
+ "seed_fingerprint": "7902699be42c",
+ "since_my_turn": [],
+ "slots": [
+  {
+   "controller_kind": "external",
+   "forfeited": false,
+   "label": "external:human",
+   "seats": [
+    0
+   ],
+   "slot": 0,
+   "thinking": false
+  },
+  {
+   "controller_kind": "external",
+   "forfeited": false,
+   "label": "external:human",
+   "seats": [
+    1
+   ],
+   "slot": 1,
+   "thinking": false
+  }
+ ],
+ "spec_summary": "n_cards=4, num_players=2",
+ "spoiled": true,
+ "submitted": [
+  {
+   "id": "m0",
+   "label": "Bid 1",
+   "move": 1,
+   "seat": 0
+  }
+ ],
+ "text_format_version": 1,
+ "turn": 0,
+ "turn_unit": "round",
+ "undo_depth": 0,
+ "union_view": true,
+ "version": 2,
+ "view": {
+  "_revealed": {
+   "0": {
+    "hand": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "1": {
+    "hand": [
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  "players": [
+   {
+    "hand_count": 4,
+    "label": "P0",
+    "score": 0,
+    "seat": 0
+   },
+   {
+    "hand_count": 4,
+    "label": "P1",
+    "score": 0,
+    "seat": 1
+   }
+  ],
+  "private": {
+   "hand": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  "public": {
+   "prize": 4,
+   "revealed_prizes": [],
+   "round": 0,
+   "won": [
+    [],
+    []
+   ]
+  }
+ },
+ "viewing_past": false,
+ "warnings": []
+}

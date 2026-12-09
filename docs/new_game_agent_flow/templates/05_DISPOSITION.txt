@@ -1,0 +1,20 @@
+0. CHANGES IN v<n> AND REVIEW DISPOSITION
+================================================================================
+# Goes at the top of the revised plan. Summary first, then one row per
+# finding and gap from every review -- none may be missing.
+
+CHANGES (summary, grouped: rules/engine | action/encoder | learning | plan)
+  * <change> (A1; D5)
+
+DISPOSITION
+  Outcome: APPLIED | APPLIED-MODIFIED | DEFERRED (<task>) | REJECTED |
+           OWNER (Q<n>)
+  Id    Sev   Outcome            Where / why
+  A1    HIGH  APPLIED            D5, sec 7.2
+  A2    MED   APPLIED-MODIFIED   sec 8: <how it differs and why>
+  B4    LOW   DEFERRED           <P>-07 (needs a measurement)
+  B9    MED   REJECTED           <reason>
+  GA3   -     APPLIED            H12
+
+OWNER DECISIONS SINCE v<n-1>
+  <date> Q<n>: <answer> -> <where it landed>

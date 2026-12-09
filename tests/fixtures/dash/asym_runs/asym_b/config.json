@@ -1,0 +1,60 @@
+{
+ "config_version": 1,
+ "eval": {
+  "anchors": [
+   "bot:random",
+   "bot:greedy"
+  ],
+  "enabled": true,
+  "families": [
+   "std"
+  ],
+  "games_per_cell": 12,
+  "include_prev": true,
+  "n_boot": 100
+ },
+ "game": {},
+ "learner": {
+  "c_ent": 0.01,
+  "kl_stop": {
+   "kl_target": 0.02
+  },
+  "lr": 0.0005
+ },
+ "selfplay": {
+  "actors": 2,
+  "k": 32,
+  "seating": [
+   {
+    "learner_slots": "all",
+    "name": "mirror",
+    "others": [],
+    "weight": 0.8
+   },
+   {
+    "learner_slots": 1,
+    "name": "vs_bots",
+    "others": [
+     {
+      "agent": "bot:greedy"
+     }
+    ],
+    "weight": 0.2
+   }
+  ],
+  "specs": [
+   {
+    "family": "std",
+    "gen": "default",
+    "params": {
+     "num_players": 2
+    },
+    "weight": 1.0
+   }
+  ]
+ },
+ "train": {
+  "device": "cpu",
+  "steps": 2000
+ }
+}

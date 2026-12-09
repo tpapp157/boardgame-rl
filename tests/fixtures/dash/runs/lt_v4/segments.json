@@ -1,0 +1,19 @@
+[
+ {
+  "config_segment": 0,
+  "data_hash": "24679c9c25b1d45ce875096b66c23c964277574f6bb2a8f45740ffc468eb2bf1",
+  "reason": "initial",
+  "started_round": 0
+ },
+ {
+  "compatible": false,
+  "config_segment": 1,
+  "data_hash": "c7a700ea1b424aa03b962dad4a5a602df9e2b062a5a43aba1d80d84f03ae80e1",
+  "fields": [
+   "selfplay.specs.0.param_schedules",
+   "selfplay.specs.1.param_schedules"
+  ],
+  "reason": "config_change",
+  "started_round": 19
+ }
+]

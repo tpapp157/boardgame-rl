@@ -1,0 +1,143 @@
+{
+ "acting_seat": null,
+ "awaiting": {
+  "kind": "over",
+  "seats": [],
+  "simultaneous": [],
+  "submitted": [],
+  "thinking": false
+ },
+ "capabilities": {
+  "branch": true,
+  "normal_undo": true,
+  "reasons": [],
+  "save_load": true
+ },
+ "curtain": false,
+ "device": "cpu",
+ "game": "bgrl.games.kuhn:KUHN2",
+ "head_ply": 2,
+ "history_epoch": 0,
+ "legal": [],
+ "legal_seat": null,
+ "over": {
+  "ranking": [
+   1,
+   0
+  ],
+  "raw_outcome": {
+   "chips": [
+    -1.0,
+    1.0
+   ]
+  },
+  "reason": "terminal",
+  "returns": {
+   "chips": [
+    -1.0,
+    1.0
+   ],
+   "win": [
+    0.0,
+    1.0
+   ]
+  }
+ },
+ "phase": "bet",
+ "play_mode": "normal",
+ "playback": {
+  "delay_ms": 0,
+  "mode": "manual"
+ },
+ "ply": 2,
+ "prompt": "game over",
+ "seed_fingerprint": "7902699be42c",
+ "since_my_turn": [
+  {
+   "auto": false,
+   "chance": false,
+   "data": {},
+   "kind": "move",
+   "pause_ms": 0,
+   "ply": 1,
+   "redacted": false,
+   "seat": 1,
+   "seq": 1,
+   "text": "P1: check",
+   "visibility": "public"
+  },
+  {
+   "auto": true,
+   "chance": false,
+   "data": {
+    "live": [
+     0,
+     1
+    ],
+    "winner": 1
+   },
+   "kind": "showdown",
+   "pause_ms": 0,
+   "ply": 1,
+   "redacted": false,
+   "seat": 1,
+   "seq": 2,
+   "text": "showdown: P0 J, P1 K; P1 wins the pot",
+   "visibility": "public"
+  }
+ ],
+ "slots": [
+  {
+   "controller_kind": "external",
+   "forfeited": false,
+   "label": "external:human",
+   "seats": [
+    0
+   ],
+   "slot": 0,
+   "thinking": false
+  },
+  {
+   "controller_kind": "bot",
+   "forfeited": false,
+   "label": "bot:random",
+   "seats": [
+    1
+   ],
+   "slot": 1,
+   "thinking": false
+  }
+ ],
+ "spec_summary": "num_players=2",
+ "spoiled": false,
+ "submitted": [],
+ "text_format_version": 1,
+ "turn": 2,
+ "turn_unit": "player_turn",
+ "undo_depth": 0,
+ "union_view": false,
+ "version": 2,
+ "view": {
+  "players": [
+   {
+    "chips_in": 1,
+    "label": "P0",
+    "seat": 0
+   },
+   {
+    "chips_in": 1,
+    "label": "P1",
+    "seat": 1
+   }
+  ],
+  "private": {
+   "card": "J"
+  },
+  "public": {
+   "actions": "pp",
+   "pot": 2
+  }
+ },
+ "viewing_past": false,
+ "warnings": []
+}

@@ -1,0 +1,58 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Event",
+ "type": "object",
+ "properties": {
+  "seq": {
+   "type": "integer"
+  },
+  "ply": {
+   "type": "integer"
+  },
+  "seat": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "kind": {
+   "type": "string"
+  },
+  "visibility": {
+   "type": [
+    "string",
+    "object"
+   ]
+  },
+  "text": {
+   "type": "string"
+  },
+  "auto": {
+   "type": "boolean"
+  },
+  "chance": {
+   "type": "boolean"
+  },
+  "data": {
+   "type": "object"
+  },
+  "pause_ms": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "redacted": {
+   "type": "boolean"
+  }
+ },
+ "required": [
+  "seq",
+  "ply",
+  "seat",
+  "kind",
+  "visibility",
+  "text"
+ ],
+ "additionalProperties": false
+}

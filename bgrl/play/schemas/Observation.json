@@ -1,0 +1,439 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Observation",
+ "type": "object",
+ "properties": {
+  "snapshot": {
+   "$ref": "#/$defs/Snapshot"
+  },
+  "forms": {
+   "type": "object"
+  }
+ },
+ "required": [
+  "snapshot"
+ ],
+ "additionalProperties": false,
+ "$defs": {
+  "Awaiting": {
+   "type": "object",
+   "properties": {
+    "kind": {
+     "type": "string",
+     "enum": [
+      "external",
+      "agent",
+      "over",
+      "crashed"
+     ]
+    },
+    "seats": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     }
+    },
+    "thinking": {
+     "type": "boolean"
+    },
+    "simultaneous": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     }
+    },
+    "submitted": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     }
+    }
+   },
+   "required": [
+    "kind"
+   ],
+   "additionalProperties": false
+  },
+  "Capabilities": {
+   "type": "object",
+   "properties": {
+    "save_load": {
+     "type": "boolean"
+    },
+    "branch": {
+     "type": "boolean"
+    },
+    "normal_undo": {
+     "type": "boolean"
+    },
+    "reasons": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [],
+   "additionalProperties": false
+  },
+  "Event": {
+   "type": "object",
+   "properties": {
+    "seq": {
+     "type": "integer"
+    },
+    "ply": {
+     "type": "integer"
+    },
+    "seat": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "kind": {
+     "type": "string"
+    },
+    "visibility": {
+     "type": [
+      "string",
+      "object"
+     ]
+    },
+    "text": {
+     "type": "string"
+    },
+    "auto": {
+     "type": "boolean"
+    },
+    "chance": {
+     "type": "boolean"
+    },
+    "data": {
+     "type": "object"
+    },
+    "pause_ms": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "redacted": {
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "seq",
+    "ply",
+    "seat",
+    "kind",
+    "visibility",
+    "text"
+   ],
+   "additionalProperties": false
+  },
+  "LegalMoveView": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "move": {},
+    "notation": {
+     "type": "string"
+    },
+    "label": {
+     "type": "string"
+    },
+    "group": {
+     "type": "string"
+    },
+    "anchor_paths": {
+     "type": "array",
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "hints": {
+     "type": "object"
+    }
+   },
+   "required": [
+    "id",
+    "move",
+    "notation",
+    "label"
+   ],
+   "additionalProperties": false
+  },
+  "Over": {
+   "type": "object",
+   "properties": {
+    "returns": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      }
+     }
+    },
+    "raw_outcome": {},
+    "ranking": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     }
+    },
+    "reason": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "returns"
+   ],
+   "additionalProperties": false
+  },
+  "Playback": {
+   "type": "object",
+   "properties": {
+    "mode": {
+     "type": "string",
+     "enum": [
+      "manual",
+      "auto"
+     ]
+    },
+    "delay_ms": {
+     "type": "integer"
+    }
+   },
+   "required": [],
+   "additionalProperties": false
+  },
+  "SlotView": {
+   "type": "object",
+   "properties": {
+    "slot": {
+     "type": "integer"
+    },
+    "seats": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     }
+    },
+    "controller_kind": {
+     "type": "string"
+    },
+    "label": {
+     "type": "string"
+    },
+    "thinking": {
+     "type": "boolean"
+    },
+    "forfeited": {
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "slot",
+    "seats",
+    "controller_kind",
+    "label"
+   ],
+   "additionalProperties": false
+  },
+  "Snapshot": {
+   "type": "object",
+   "properties": {
+    "version": {
+     "type": "integer"
+    },
+    "history_epoch": {
+     "type": "integer"
+    },
+    "ply": {
+     "type": "integer"
+    },
+    "head_ply": {
+     "type": "integer"
+    },
+    "play_mode": {
+     "type": "string",
+     "enum": [
+      "normal",
+      "diagnostic"
+     ]
+    },
+    "spoiled": {
+     "type": "boolean"
+    },
+    "curtain": {
+     "type": "boolean"
+    },
+    "game": {
+     "type": "string"
+    },
+    "spec_summary": {
+     "type": "string"
+    },
+    "seed_fingerprint": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "turn": {
+     "type": "integer"
+    },
+    "turn_unit": {
+     "type": "string"
+    },
+    "phase": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "prompt": {
+     "type": "string"
+    },
+    "acting_seat": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "awaiting": {
+     "$ref": "#/$defs/Awaiting"
+    },
+    "slots": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/SlotView"
+     }
+    },
+    "playback": {
+     "$ref": "#/$defs/Playback"
+    },
+    "device": {
+     "type": "string"
+    },
+    "view": {
+     "type": "object"
+    },
+    "legal": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/LegalMoveView"
+     }
+    },
+    "since_my_turn": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Event"
+     }
+    },
+    "undo_depth": {
+     "type": "integer"
+    },
+    "over": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Over"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "text_format_version": {
+     "type": "integer"
+    },
+    "viewing_past": {
+     "type": "boolean"
+    },
+    "union_view": {
+     "type": "boolean"
+    },
+    "capabilities": {
+     "$ref": "#/$defs/Capabilities"
+    },
+    "warnings": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "legal_seat": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "submitted": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Submission"
+     }
+    }
+   },
+   "required": [
+    "version",
+    "history_epoch",
+    "ply",
+    "head_ply",
+    "play_mode",
+    "spoiled",
+    "curtain",
+    "game",
+    "spec_summary",
+    "seed_fingerprint",
+    "turn",
+    "turn_unit",
+    "phase",
+    "prompt",
+    "acting_seat",
+    "awaiting",
+    "slots",
+    "playback",
+    "device",
+    "view",
+    "legal",
+    "since_my_turn",
+    "undo_depth",
+    "over",
+    "text_format_version"
+   ],
+   "additionalProperties": false
+  },
+  "Submission": {
+   "type": "object",
+   "properties": {
+    "seat": {
+     "type": "integer"
+    },
+    "id": {
+     "type": "string"
+    },
+    "label": {
+     "type": "string"
+    },
+    "move": {}
+   },
+   "required": [
+    "seat",
+    "id",
+    "label"
+   ],
+   "additionalProperties": false
+  }
+ }
+}

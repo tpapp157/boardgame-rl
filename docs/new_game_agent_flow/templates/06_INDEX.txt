@@ -1,0 +1,42 @@
+<GAME> ON BGRL -- IMPLEMENTATION PLAN, INDEX
+================================================================================
+Version <n>, <date>. Task prefix <P>. Start every session here, then read
+PROGRESS.txt "CURRENT STATUS". Derived from <P>_PROJECT_PLAN.txt v<n>.
+
+DOCS IN THIS PLAN
+  <P>_00_INDEX.txt      this file: goal, decisions, layout, session protocol
+  <P>_01_<TOPIC>.txt    <one line>
+  ...
+  <P>_NN_TASKS.txt      THE TASK LIST
+  PROGRESS.txt          session log + current status
+  RULES.txt             authority; RULES_COMPLIANCE.txt rule -> code -> test
+  BGRL_FEEDBACK.txt     living framework feedback
+  <P>_PROJECT_PLAN.txt  rationale, reviews, disposition
+
+READ ALSO
+  bgrl docs and code paths the tasks depend on (bgrl version <x.y>);
+  bundled games in bgrl/games/ as examples.
+
+1. GOAL
+2. KEY DECISIONS (final, from the plan; overrides recorded in PROGRESS)
+3. PACKAGE LAYOUT
+4. CONVENTIONS (ids, seats, spec keys, test markers, bgrl version pin)
+5. MACHINE AND RESOURCE RULES for sessions (GPU shared with training runs?
+   CPU threads for analysis, run-time limits, OS quirks)
+
+6. SESSION PROTOCOL
+================================================================================
+  Start:  read this file, PROGRESS "CURRENT STATUS", the task entry and the
+          doc sections it cites.
+  Claim:  marker [ ] -> [~] "(session <date>, <agent>)"; one agent per task;
+          parallel agents take tasks in different lanes. A task too big for
+          one session is split (<P>-nn.a / .b) in the task list first.
+  Finish: the task's tests pass; marker -> [x]; append a PROGRESS entry and
+          refresh CURRENT STATUS; update RULES_COMPLIANCE for rules
+          implemented; update BGRL_FEEDBACK if the task ran into bgrl itself
+          (critiques AND positives, status changes, summary). Its sec 0 says
+          what belongs there; lessons about this game go in PROGRESS. Never
+          modify bgrl from a <P> task: work around it in the game package and
+          record it as feedback.
+  Block:  marker -> [!] with the reason in PROGRESS.
+  Markers: [ ] todo  [~] in progress  [x] done  [!] blocked  [-] dropped

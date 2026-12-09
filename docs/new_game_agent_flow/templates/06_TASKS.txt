@@ -1,0 +1,48 @@
+<GAME> -- TASK LIST (tracked across sessions)
+================================================================================
+Version <n>, <date>. Protocol: <P>_00 sec 6. Markers: [ ] todo, [~] in
+progress, [x] done, [!] blocked, [-] dropped. Sizes: S ~ 1-2 h, M ~ half a
+day, L = split before starting. Paths relative to <Game>/.
+
+DEPENDENCY GRAPH
+  <P>-00 ─ <P>-01 ─┬─ <P>-02 ─ <P>-04 ─┐
+                   └─ <P>-03 ──────────┴─ <P>-05 ...
+LANES (tasks in different lanes touch different files; run in parallel)
+  engine: <P>-02, ...   data: <P>-03, ...   bots: ...   ui: ...
+
+================================================================================
+PHASE A -- <MINIMAL VARIANT>: PLAYABLE + TRAINABLE
+Exit: conformance kit green, also with `bgrl-test --run-config <run file>`;
+CPU smoke run; short GPU run beats random.
+================================================================================
+
+[ ] <P>-00  Scaffold the package
+    Size: S | Depends: - | Lane: -
+    Spec: <P>_00 sec 3-4
+    Files: pyproject.toml, <package>/__init__.py, tests/conftest.py,
+      runs/<p>_v1.json (first run file: cap_unit "seat" and an explicit
+      min_games, plan sec 11; start it with `bgrl-run --run-file`)
+    Tests: tests/test_smoke.py
+    Done when: `pip install -e .[dev]` works; smoke test passes.
+
+[ ] <P>-nn  <title>
+    Size: S|M | Depends: <ids> | Lane: <lane>
+    Spec: <doc sec>, RULES R<n>-R<m>, H<n>
+    Files: <paths>
+    Tasks: <bullets, if not obvious from Spec>
+    Tests: <named tests / invariants>
+    Done when: <checkable condition>
+
+================================================================================
+PHASE B -- FULL RULES
+Exit: RULES_COMPLIANCE complete (no PENDING); training on the full game.
+================================================================================
+
+================================================================================
+PHASE C -- SCALED TRAINING AND EVALUATION
+Exit: behaviour gates met; exit tournament report.
+================================================================================
+
+================================================================================
+PHASE D -- PLAY, ABLATIONS, RESEARCH (optional)
+================================================================================

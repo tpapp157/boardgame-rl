@@ -1,0 +1,191 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "GameLog",
+ "type": "object",
+ "properties": {
+  "format_version": {
+   "type": "integer",
+   "enum": [
+    1
+   ]
+  },
+  "framework_version": {
+   "type": "string"
+  },
+  "game": {
+   "type": "string"
+  },
+  "game_module_version": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "encoder_version": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "seed_scheme": {
+   "type": "string"
+  },
+  "spec": {
+   "type": "object"
+  },
+  "seed": {
+   "type": "integer"
+  },
+  "slots": {
+   "type": "array",
+   "items": {
+    "type": "object"
+   }
+  },
+  "play_mode": {
+   "type": "string",
+   "enum": [
+    "normal",
+    "diagnostic"
+   ]
+  },
+  "spoiled_by": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "created": {
+   "type": "string"
+  },
+  "digest_kind": {
+   "type": "string",
+   "enum": [
+    "default",
+    "state_digest"
+   ]
+  },
+  "digest_version": {
+   "type": "integer"
+  },
+  "result": {
+   "anyOf": [
+    {
+     "type": "null"
+    },
+    {
+     "type": "object",
+     "properties": {
+      "returns": {
+       "type": "object"
+      },
+      "raw_outcome": {},
+      "truncated": {
+       "type": "boolean"
+      },
+      "reason": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "plies": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "ply": {
+      "type": "integer"
+     },
+     "seat": {
+      "type": "integer"
+     },
+     "controller_kind": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "move": {},
+     "notation": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "label": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "digest": {
+      "type": [
+       "object",
+       "null"
+      ]
+     },
+     "events": {
+      "type": "array",
+      "items": {
+       "type": "object"
+      }
+     },
+     "agent_info": {
+      "type": [
+       "object",
+       "null"
+      ]
+     },
+     "variations": {
+      "type": "array",
+      "items": {
+       "type": "array"
+      }
+     }
+    },
+    "required": [
+     "ply",
+     "seat",
+     "move"
+    ]
+   }
+  },
+  "chance_log": {
+   "type": "array",
+   "items": {
+    "type": "object"
+   }
+  },
+  "error": {
+   "type": "object",
+   "properties": {
+    "kind": {
+     "type": "string"
+    },
+    "message": {
+     "type": "string"
+    },
+    "ply": {
+     "type": "integer"
+    }
+   },
+   "required": [
+    "kind",
+    "message",
+    "ply"
+   ]
+  }
+ },
+ "required": [
+  "format_version",
+  "game",
+  "spec",
+  "seed",
+  "plies"
+ ]
+}

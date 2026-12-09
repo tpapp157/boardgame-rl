@@ -1,0 +1,71 @@
+# Form for the "Game feedback" Discussions category (slug: game-feedback).
+# Process: docs/new_game_agent_flow/README.md, phase 7. One discussion per game; later
+# submissions are comments on it containing only what changed.
+title: "[<prefix>] <Game> - bgrl feedback"
+labels: ["game-feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One discussion per game. Paste from the game's `docs/BGRL_FEEDBACK.txt`
+        (template: `docs/new_game_agent_flow/templates/07_BGRL_FEEDBACK.txt`)
+        and attach the full file below. Later updates go in comments on this discussion.
+  - type: input
+    id: game
+    attributes:
+      label: Game and task prefix
+      placeholder: "Example Game (EG)"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: bgrl version or commit
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Project stage
+      options:
+        - Planning (plan v2 approved)
+        - Implementation phase complete
+        - Training / evaluation
+        - Urgent (new HIGH entry)
+    validations:
+      required: true
+  - type: textarea
+    id: new
+    attributes:
+      label: What is new about this game for bgrl
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary (sec 1 of the feedback file)
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: entries
+    attributes:
+      label: Open HIGH and MED entries, in full
+      render: text
+  - type: textarea
+    id: attachment
+    attributes:
+      label: Full feedback file
+      description: Drag BGRL_FEEDBACK.txt here.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: Each entry is about bgrl itself and matters to other games too (no notes about one game's rulebook, rules, data or code)
+          required: true
+        - label: Each entry has concrete evidence marked VERIFIED or SUSPECTED
+          required: true
+        - label: Related issues / discussions are linked
+        - label: I have read this post (if an agent drafted it) and it contains no copyrighted game text beyond short quotes
+          required: true

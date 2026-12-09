@@ -1,0 +1,12 @@
+# The environment bgrl is tested on. Install with
+#   pip install -e .[nn,dev] -c constraints.txt
+# The torch pin is a CUDA 12.8+ build. For another CUDA version or a
+# CPU-only machine, install torch for your platform first and drop or
+# edit the torch line (see docs/install.md).
+numpy==2.0.2
+packaging==24.2
+torch==2.12.0+cu132
+safetensors>=0.4
+pytest==9.1.0
+# dash extra (bgrl-dash serves plotly.js 4.1.1 from this package):
+plotly==7.2.0

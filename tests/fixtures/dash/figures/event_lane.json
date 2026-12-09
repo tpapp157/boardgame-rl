@@ -1,0 +1,329 @@
+{
+ "data": [
+  {
+   "hovertemplate": "%{text}<br>x: %{x}<extra></extra>",
+   "marker": {
+    "color": "#666666",
+    "line": {
+     "color": "#666666",
+     "width": 1.5
+    },
+    "size": 10,
+    "symbol": "triangle-right"
+   },
+   "meta": {
+    "no_smooth": false,
+    "role": "event",
+    "run": null
+   },
+   "mode": "markers",
+   "name": "resume",
+   "text": [
+    "<b>resume</b> (hx_ts_mixaug)"
+   ],
+   "type": "scatter",
+   "x": [
+    140000
+   ],
+   "y": [
+    "hx_ts_mixaug"
+   ]
+  },
+  {
+   "hovertemplate": "%{text}<br>x: %{x}<extra></extra>",
+   "marker": {
+    "color": "#666666",
+    "line": {
+     "color": "#666666",
+     "width": 1.5
+    },
+    "size": 10,
+    "symbol": "diamond"
+   },
+   "meta": {
+    "no_smooth": false,
+    "role": "event",
+    "run": null
+   },
+   "mode": "markers",
+   "name": "config change",
+   "text": [
+    "<b>config change</b> (hx_ts_mixaug)<br>learner.ratio_tol  0.02 -> 0.05  [FREE]",
+    "<b>config change</b> (hx_ts_3p)<br>x"
+   ],
+   "type": "scatter",
+   "x": [
+    172000,
+    90000
+   ],
+   "y": [
+    "hx_ts_mixaug",
+    "hx_ts_3p"
+   ]
+  },
+  {
+   "hovertemplate": "%{text}<br>x: %{x}<extra></extra>",
+   "marker": {
+    "color": "#666666",
+    "line": {
+     "color": "#666666",
+     "width": 1.5
+    },
+    "size": 10,
+    "symbol": "triangle-up"
+   },
+   "meta": {
+    "no_smooth": false,
+    "role": "event",
+    "run": null
+   },
+   "mode": "markers",
+   "name": "fork",
+   "text": [
+    "<b>fork</b> (hx_ts_mixaug)<br>from hx_ts_3p/130000"
+   ],
+   "type": "scatter",
+   "x": [
+    130000
+   ],
+   "y": [
+    "hx_ts_mixaug"
+   ]
+  },
+  {
+   "hovertemplate": "%{text}<br>x: %{x}<extra></extra>",
+   "marker": {
+    "color": "#dc3c3d",
+    "line": {
+     "color": "#dc3c3d",
+     "width": 1.5
+    },
+    "size": 10,
+    "symbol": "circle"
+   },
+   "meta": {
+    "no_smooth": false,
+    "role": "event",
+    "run": null
+   },
+   "mode": "markers",
+   "name": "stage failed",
+   "text": [
+    "<b>stage failed</b> (hx_ts_3p)"
+   ],
+   "type": "scatter",
+   "x": [
+    100000
+   ],
+   "y": [
+    "hx_ts_3p"
+   ]
+  }
+ ],
+ "layout": {
+  "annotations": [],
+  "shapes": [],
+  "showlegend": true,
+  "template": {
+   "layout": {
+    "colorscale": {
+     "diverging": [
+      [
+       0.0,
+       "#0f4a96"
+      ],
+      [
+       0.125,
+       "#2370cd"
+      ],
+      [
+       0.25,
+       "#6aabf1"
+      ],
+      [
+       0.375,
+       "#b6d5f8"
+      ],
+      [
+       0.5,
+       "#efefef"
+      ],
+      [
+       0.625,
+       "#fbd0b9"
+      ],
+      [
+       0.75,
+       "#f59a6b"
+      ],
+      [
+       0.875,
+       "#d3581a"
+      ],
+      [
+       1.0,
+       "#8f3a0c"
+      ]
+     ],
+     "sequential": [
+      [
+       0.0,
+       "#cce3fd"
+      ],
+      [
+       0.1667,
+       "#9dc8f7"
+      ],
+      [
+       0.3333,
+       "#6aabf1"
+      ],
+      [
+       0.5,
+       "#338ced"
+      ],
+      [
+       0.6667,
+       "#2370cd"
+      ],
+      [
+       0.8333,
+       "#1757ac"
+      ],
+      [
+       1.0,
+       "#0e3d7e"
+      ]
+     ]
+    },
+    "colorway": [
+     "#257de0",
+     "#8c5a2b",
+     "#00857a",
+     "#7b2f9e"
+    ],
+    "font": {
+     "color": "#191919",
+     "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
+     "size": 14
+    },
+    "hoverlabel": {
+     "bgcolor": "#ffffff",
+     "bordercolor": "#c2c2c2",
+     "font": {
+      "color": "#191919",
+      "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "size": 14
+     }
+    },
+    "hovermode": "closest",
+    "legend": {
+     "bgcolor": "rgba(0,0,0,0)",
+     "font": {
+      "color": "#666666"
+     },
+     "orientation": "h",
+     "x": 1,
+     "xanchor": "right",
+     "y": 1.02,
+     "yanchor": "bottom"
+    },
+    "margin": {
+     "b": 48,
+     "l": 56,
+     "r": 24,
+     "t": 40
+    },
+    "paper_bgcolor": "#ffffff",
+    "plot_bgcolor": "#ffffff",
+    "title": {
+     "font": {
+      "color": "#191919",
+      "size": 16
+     },
+     "x": 0,
+     "xanchor": "left"
+    },
+    "xaxis": {
+     "automargin": true,
+     "gridcolor": "#e7e7e7",
+     "gridwidth": 1,
+     "linecolor": "#c2c2c2",
+     "linewidth": 1,
+     "showline": true,
+     "showspikes": true,
+     "spikecolor": "#666666",
+     "spikedash": "solid",
+     "spikemode": "across",
+     "spikesnap": "cursor",
+     "spikethickness": 1,
+     "tickcolor": "#c2c2c2",
+     "tickfont": {
+      "color": "#666666",
+      "size": 13
+     },
+     "ticklen": 4,
+     "ticks": "outside",
+     "title": {
+      "font": {
+       "color": "#666666",
+       "size": 14
+      }
+     },
+     "zeroline": false
+    },
+    "yaxis": {
+     "automargin": true,
+     "gridcolor": "#e7e7e7",
+     "gridwidth": 1,
+     "linecolor": "#c2c2c2",
+     "linewidth": 1,
+     "showline": true,
+     "tickcolor": "#c2c2c2",
+     "tickfont": {
+      "color": "#666666",
+      "size": 13
+     },
+     "ticklen": 4,
+     "ticks": "outside",
+     "title": {
+      "font": {
+       "color": "#666666",
+       "size": 14
+      }
+     },
+     "zeroline": false
+    }
+   }
+  },
+  "uirevision": "lane",
+  "xaxis": {
+   "title": {
+    "text": "training step"
+   }
+  },
+  "yaxis": {
+   "categoryarray": [
+    "hx_ts_3p",
+    "hx_ts_mixaug"
+   ],
+   "categoryorder": "array",
+   "showgrid": false,
+   "title": {
+    "text": ""
+   },
+   "type": "category"
+  }
+ },
+ "meta": {
+  "mode": "light",
+  "scale": {},
+  "size": {
+   "chrome_h": 64,
+   "kind": "rows",
+   "row_h": 40,
+   "rows": 2
+  },
+  "x": "step"
+ }
+}

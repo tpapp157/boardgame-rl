@@ -1,0 +1,15 @@
+== goofspiel [n_cards=4, num_players=2] ply 3/3  round 1  phase bid
+flags: CURTAIN
+prompt: bid
+waiting for P1
+CURTAIN: pass the device to P1 and confirm to continue
+
+players:
+  seat  label  points
+  ----  -----  ------
+  0     P0     2
+  1     P1     0
+public:
+  round   1
+  prize   4
+  points  [2, 0]

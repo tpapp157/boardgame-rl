@@ -1,0 +1,273 @@
+{
+ "config": {
+  "config_version": 1,
+  "eval": {
+   "actors": 2,
+   "anchors": [
+    "bot:random",
+    "bot:investor",
+    "bot:clock"
+   ],
+   "device": "cpu",
+   "enabled": true,
+   "families": [
+    "3p"
+   ],
+   "games_per_cell": 16,
+   "include_prev": true,
+   "include_seating": true,
+   "k": 8,
+   "n_boot": 100
+  },
+  "game": {},
+  "gpumon": {
+   "enabled": true,
+   "interval_s": 30.0,
+   "timeout_s": 20.0
+  },
+  "learner": {
+   "adv_epoch_mode": "none",
+   "adv_norm": "none",
+   "alarms": {},
+   "aux": [],
+   "batch_size": 128,
+   "betas": [
+    0.9,
+    0.999
+   ],
+   "c_bar": 1.0,
+   "c_ce": 0.0,
+   "c_ent": 1.0,
+   "c_seat": 0.0,
+   "cap": 64,
+   "cross_segment": false,
+   "entropy_floor": {},
+   "epochs_per_cycle": 1,
+   "eps": 1e-08,
+   "family_weight": {},
+   "forward_batch": 2048,
+   "gamma": 1.0,
+   "grad_clip": null,
+   "huber_delta": 1.0,
+   "k_shape": 0.0,
+   "kl_stop": {
+    "kl_target": 0.1,
+    "lr_factor": 0.5,
+    "mode": "off"
+   },
+   "lam": {
+    "margin": 0.8,
+    "win": 0.8
+   },
+   "lr": 0.0005,
+   "max_window_shards": 1,
+   "min_pool_ratio": 4.0,
+   "need_rows": null,
+   "neurd_beta": 2.0,
+   "neurd_clip": 100.0,
+   "operator": "neurd",
+   "optimizer": "adamw",
+   "other_cap": 16,
+   "other_row_weight": 1.0,
+   "parity": null,
+   "parity_mode": false,
+   "pg_rho_bar": 1.0,
+   "phase_cap": {},
+   "phase_weight": {},
+   "ppo_clip": 0.2,
+   "privileged_baseline": false,
+   "probe_every": 100,
+   "probe_rows": 1024,
+   "prox": {
+    "coef": 0.0,
+    "kl_target": 0.02,
+    "mode": "off"
+   },
+   "ratio_tol": 0.05,
+   "refs": [
+    {
+     "alpha": 0.05,
+     "kind": "ema",
+     "lag": {
+      "unit": "epochs",
+      "value": 3
+     },
+     "name": "magnet"
+    }
+   ],
+   "rho_bar": 1.0,
+   "row_margin": 1.2,
+   "seed": 0,
+   "shortfall_widen_window": false,
+   "steps_per_epoch": 4000,
+   "stream_weights": {
+    "margin": 0.5,
+    "win": 1.0
+   },
+   "targets": "gae",
+   "targets_from": "logged",
+   "tempered": "correct",
+   "unsampled_value_rows": false,
+   "value_coef": {},
+   "value_loss": {},
+   "value_rows_per_seat_game": 12,
+   "value_rows_unit": "per_seat_game",
+   "value_window": null,
+   "weight_decay": 0.05,
+   "window": {
+    "size": 0,
+    "unit": "all"
+   },
+   "window_shards": 1
+  },
+  "model": {
+   "aux": [],
+   "blocks": 6,
+   "broadcast": "film",
+   "builder": "bgrl.nn.trunk:build_reference_model",
+   "dim": 128,
+   "grid_geometry": {
+    "board": "hex"
+   },
+   "grid_kernel": {
+    "board": 3
+   },
+   "head_layers": 2,
+   "heads": 4,
+   "hlgauss": {},
+   "kernel": 3,
+   "max_seats": 0,
+   "priv_blocks": 1,
+   "self_attention": true,
+   "self_attn_max": 256,
+   "sum_pool": true,
+   "value_family": {
+    "win": "seat_vector"
+   }
+  },
+  "report": {
+   "alarms": {}
+  },
+  "retention": {
+   "keep_shards": 4
+  },
+  "selfplay": {
+   "actors": 8,
+   "bot_actors": {},
+   "bot_inline_budget_ms": 50.0,
+   "cold_start": true,
+   "count_truncated": false,
+   "k": 128,
+   "max_abandoned": 0,
+   "max_games": null,
+   "min_games": null,
+   "perf_interval_s": 5.0,
+   "play": {
+    "bootstrap": "value",
+    "bootstrap_blend": null,
+    "greedy": false,
+    "log_others": "none",
+    "max_decisions": 100000,
+    "random_opening_plies": 0,
+    "symmetry": false,
+    "temperature": 1.0,
+    "turn_cap": null
+   },
+   "progress_s": 10.0,
+   "ready_timeout_s": 300.0,
+   "seating": [
+    {
+     "families": null,
+     "fill": "independent",
+     "learner_slots": "all",
+     "name": "mirror",
+     "num_players": null,
+     "others": [],
+     "paired": false,
+     "weight": 0.8,
+     "weight_schedule": null
+    },
+    {
+     "families": null,
+     "fill": "independent",
+     "learner_slots": 1,
+     "name": "vs_bots",
+     "num_players": null,
+     "others": [
+      {
+       "agent": "bot:investor",
+       "pool": null,
+       "w": 1.0
+      },
+      {
+       "agent": "bot:clock",
+       "pool": null,
+       "w": 1.0
+      }
+     ],
+     "paired": false,
+     "weight": 0.2,
+     "weight_schedule": null
+    }
+   ],
+   "server": {
+    "bake": true,
+    "cache_policy": "every_pass",
+    "device": "cuda",
+    "drain_s": 2.0,
+    "flush_ms": 3.0,
+    "gc_every": 50,
+    "max_batch": 512,
+    "max_resident_models": 8,
+    "memory_fraction": 0.25,
+    "stats_every_s": 30.0,
+    "threads": 4
+   },
+   "server_entry": "bgrl.nn.server:serve_entry",
+   "server_extra": {},
+   "slow_K": 4,
+   "specs": [
+    {
+     "family": "3p",
+     "gen": "classic",
+     "param_schedules": {},
+     "params": {
+      "num_players": 3
+     },
+     "weight": 1.0,
+     "weight_schedule": null
+    }
+   ],
+   "target_inflight": 512,
+   "target_rows": null,
+   "tolerate_actor_loss": false,
+   "wall_minutes": null
+  },
+  "train": {
+   "device": "cuda",
+   "memory_fraction": 0.5,
+   "threads": 6
+  }
+ },
+ "diff": [
+  {
+   "class": "FREE",
+   "compatible": false,
+   "new": 307200,
+   "old": null,
+   "path": "selfplay.target_rows"
+  },
+  {
+   "class": "FREE",
+   "compatible": false,
+   "new": 2000,
+   "old": 4000,
+   "path": "learner.steps_per_epoch"
+  }
+ ],
+ "n": 2,
+ "replaced_at": {
+  "cycle": 1,
+  "step": 4000
+ }
+}

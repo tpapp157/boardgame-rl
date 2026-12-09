@@ -1,0 +1,84 @@
+BGRL FRAMEWORK FEEDBACK -- FROM THE <GAME> IMPLEMENTATION
+================================================================================
+Living document. Started <date> (<phase>, against bgrl <version>). Kept up to
+date through every <P> task, training run and evaluation. Audience: the bgrl
+maintainers. Posted to the bgrl Discussions, category Game feedback:
+<discussion link, once posted>.
+
+What is new about this game for bgrl: <one paragraph -- the traits from plan
+sec 3 that stress the framework>.
+
+
+0. HOW TO MAINTAIN THIS FILE
+================================================================================
+WHAT BELONGS HERE: an entry must pass all three questions. Ask them before
+writing it, and again before every post.
+  1. Would something in bgrl change? Name the code, setting, message or doc
+     page. A fix in the game, its data or its tools is not feedback.
+  2. Would it help other games? State the problem without this game's name,
+     components or rules. If nothing is left, it is not feedback.
+  3. Did it happen? Met in practice, or checked in bgrl's docs and code. A
+     worry about something not tried yet is a risk for the plan.
+Otherwise write it down elsewhere:
+  rulebook, scans, images, transcription      -> SOURCES.txt
+  unclear rules, how a rule is modelled       -> plan (house rules, decisions)
+  worries, things to measure later            -> plan (risks, traps)
+  game bugs, workflow lessons, tuning results -> PROGRESS.txt
+Example that does NOT belong: "the rulebook prints icons inside sentences, so
+text extraction loses them". True and costly, but about one rulebook; no
+change to bgrl would help the next game. It goes in SOURCES.txt.
+A few solid entries beat a long list. No entries is a fine result.
+
+  * Every session that touches the framework ends by updating this file:
+    add entries, update Status / History of existing ones, refresh sec 1.
+  * Entries are never deleted. Wrong -> RETRACTED (why). Fails the three
+    questions -> RETRACTED (game-specific), and its content moves to the right
+    file. Fixed -> FIXED (bgrl change / version).
+  * IDs are permanent: C<n> critiques, P<n> positives, in order found.
+  * Evidence is concrete: file:line, test name, error text, run id + cycle,
+    a measured number. VERIFIED (checked) or SUSPECTED (the problem was seen,
+    its cause is a guess; which task checks).
+  * Record COST where known: hours, lines of workaround, throughput.
+  * Positives matter as much as critiques.
+  * Link matching bgrl issues / discussions (other games hitting the same
+    problem is evidence).
+  * Do not modify bgrl from a game task; work around it and record it here.
+  * Mark what changed since the last post (sec 1 "Posts").
+
+ENTRY TEMPLATE (keep the field order)
+  C<n>  <HIGH|MED|LOW>  <title>
+      Status:     OPEN | WORKAROUND | FIXED (<bgrl version>) | WONTFIX |
+                  RETRACTED (<why>)   [+ issue / discussion link]
+      Evidence:   VERIFIED | SUSPECTED (check in <P>-nn) -- <refs>
+      Area:       core | schema | policy | nn | learn | runtime | eval |
+                  play | render | dash | testing | docs
+      Applies to: <which kind of games, without naming this one>
+      Found:      <date> <task>
+      Problem:    <what bgrl does or fails to do; this game only as example>
+      Workaround: <...>
+      Cost:       <...>
+      Suggestion: <what to change in bgrl>
+      History:    <date: change>
+  P<n>  <title>
+      Evidence, Area, Found, Impact, History
+
+SEVERITY: HIGH blocks progress or silently produces wrong results; MED forces
+a workaround or costs measurable throughput / time; LOW friction / docs.
+
+
+1. SUMMARY (refresh at the end of every session)
+================================================================================
+As of <date> (<phase>, bgrl <version>).
+  Critiques: <n>  HIGH <n> | MED <n> | LOW <n>   OPEN <n> | FIXED <n> ...
+  Positives: <n>
+  Top issues for the maintainers:
+    1. C<n> <one line>
+  Posts: <date: link (entries included)> / "not posted yet"
+
+
+2. CRITIQUES
+================================================================================
+
+
+3. POSITIVES
+================================================================================

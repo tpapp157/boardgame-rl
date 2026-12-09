@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bgrl-dash</title>
+<link rel="stylesheet" href="/theme.css">
+<link rel="stylesheet" href="/static/style.css">
+<script src="/static/vendor/plotly.min.js"></script>
+<script type="importmap">{"imports": {"bgrl-dash/": "/static/"}}</script>
+<script type="module" src="/static/app.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="game" id="game">Training dashboard</span>
+    <span class="scope-detail mono" id="scope-detail"></span>
+  </div>
+  <nav id="nav" aria-label="Views"></nav>
+  <div class="status">
+    <span id="asof" class="meta"></span>
+    <!-- below 1400 px the controls fold into this menu -->
+    <button id="more" class="more-btn" type="button" aria-haspopup="true" aria-expanded="false"
+            aria-controls="status-menu" aria-label="More: refresh, auto-refresh, copy link, save view"
+            title="Refresh, auto-refresh, copy link, save view">…</button>
+    <div id="status-menu" class="status-menu">
+    <button id="refresh" type="button" title="Re-read the runs now">Refresh</button>
+    <label class="toggle" title="Re-read the runs every 60 s while this tab is visible; on by default (your choice is kept in the link)">
+      <input id="autopoll" type="checkbox"> Auto-refresh 60 s
+    </label>
+    <button id="copylink" type="button" title="Copy a link to this view">Copy link</button>
+    <span class="saveview-wrap">
+      <button id="saveview" type="button" aria-expanded="false" aria-controls="saveview-pop"
+              title="Name this view to reopen it later (#view=name)">Save view</button>
+      <div id="saveview-pop" class="saveview-pop panel" hidden></div>
+    </span>
+    </div>
+  </div>
+</header>
+<div id="banner" class="banner" hidden></div>
+<div id="runbar" class="runbar" role="group" aria-label="Selected runs" hidden></div>
+<main id="main"></main>
+<div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>

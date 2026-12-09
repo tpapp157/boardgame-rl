@@ -1,0 +1,343 @@
+{
+ "config": {
+  "config_version": 1,
+  "eval": {
+   "actors": 2,
+   "anchors": [
+    "bot:random",
+    "bot:greedy1",
+    "bot:sane"
+   ],
+   "device": "cpu",
+   "enabled": true,
+   "families": [
+    "classic"
+   ],
+   "games_per_cell": 16,
+   "include_prev": true,
+   "include_seating": true,
+   "k": 8,
+   "n_boot": 100
+  },
+  "game": {},
+  "gpumon": {
+   "enabled": true,
+   "interval_s": 30.0,
+   "timeout_s": 20.0
+  },
+  "learner": {
+   "adv_epoch_mode": "none",
+   "adv_norm": "none",
+   "alarms": {},
+   "aux": [],
+   "batch_size": 256,
+   "betas": [
+    0.9,
+    0.999
+   ],
+   "c_bar": 1.0,
+   "c_ce": 0.0,
+   "c_ent": 1.0,
+   "c_seat": 0.0,
+   "cap": 64,
+   "cross_segment": false,
+   "entropy_floor": {},
+   "epochs_per_cycle": 1,
+   "eps": 1e-08,
+   "family_weight": {},
+   "forward_batch": 256,
+   "gamma": 1.0,
+   "grad_clip": null,
+   "huber_delta": 1.0,
+   "k_shape": 0.0,
+   "kl_stop": {
+    "kl_target": 0.1,
+    "lr_factor": 0.5,
+    "mode": "off"
+   },
+   "lam": {
+    "margin": 0.95,
+    "win": 0.95
+   },
+   "lr": 0.0005,
+   "max_window_shards": 1,
+   "min_pool_ratio": 4.0,
+   "need_rows": null,
+   "neurd_beta": 2.0,
+   "neurd_clip": 100.0,
+   "operator": "neurd",
+   "optimizer": "adamw",
+   "other_cap": 16,
+   "other_row_weight": 1.0,
+   "parity": null,
+   "parity_mode": false,
+   "pg_rho_bar": 1.0,
+   "phase_cap": {},
+   "phase_weight": {},
+   "ppo_clip": 0.2,
+   "privileged_baseline": false,
+   "probe_every": 100,
+   "probe_rows": 1024,
+   "prox": {
+    "coef": 0.0,
+    "kl_target": 0.02,
+    "mode": "off"
+   },
+   "ratio_tol": 0.05,
+   "refs": [
+    {
+     "alpha": 0.05,
+     "kind": "ema",
+     "lag": {
+      "unit": "steps",
+      "value": 2000
+     },
+     "name": "magnet"
+    }
+   ],
+   "rho_bar": 1.0,
+   "row_margin": 1.2,
+   "seed": 0,
+   "shortfall_widen_window": false,
+   "steps_per_epoch": 2000,
+   "stream_weights": {
+    "margin": 1.0,
+    "win": 1.0
+   },
+   "targets": "gae",
+   "targets_from": "logged",
+   "tempered": "correct",
+   "unsampled_value_rows": false,
+   "value_coef": {},
+   "value_loss": {},
+   "value_rows_per_seat_game": 12,
+   "value_rows_unit": "per_seat_game",
+   "value_window": null,
+   "weight_decay": 0.05,
+   "window": {
+    "size": 0,
+    "unit": "all"
+   },
+   "window_shards": 1
+  },
+  "model": {
+   "aux": [],
+   "blocks": 3,
+   "broadcast": "film",
+   "builder": "bgrl.nn.trunk:build_reference_model",
+   "dim": 128,
+   "head_layers": 2,
+   "heads": 4,
+   "hlgauss": {},
+   "kernel": 3,
+   "max_seats": 0,
+   "priv_blocks": 1,
+   "self_attention": true,
+   "self_attn_max": 256,
+   "sum_pool": true,
+   "value_family": {}
+  },
+  "report": {
+   "alarms": {}
+  },
+  "retention": {
+   "keep_shards": 4
+  },
+  "selfplay": {
+   "actors": 8,
+   "cold_start": true,
+   "count_truncated": false,
+   "k": 128,
+   "max_abandoned": 0,
+   "max_games": null,
+   "min_games": null,
+   "perf_interval_s": 5.0,
+   "play": {
+    "bootstrap": "value",
+    "bootstrap_blend": null,
+    "greedy": false,
+    "log_others": "none",
+    "max_decisions": 100000,
+    "random_opening_plies": 0,
+    "symmetry": false,
+    "temperature": 1.0,
+    "turn_cap": null
+   },
+   "progress_s": 10.0,
+   "ready_timeout_s": 300.0,
+   "seating": [
+    {
+     "families": null,
+     "fill": "independent",
+     "learner_slots": "all",
+     "name": "mirror",
+     "num_players": null,
+     "others": [],
+     "paired": false,
+     "weight": 0.9,
+     "weight_schedule": null
+    },
+    {
+     "families": null,
+     "fill": "independent",
+     "learner_slots": 1,
+     "name": "vs_sane",
+     "num_players": null,
+     "others": [
+      {
+       "agent": "bot:sane",
+       "pool": null,
+       "w": 1.0
+      }
+     ],
+     "paired": false,
+     "weight": 0.1,
+     "weight_schedule": null
+    }
+   ],
+   "server": {
+    "bake": true,
+    "cache_policy": "every_pass",
+    "device": "cuda",
+    "drain_s": 2.0,
+    "flush_ms": 3.0,
+    "gc_every": 50,
+    "max_batch": 512,
+    "max_resident_models": 8,
+    "memory_fraction": 0.25,
+    "stats_every_s": 30.0,
+    "threads": 4
+   },
+   "server_entry": "bgrl.nn.server:serve_entry",
+   "server_extra": {},
+   "specs": [
+    {
+     "family": "classic",
+     "gen": "classic",
+     "param_schedules": {
+      "exped_cost": {
+       "at": [
+        4.0,
+        30.0
+       ],
+       "clock": "cycle",
+       "value": [
+        0.0,
+        20.0
+       ]
+      }
+     },
+     "params": {},
+     "weight": 0.8,
+     "weight_schedule": null
+    },
+    {
+     "family": "expansion",
+     "gen": "expansion",
+     "param_schedules": {
+      "exped_cost": {
+       "at": [
+        4.0,
+        30.0
+       ],
+       "clock": "cycle",
+       "value": [
+        0.0,
+        20.0
+       ]
+      }
+     },
+     "params": {},
+     "weight": 0.2,
+     "weight_schedule": null
+    }
+   ],
+   "target_inflight": 512,
+   "target_rows": null,
+   "tolerate_actor_loss": false,
+   "wall_minutes": null
+  },
+  "train": {
+   "device": "cuda",
+   "memory_fraction": 0.5,
+   "threads": 6
+  }
+ },
+ "diff": [
+  {
+   "class": "DATA",
+   "compatible": false,
+   "new": {
+    "exped_cost": {
+     "at": [
+      4.0,
+      18.0,
+      24.0,
+      34.0
+     ],
+     "clock": "cycle",
+     "value": [
+      0.0,
+      10.0,
+      10.0,
+      20.0
+     ]
+    }
+   },
+   "old": {
+    "exped_cost": {
+     "at": [
+      4.0,
+      30.0
+     ],
+     "clock": "cycle",
+     "value": [
+      0.0,
+      20.0
+     ]
+    }
+   },
+   "path": "selfplay.specs.0.param_schedules"
+  },
+  {
+   "class": "DATA",
+   "compatible": false,
+   "new": {
+    "exped_cost": {
+     "at": [
+      4.0,
+      18.0,
+      24.0,
+      34.0
+     ],
+     "clock": "cycle",
+     "value": [
+      0.0,
+      10.0,
+      10.0,
+      20.0
+     ]
+    }
+   },
+   "old": {
+    "exped_cost": {
+     "at": [
+      4.0,
+      30.0
+     ],
+     "clock": "cycle",
+     "value": [
+      0.0,
+      20.0
+     ]
+    }
+   },
+   "path": "selfplay.specs.1.param_schedules"
+  }
+ ],
+ "n": 2,
+ "replaced_at": {
+  "cycle": 18,
+  "step": 36000
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "LegalMoveView",
+ "type": "object",
+ "properties": {
+  "id": {
+   "type": "string"
+  },
+  "move": {},
+  "notation": {
+   "type": "string"
+  },
+  "label": {
+   "type": "string"
+  },
+  "group": {
+   "type": "string"
+  },
+  "anchor_paths": {
+   "type": "array",
+   "items": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   }
+  },
+  "hints": {
+   "type": "object"
+  }
+ },
+ "required": [
+  "id",
+  "move",
+  "notation",
+  "label"
+ ],
+ "additionalProperties": false
+}

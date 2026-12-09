@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bgrl play</title>
+<link rel="stylesheet" href="/web/style.css">
+</head>
+<body>
+<header id="top">
+  <span id="game-title">bgrl</span>
+  <span id="status" aria-live="polite"></span>
+  <span id="banners"></span>
+  <span class="spacer"></span>
+  <button id="btn-new" type="button" title="New game">New</button>
+</header>
+<main id="main">
+  <section id="board-col">
+    <div id="board" tabindex="0" aria-label="game board"></div>
+    <div id="chooser" hidden></div>
+    <div id="selectbar" hidden></div>
+    <div id="actionbar" aria-label="legal moves"></div>
+    <div id="controls"></div>
+    <div id="historybar"></div>
+  </section>
+  <aside id="side">
+    <div id="prompt" aria-live="polite"></div>
+    <div id="info"></div>
+    <div id="diag"></div>
+    <h3>Log</h3>
+    <ol id="log"></ol>
+  </aside>
+</main>
+<div id="curtain" hidden></div>
+<dialog id="setup"></dialog>
+<div id="toast" role="alert" hidden></div>
+<script type="module">
+  import { boot } from "/web/controls.js";
+  boot().catch((e) => { document.getElementById("status").textContent = "error: " + e.message; });
+</script>
+</body>
+</html>

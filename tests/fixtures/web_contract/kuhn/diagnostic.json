@@ -1,0 +1,113 @@
+{
+ "acting_seat": 1,
+ "awaiting": {
+  "kind": "external",
+  "seats": [
+   1
+  ],
+  "simultaneous": [],
+  "submitted": [],
+  "thinking": false
+ },
+ "capabilities": {
+  "branch": true,
+  "normal_undo": true,
+  "reasons": [],
+  "save_load": true
+ },
+ "curtain": false,
+ "device": "cpu",
+ "game": "bgrl.games.kuhn:KUHN2",
+ "head_ply": 1,
+ "history_epoch": 0,
+ "legal": [
+  {
+   "anchor_paths": [],
+   "group": "bet",
+   "hints": {
+    "blocks_undo": false
+   },
+   "id": "m0",
+   "label": "check",
+   "move": "p",
+   "notation": "p"
+  },
+  {
+   "anchor_paths": [],
+   "group": "bet",
+   "hints": {
+    "blocks_undo": false
+   },
+   "id": "m1",
+   "label": "bet",
+   "move": "b",
+   "notation": "b"
+  }
+ ],
+ "legal_seat": 1,
+ "over": null,
+ "phase": "bet",
+ "play_mode": "diagnostic",
+ "playback": {
+  "delay_ms": 0,
+  "mode": "manual"
+ },
+ "ply": 1,
+ "prompt": "check or bet",
+ "seed_fingerprint": "7902699be42c",
+ "since_my_turn": [],
+ "slots": [
+  {
+   "controller_kind": "external",
+   "forfeited": false,
+   "label": "external:human",
+   "seats": [
+    0
+   ],
+   "slot": 0,
+   "thinking": false
+  },
+  {
+   "controller_kind": "external",
+   "forfeited": false,
+   "label": "external:human",
+   "seats": [
+    1
+   ],
+   "slot": 1,
+   "thinking": false
+  }
+ ],
+ "spec_summary": "num_players=2",
+ "spoiled": false,
+ "submitted": [],
+ "text_format_version": 1,
+ "turn": 1,
+ "turn_unit": "player_turn",
+ "undo_depth": 1,
+ "union_view": true,
+ "version": 1,
+ "view": {
+  "players": [
+   {
+    "chips_in": 1,
+    "label": "P0",
+    "seat": 0
+   },
+   {
+    "chips_in": 1,
+    "label": "P1",
+    "seat": 1
+   }
+  ],
+  "private": {
+   "card": "K"
+  },
+  "public": {
+   "actions": "p",
+   "pot": 2
+  }
+ },
+ "viewing_past": false,
+ "warnings": []
+}

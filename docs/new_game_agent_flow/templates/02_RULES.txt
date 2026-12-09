@@ -1,0 +1,32 @@
+<GAME> -- RULES (authority for the implementation)
+================================================================================
+Cleaned from source/<file>_raw.txt (<version>), <date>. Numbered R01..Rnn in
+rulebook order; [p<n>] / [<section>] = source location. This file restates
+the rules; interpretation (house rules H<n>) lives in the plan.
+# Keep the rulebook's wording where it is precise. Split compound rules so
+# each R<n> can be mapped to one code path and one test later.
+
+COMPONENTS
+================================================================================
+R01 <component, count, values>                                     [p<n>]
+
+SETUP
+================================================================================
+R0x <...>
+
+TURN STRUCTURE / ACTIONS / SCORING / END OF GAME
+================================================================================
+R1x <...>
+
+VARIANTS AND PLAYER-COUNT CHANGES
+================================================================================
+R3x <...>
+
+FAQ / ERRATA FOLDED IN
+================================================================================
+# Which R<n> each changes, and the source.
+
+GAPS AND AMBIGUITIES (input to the house-rule register)
+================================================================================
+# Every unclear, missing or contradictory point. No ruling here.
+G1  R<n>: <what is unclear>. Readings: (a) ... (b) ...

@@ -1,0 +1,69 @@
+{
+ "builder": "hexrailway.trunk:build_all",
+ "builders_version": "2",
+ "clocks": {
+  "cycle": 70,
+  "epoch": 71,
+  "step": 142000
+ },
+ "config_segment": 0,
+ "created": "2026-11-22T01:24:16-0500",
+ "framework_version": "0.3.0",
+ "game": "hexrailway.game3:GAME_V3",
+ "heads": [
+  "auction",
+  "bid",
+  "pass",
+  "build",
+  "special",
+  "dividends",
+  "stop",
+  "action_type"
+ ],
+ "metrics": {
+  "epoch": 71,
+  "minutes": 12.6125,
+  "parts_median": {
+   "L_pol": 0.05866500735282898,
+   "L_ref": 0.03557237423956394,
+   "L_ref:magnet": 0.03557237423956394,
+   "L_v:margin": 0.41968122124671936,
+   "L_v:win": 0.5877339839935303,
+   "kl:magnet": 0.17786186933517456,
+   "loss": 1.1004523038864136,
+   "n_all_illegal": 0.0,
+   "neurd_clip_frac": 0.0,
+   "neurd_gate_frac": 0.09731690585613251
+  },
+  "round": 5,
+  "shards": [
+   "shard_000005.bgrl.gz"
+  ],
+  "step": 142000,
+  "steps": 2000,
+  "stopped": [
+   "steps"
+  ]
+ },
+ "model_version": null,
+ "parent": {
+  "ckpt_id": "hx_ts_3p/130000",
+  "weights_hash": "99f218cd3bb65db7004915edd936173b396786343ec34d59ab7e15ea7c3151eb"
+ },
+ "refs": [
+  "magnet"
+ ],
+ "run_id": "hx_ts_mixaug",
+ "schema_hash": "e637b11a78188d966721c7a6c046c1e53f55ccd6013b0565d727b889d212edd3",
+ "step": 142000,
+ "streams": [
+  "win",
+  "margin"
+ ],
+ "value_family": {
+  "margin": "real_scalar",
+  "win": "seat_vector"
+ },
+ "weights_format": "safetensors",
+ "weights_hash": "b3061a06b53820f4301253bf97dfb5954b6385e7121a82006ed86064f33722c6"
+}

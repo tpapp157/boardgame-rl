@@ -1,0 +1,38 @@
+{
+ "builder": "bgrl.nn.trunk:build_reference_model",
+ "builders_version": "2",
+ "clocks": {
+  "cycle": 0,
+  "epoch": 0,
+  "step": 0
+ },
+ "config_segment": 0,
+ "created": "2026-11-15T10:50:46-0500",
+ "framework_version": "0.1.0",
+ "game": "lotsocards.game:GAME",
+ "heads": [
+  "play",
+  "disc",
+  "pile",
+  "deck"
+ ],
+ "metrics": null,
+ "model_version": null,
+ "parent": null,
+ "refs": [
+  "magnet"
+ ],
+ "run_id": "lt_v4",
+ "schema_hash": "4b6d13c481b1c7cdedcdcc54b3f97ee37570fe05dd28f8ee8e1a9155ea3ae13c",
+ "step": 0,
+ "streams": [
+  "win",
+  "margin"
+ ],
+ "value_family": {
+  "margin": "real_scalar",
+  "win": "sigmoid_scalar"
+ },
+ "weights_format": "safetensors",
+ "weights_hash": "07ba5f9ed2ea8e416afd12d2d00ef2aeeccd35e41167cb44317f7987cca58de9"
+}

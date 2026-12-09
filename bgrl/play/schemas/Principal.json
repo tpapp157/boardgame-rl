@@ -1,0 +1,33 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Principal",
+ "type": "object",
+ "properties": {
+  "id": {
+   "type": "string"
+  },
+  "kind": {
+   "type": "string",
+   "enum": [
+    "seat",
+    "spectator",
+    "spectator_seat",
+    "host"
+   ]
+  },
+  "seats": {
+   "type": "array",
+   "items": {
+    "type": "integer"
+   }
+  },
+  "may_reveal": {
+   "type": "boolean"
+  }
+ },
+ "required": [
+  "id",
+  "kind"
+ ],
+ "additionalProperties": false
+}

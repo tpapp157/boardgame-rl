@@ -1,0 +1,76 @@
+@font-face { font-family: "DejaVu Sans"; src: url("/fonts/DejaVuSans.ttf") format("truetype"); font-weight: normal; }
+@font-face { font-family: "DejaVu Sans"; src: url("/fonts/DejaVuSans-Bold.ttf") format("truetype"); font-weight: bold; }
+:root {
+  --paper: #faf8f3; --ink: #1a1a1a; --muted: #8a867e; --rule: #c8c4bb;
+  --accent: #e69f00; --legal: #56b4e9; --selected: #0072b2; --bad: #d55e00; --good: #009e73;
+  --panel: #ffffff;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "DejaVu Sans", system-ui, sans-serif; font-size: 14px; color: var(--ink); background: var(--paper); }
+svg text { font-kerning: none; }
+header#top { display: flex; align-items: center; gap: 12px; padding: 6px 12px; border-bottom: 1px solid var(--rule); background: var(--panel); }
+#game-title { font-weight: bold; }
+#status { color: var(--muted); }
+.spacer { flex: 1; }
+.banner { padding: 2px 8px; border-radius: 3px; font-size: 12px; font-weight: bold; color: #fff; margin-right: 4px; }
+.banner.past { background: #6b6b6b; } .banner.diagnostic { background: var(--accent); color: var(--ink); }
+.banner.spoiled { background: var(--bad); } .banner.branched { background: var(--selected); }
+.banner.curtain { background: var(--ink); } .banner.over { background: var(--good); }
+main#main { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 12px; padding: 12px; }
+@media (max-width: 800px) { main#main { grid-template-columns: 1fr; } }
+#board { position: relative; width: 100%; background: var(--panel); border: 1px solid var(--rule); border-radius: 4px; outline: none; user-select: none; }
+#board:focus-visible { box-shadow: 0 0 0 2px var(--legal); }
+#board .layer { position: absolute; inset: 0; pointer-events: none; }
+#board .layer svg, #board .layer img { width: 100%; height: 100%; display: block; }
+#board .base { position: relative; pointer-events: none; }
+#board .base svg, #board .base img { width: 100%; height: auto; display: block; }
+#board.clickable { cursor: pointer; }
+#board .empty { padding: 24px; color: var(--muted); }
+button { font: inherit; padding: 4px 10px; border: 1px solid var(--rule); border-radius: 4px; background: var(--panel); cursor: pointer; }
+button:hover:not(:disabled) { border-color: var(--ink); }
+button:disabled { opacity: 0.45; cursor: default; }
+button.primary { background: var(--selected); color: #fff; border-color: var(--selected); }
+#actionbar { margin-top: 8px; }
+#actionbar .group { margin: 4px 0; }
+#actionbar .group-name { color: var(--muted); font-size: 12px; margin-right: 6px; }
+#actionbar button { margin: 2px; }
+#actionbar input { width: 100%; padding: 4px 8px; margin-bottom: 4px; border: 1px solid var(--rule); border-radius: 4px; font: inherit; }
+#chooser, #selectbar { margin-top: 8px; padding: 6px; border: 1px solid var(--legal); border-radius: 4px; background: #eef7fd; }
+#chooser button, #selectbar button { margin: 2px; }
+#selectbar .on { background: var(--selected); color: #fff; }
+#controls { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+#controls label { color: var(--muted); font-size: 12px; }
+#historybar { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 2px; align-items: center; }
+#historybar .ply { min-width: 26px; padding: 1px 4px; font-size: 11px; border: 1px solid var(--rule); border-radius: 3px; background: var(--panel); cursor: pointer; }
+#historybar .ply.cursor { background: var(--ink); color: #fff; }
+#historybar .ply.flag { border-bottom: 2px solid var(--bad); }
+#historybar .variations { margin-left: 8px; font-size: 11px; }
+#historybar .ply.var { border-style: dashed; }
+aside#side { background: var(--panel); border: 1px solid var(--rule); border-radius: 4px; padding: 10px; max-height: calc(100vh - 80px); overflow: auto; }
+#prompt { font-weight: bold; margin-bottom: 8px; }
+#info table { border-collapse: collapse; margin-bottom: 8px; width: 100%; }
+#info th, #info td { text-align: left; padding: 2px 6px; border-bottom: 1px solid #eee; font-size: 13px; vertical-align: top; }
+#info th { color: var(--muted); font-weight: normal; }
+#info h4 { margin: 8px 0 4px; font-size: 12px; color: var(--muted); text-transform: uppercase; }
+h3 { margin: 10px 0 4px; font-size: 12px; color: var(--muted); text-transform: uppercase; }
+#log { margin: 0; padding-left: 20px; font-size: 13px; }
+#log li.mine-since { background: #fff6dd; }
+#log li.redacted { color: var(--muted); font-style: italic; }
+.chip { display: inline-block; padding: 0 5px; border-radius: 3px; font-size: 11px; font-weight: bold; color: #fff; margin-right: 4px; }
+#curtain { position: fixed; inset: 0; background: rgba(26, 26, 26, 0.96); color: #fff; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 16px; z-index: 10; font-size: 20px; }
+#curtain[hidden] { display: none; }
+dialog#setup { border: 1px solid var(--rule); border-radius: 6px; padding: 16px; min-width: 340px; }
+dialog#setup label { display: block; margin: 6px 0 2px; color: var(--muted); font-size: 12px; }
+dialog#setup select, dialog#setup input { font: inherit; width: 100%; padding: 3px; }
+dialog#setup .links { margin-top: 8px; font-size: 12px; word-break: break-all; }
+#toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: var(--bad); color: #fff; padding: 8px 14px; border-radius: 4px; z-index: 20; max-width: 80vw; }
+#tooltip { position: fixed; pointer-events: none; background: var(--ink); color: #fff; font-size: 12px; padding: 3px 6px; border-radius: 3px; z-index: 30; }
+#diag table { border-collapse: collapse; width: 100%; margin-bottom: 6px; font-size: 13px; }
+#diag td, #diag th { padding: 1px 6px; text-align: left; }
+#diag th { color: var(--muted); font-weight: normal; }
+#diag tr.chosen td { font-weight: bold; background: #e2e0dc; }
+#diag td.bar { width: 35%; } #diag td.bar span { display: block; height: 8px; background: #0072b2; }
+#diag .diag-sum { color: var(--muted); font-size: 12px; margin: 2px 0 6px; }
+#diag .diag-error { color: #d55e00; font-size: 13px; }
+#diag h4 { margin: 8px 0 4px; font-size: 12px; color: var(--muted); text-transform: uppercase; }
+#board .qtext { position: absolute; left: 4px; bottom: 4px; background: rgba(255,255,255,.92); border: 1px solid #ccc; padding: 2px 6px; font-size: 12px; max-width: 70%; pointer-events: none; }

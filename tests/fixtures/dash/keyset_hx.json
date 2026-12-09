@@ -1,0 +1,277 @@
+{
+ "abandoned": [],
+ "action_mix": [
+  "move"
+ ],
+ "actors": [],
+ "adv_scales.margin": [],
+ "adv_scales.win": [],
+ "behavior_prob.mean": [],
+ "behavior_prob.p05": [],
+ "behavior_prob.p95": [],
+ "counters.forward_rows": [],
+ "counters.forwarded_games": [],
+ "counters.games_drawn": [],
+ "counters.logged_games": [],
+ "counters.no_value_games": [],
+ "counters.pool_games": [],
+ "counters.probe_rows": [],
+ "counters.rows": [],
+ "decisions_per_turn.max": [],
+ "decisions_per_turn.p99": [],
+ "derived.admitted_fraction": [],
+ "derived.lifetime_presentations_est": [],
+ "derived.median_logged_length": [
+  "family"
+ ],
+ "derived.rows_by_family": [
+  "family"
+ ],
+ "derived.rows_by_phase": [
+  "phase"
+ ],
+ "derived.rows_by_role": [
+  "row_role"
+ ],
+ "derived.value_presentations_per_seat_game": [],
+ "derived.value_rows": [],
+ "derived.window_coverage.median": [],
+ "derived.window_coverage.overall": [],
+ "derived.window_coverage.p10": [],
+ "derived.window_coverage.p90": [],
+ "derived.window_coverage.per_family": [
+  "family"
+ ],
+ "entropy_norm": [
+  "phase"
+ ],
+ "game_diag.bid_cap_hits": [
+  "family",
+  "players"
+ ],
+ "game_diag.builds": [
+  "family",
+  "players"
+ ],
+ "game_diag.calls": [
+  "family",
+  "players"
+ ],
+ "game_diag.first_seat_win": [
+  "family",
+  "players"
+ ],
+ "game_diag.free_shares": [
+  "family",
+  "players"
+ ],
+ "game_diag.leader_ended": [
+  "family",
+  "players"
+ ],
+ "game_diag.major_dividends": [
+  "family",
+  "players"
+ ],
+ "game_diag.money_spread": [
+  "family",
+  "players"
+ ],
+ "game_diag.premium_initial": [
+  "family",
+  "players"
+ ],
+ "game_diag.premium_regular": [
+  "family",
+  "players"
+ ],
+ "game_diag.regular_auctions": [
+  "family",
+  "players"
+ ],
+ "game_diag.specials": [
+  "family",
+  "players"
+ ],
+ "game_diag.truncated": [
+  "family",
+  "players"
+ ],
+ "game_diag.turns": [
+  "family",
+  "players"
+ ],
+ "game_diag.winner_money": [
+  "family",
+  "players"
+ ],
+ "games": [],
+ "grad_norm.median": [],
+ "grad_norm.p99": [],
+ "grad_norm.sd": [],
+ "held_out.margin.explained_variance": [],
+ "held_out.margin.n": [],
+ "held_out.win.brier": [],
+ "held_out.win.bss": [],
+ "held_out.win.bss_by_decile": [
+  "decile"
+ ],
+ "held_out.win.n": [],
+ "issued": [],
+ "k": [],
+ "kl_stop.kl_target": [],
+ "metrics.effective_lag": [
+  "ref"
+ ],
+ "metrics.entropy": [
+  "head",
+  "phase"
+ ],
+ "metrics.neurd.neurd_clip_frac": [],
+ "metrics.neurd.neurd_gate_frac": [],
+ "metrics.probe_kl_end": [],
+ "metrics.ref_kl": [
+  "ref"
+ ],
+ "metrics.sign_agreement.agreement": [],
+ "metrics.sign_agreement.groups": [],
+ "metrics.sign_agreement.rows": [],
+ "metrics.trained_rows.by_family": [
+  "family"
+ ],
+ "metrics.trained_rows.by_phase": [
+  "phase"
+ ],
+ "metrics.trained_rows.by_role": [
+  "row_role"
+ ],
+ "min_games": [],
+ "minutes": [],
+ "mixture": [
+  "family"
+ ],
+ "pairs.complete": [],
+ "pairs.groups": [],
+ "pairs.incomplete": [],
+ "parts_median.L_pol": [],
+ "parts_median.L_ref": [],
+ "parts_median.L_ref:magnet": [],
+ "parts_median.L_v:margin": [],
+ "parts_median.L_v:win": [],
+ "parts_median.kl:magnet": [],
+ "parts_median.loss": [],
+ "parts_median.n_all_illegal": [],
+ "parts_median.neurd_clip_frac": [],
+ "parts_median.neurd_gate_frac": [],
+ "per_entry.decisions_mean": [
+  "entry"
+ ],
+ "per_entry.games": [
+  "entry"
+ ],
+ "per_entry.margin_mean": [
+  "entry"
+ ],
+ "per_entry.result_mean": [
+  "entry"
+ ],
+ "per_entry.rows": [
+  "entry"
+ ],
+ "per_family.games": [
+  "family"
+ ],
+ "per_family.median_len": [
+  "family"
+ ],
+ "per_family.resolved": [
+  "family"
+ ],
+ "per_family.rows": [
+  "family"
+ ],
+ "per_other_agent.decisions_mean": [
+  "agent"
+ ],
+ "per_other_agent.games": [
+  "agent"
+ ],
+ "per_other_agent.margin_mean": [
+  "agent"
+ ],
+ "per_other_agent.result_mean": [
+  "agent"
+ ],
+ "per_other_agent.rows": [
+  "agent"
+ ],
+ "per_phase.apply_ms": [
+  "phase"
+ ],
+ "per_phase.cells_ms": [
+  "phase"
+ ],
+ "per_phase.decisions_frac": [
+  "phase"
+ ],
+ "per_phase.encode_ms": [
+  "phase"
+ ],
+ "per_phase.legal_mean": [
+  "phase"
+ ],
+ "perf.bots.calls": [
+  "bot"
+ ],
+ "perf.bots.mean_ms": [
+  "bot"
+ ],
+ "perf.bots.p99_ms": [
+  "bot"
+ ],
+ "perf.server.actors_gone": [],
+ "perf.server.dropped": [],
+ "perf.server.errs": [],
+ "perf.server.fill": [
+  "bucket"
+ ],
+ "perf.server.forwards": [],
+ "perf.server.items": [],
+ "perf.server.passes": [],
+ "perf.server.pending": [],
+ "perf.server.queued": [],
+ "perf.server.reps": [],
+ "perf.server.reqs": [],
+ "plan.admit_truncated": [],
+ "plan.admitted_games": [],
+ "plan.cap": [],
+ "plan.pool_games": [],
+ "plan.rows": [],
+ "plan.rung": [],
+ "plan.shortfall": [],
+ "plan.widened_window": [],
+ "plan.window_shards_used": [],
+ "plan.with_replacement": [],
+ "ratio.mean": [],
+ "ratio.n": [],
+ "ratio.p05": [],
+ "ratio.p95": [],
+ "resolved_frac": [],
+ "rows_eligible": [],
+ "rows_other": [],
+ "rows_truncated": [],
+ "rows_usable": [],
+ "seating": [
+  "entry"
+ ],
+ "steady_s": [],
+ "steps": [],
+ "steps_logged": [],
+ "surplus": [],
+ "target_rows": [],
+ "timing.end_metrics_s": [],
+ "timing.plan_s": [],
+ "timing.probe_setup_s": [],
+ "timing.targets_s": [],
+ "timing.train_s": []
+}

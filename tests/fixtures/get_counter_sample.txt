@@ -1,0 +1,37 @@
+
+Timestamp                 CounterSamples
+---------                 --------------
+11/12/2026 8:39:38 PM     \\host\gpu adapter memory(luid_0x00000000_0x00010271_phys_0)\dedicated usage :
+                          2116804608
+
+                          \\host\gpu adapter memory(luid_0x00000000_0x000135c0_phys_0)\dedicated usage :
+                          0
+
+                          \\host\gpu adapter memory(luid_0x00000000_0x00013623_phys_0)\dedicated usage :
+                          1871872
+
+                          \\host\gpu adapter memory(luid_0x00000000_0x00010271_phys_0)\shared usage :
+                          151756800
+
+                          \\host\gpu adapter memory(luid_0x00000000_0x000135c0_phys_0)\shared usage :
+                          8192
+
+                          \\host\gpu adapter memory(luid_0x00000000_0x00013623_phys_0)\shared usage :
+                          524288
+
+                          \\host\gpu process memory(pid_10500_luid_0x00000000_0x00010271_phys_0)\shared usage :
+                          0
+
+                          \\host\gpu process memory(pid_10500_luid_0x00000000_0x000135c0_phys_0)\shared usage :
+                          0
+
+                          \\host\gpu process memory(pid_10952_luid_0x00000000_0x00010271_phys_0)\shared usage :
+                          319488
+
+                          \\host\gpu process memory(pid_11816_luid_0x00000000_0x00010271_phys_0)\shared usage :
+                          1097728
+
+                          \\host\gpu process memory(pid_11816_luid_0x00000000_0x000135c0_phys_0)\shared usage :
+                          1048576
+
+

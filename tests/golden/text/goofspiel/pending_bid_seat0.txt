@@ -1,0 +1,18 @@
+== goofspiel [n_cards=4, num_players=2] ply 1/1  round 0  phase bid
+prompt: bid
+waiting for P1
+
+players:
+  seat  label  points
+  ----  -----  ------
+  0     P0     0
+  1     P1     0
+public:
+  round   0
+  prize   2
+  points  [0, 0]
+private:
+  hand  [1, 2, 4]
+
+events:
+    0  P0: Bid 3

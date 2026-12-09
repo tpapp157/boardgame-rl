@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "boardgame-rl"
+dynamic = ["version"]
+description = "Generic board-game reinforcement-learning framework (MMD learner family)"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = ["numpy>=2.0", "packaging>=22"]
+
+[project.optional-dependencies]
+core = []
+nn = ["torch>=2.12", "safetensors>=0.4"]
+dev = ["pytest>=8", "pytest-xdist>=3.6"]    # xdist: tools/precommit.py in parallel
+dash = ["plotly>=7.2,<8"]           # bgrl-dash serves plotly.js from this package
+play = ["PyMuPDF>=1.24", "fonttools>=4.40", "pillow>=10"]   # raster images; outline text; frame writer
+
+[project.scripts]
+bgrl-run = "bgrl._cli:run"
+bgrl-test = "bgrl._cli:test"
+bgrl-bench = "bgrl._cli:bench"
+bgrl-config = "bgrl._cli:config"
+bgrl-eval = "bgrl._cli:eval_"
+bgrl-play = "bgrl._cli:play"
+bgrl-serve = "bgrl._cli:serve"
+bgrl-replay = "bgrl._cli:replay"
+bgrl-agent-check = "bgrl._cli:agent_check"
+bgrl-fixture = "bgrl._cli:fixture"
+bgrl-dash = "bgrl._cli:dash"
+
+[tool.setuptools.dynamic]
+version = {attr = "bgrl.__version__"}
+
+[tool.setuptools.packages.find]
+include = ["bgrl*"]
+
+[tool.setuptools.package-data]
+"bgrl.testing.bench" = ["*.json"]          # bench_baseline.json (the bench gate)
+"bgrl.render" = ["fonts/*"]                # DejaVu Sans + metrics
+"bgrl.play" = ["web/*", "schemas/*"]       # web client, schemas
+"bgrl.dash" = ["static/*", "static/views/*"]   # page; plotly.js from the plotly package
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--import-mode=importlib"
+markers = [
+    "slow: multi-process or longer than ~10 s",
+    "gpu: needs CUDA; skipped unless BGRL_TEST_GPU=1",
+    "browser: drives bgrl-dash in headless Edge (playwright); skipped unless BGRL_TEST_BROWSER=1",
+]

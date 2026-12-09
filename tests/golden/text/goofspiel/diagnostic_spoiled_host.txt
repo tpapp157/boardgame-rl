@@ -1,0 +1,23 @@
+== goofspiel [n_cards=4, num_players=2] ply 3/3  round 1  phase bid
+flags: DIAGNOSTIC SPOILED
+prompt: bid
+waiting for P1
+
+players:
+  seat  label  points
+  ----  -----  ------
+  0     P0     2
+  1     P1     0
+public:
+  round   1
+  prize   4
+  points  [2, 0]
+revealed:
+  P0.hand  [1, 4]
+  P1.hand  [2, 3, 4]
+
+events:
+    0  P0: Bid 3
+    1  P1: Bid 1
+    1  bids [3, 1]: P0 takes prize 2
+    2  P0: Bid 2

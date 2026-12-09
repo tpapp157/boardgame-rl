@@ -1,0 +1,75 @@
+{
+ "anchors": [],
+ "cells": [
+  {
+   "cell": 0,
+   "composition": {
+    "bot:clock": 1,
+    "bot:investor": 1,
+    "hx_ts_mixaug/220000": 1
+   },
+   "games_per_cell": 100,
+   "num_players": 3,
+   "rotations": [
+    [
+     "bot:clock",
+     "bot:investor",
+     "hx_ts_mixaug/220000"
+    ],
+    [
+     "bot:clock",
+     "hx_ts_mixaug/220000",
+     "bot:investor"
+    ],
+    [
+     "bot:investor",
+     "bot:clock",
+     "hx_ts_mixaug/220000"
+    ],
+    [
+     "bot:investor",
+     "hx_ts_mixaug/220000",
+     "bot:clock"
+    ],
+    [
+     "hx_ts_mixaug/220000",
+     "bot:clock",
+     "bot:investor"
+    ],
+    [
+     "hx_ts_mixaug/220000",
+     "bot:investor",
+     "bot:clock"
+    ]
+   ],
+   "seed_key": [
+    3682673298,
+    0
+   ],
+   "spec": {
+    "num_players": 3
+   },
+   "spec_family": "3p"
+  }
+ ],
+ "entrants": [
+  "bot:clock",
+  "bot:investor",
+  "hx_ts_mixaug/220000"
+ ],
+ "params": {
+  "anchor_every": 4,
+  "chords": 1,
+  "families": [
+   "3p"
+  ],
+  "family_weights": {},
+  "games_per_cell": 100,
+  "k": 2,
+  "max_rotations": 120,
+  "seed": 0,
+  "table_sizes": []
+ },
+ "study": "hx_ts16_t1",
+ "v": 1
+}

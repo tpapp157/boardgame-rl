@@ -1,0 +1,327 @@
+{
+ "data": [
+  {
+   "legendgroup": "r",
+   "line": {
+    "color": "#257de0",
+    "shape": "linear",
+    "width": 2
+   },
+   "meta": {
+    "no_smooth": false,
+    "role": "series",
+    "run": "r"
+   },
+   "mode": "lines",
+   "name": "r",
+   "showlegend": false,
+   "type": "scatter",
+   "x": [
+    0.0,
+    2000.0,
+    4000.0,
+    6000.0
+   ],
+   "y": [
+    0.05,
+    0.4,
+    0.9,
+    0.3
+   ]
+  }
+ ],
+ "layout": {
+  "annotations": [
+   {
+    "align": "left",
+    "arrowcolor": "#666666",
+    "arrowhead": 0,
+    "arrowwidth": 1,
+    "ax": 14,
+    "axref": "pixel",
+    "ay": 0.1,
+    "ayref": "y",
+    "font": {
+     "color": "#666666",
+     "size": 12
+    },
+    "name": "margin-label",
+    "showarrow": true,
+    "text": "probe_kl_max 0.1",
+    "x": 1,
+    "xanchor": "left",
+    "xref": "paper",
+    "y": 0.1,
+    "yanchor": "middle",
+    "yref": "y"
+   }
+  ],
+  "hovermode": "x unified",
+  "margin": {
+   "r": 136
+  },
+  "shapes": [
+   {
+    "fillcolor": "rgba(251,179,21,0.1)",
+    "layer": "below",
+    "line": {
+     "width": 0
+    },
+    "name": "out-of-bounds",
+    "type": "rect",
+    "x0": 1000.0,
+    "x1": 7000.0,
+    "xref": "x",
+    "y0": 0.1,
+    "y1": 0.9425,
+    "yref": "y"
+   },
+   {
+    "layer": "below",
+    "line": {
+     "color": "#fbb315",
+     "dash": "dash",
+     "width": 1
+    },
+    "name": "threshold",
+    "type": "line",
+    "x0": 0,
+    "x1": 1,
+    "xref": "paper",
+    "y0": 0.1,
+    "y1": 0.1,
+    "yref": "y"
+   },
+   {
+    "fillcolor": "rgba(251,179,21,0.1)",
+    "layer": "below",
+    "line": {
+     "width": 0
+    },
+    "name": "episode",
+    "type": "rect",
+    "x0": 2000.0,
+    "x1": 4000.0,
+    "xref": "x",
+    "y0": 0,
+    "y1": 1,
+    "yref": "paper"
+   }
+  ],
+  "showlegend": false,
+  "template": {
+   "layout": {
+    "colorscale": {
+     "diverging": [
+      [
+       0.0,
+       "#0f4a96"
+      ],
+      [
+       0.125,
+       "#2370cd"
+      ],
+      [
+       0.25,
+       "#6aabf1"
+      ],
+      [
+       0.375,
+       "#b6d5f8"
+      ],
+      [
+       0.5,
+       "#efefef"
+      ],
+      [
+       0.625,
+       "#fbd0b9"
+      ],
+      [
+       0.75,
+       "#f59a6b"
+      ],
+      [
+       0.875,
+       "#d3581a"
+      ],
+      [
+       1.0,
+       "#8f3a0c"
+      ]
+     ],
+     "sequential": [
+      [
+       0.0,
+       "#cce3fd"
+      ],
+      [
+       0.1667,
+       "#9dc8f7"
+      ],
+      [
+       0.3333,
+       "#6aabf1"
+      ],
+      [
+       0.5,
+       "#338ced"
+      ],
+      [
+       0.6667,
+       "#2370cd"
+      ],
+      [
+       0.8333,
+       "#1757ac"
+      ],
+      [
+       1.0,
+       "#0e3d7e"
+      ]
+     ]
+    },
+    "colorway": [
+     "#257de0",
+     "#8c5a2b",
+     "#00857a",
+     "#7b2f9e"
+    ],
+    "font": {
+     "color": "#191919",
+     "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
+     "size": 14
+    },
+    "hoverlabel": {
+     "bgcolor": "#ffffff",
+     "bordercolor": "#c2c2c2",
+     "font": {
+      "color": "#191919",
+      "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "size": 14
+     }
+    },
+    "hovermode": "closest",
+    "legend": {
+     "bgcolor": "rgba(0,0,0,0)",
+     "font": {
+      "color": "#666666"
+     },
+     "orientation": "h",
+     "x": 1,
+     "xanchor": "right",
+     "y": 1.02,
+     "yanchor": "bottom"
+    },
+    "margin": {
+     "b": 48,
+     "l": 56,
+     "r": 24,
+     "t": 40
+    },
+    "paper_bgcolor": "#ffffff",
+    "plot_bgcolor": "#ffffff",
+    "title": {
+     "font": {
+      "color": "#191919",
+      "size": 16
+     },
+     "x": 0,
+     "xanchor": "left"
+    },
+    "xaxis": {
+     "automargin": true,
+     "gridcolor": "#e7e7e7",
+     "gridwidth": 1,
+     "linecolor": "#c2c2c2",
+     "linewidth": 1,
+     "showline": true,
+     "showspikes": true,
+     "spikecolor": "#666666",
+     "spikedash": "solid",
+     "spikemode": "across",
+     "spikesnap": "cursor",
+     "spikethickness": 1,
+     "tickcolor": "#c2c2c2",
+     "tickfont": {
+      "color": "#666666",
+      "size": 13
+     },
+     "ticklen": 4,
+     "ticks": "outside",
+     "title": {
+      "font": {
+       "color": "#666666",
+       "size": 14
+      }
+     },
+     "zeroline": false
+    },
+    "yaxis": {
+     "automargin": true,
+     "gridcolor": "#e7e7e7",
+     "gridwidth": 1,
+     "linecolor": "#c2c2c2",
+     "linewidth": 1,
+     "showline": true,
+     "tickcolor": "#c2c2c2",
+     "tickfont": {
+      "color": "#666666",
+      "size": 13
+     },
+     "ticklen": 4,
+     "ticks": "outside",
+     "title": {
+      "font": {
+       "color": "#666666",
+       "size": 14
+      }
+     },
+     "zeroline": false
+    }
+   }
+  },
+  "uirevision": "kl",
+  "xaxis": {
+   "title": {
+    "text": "training step"
+   },
+   "unifiedhovertitle": {
+    "text": "step %{x:,.0f}"
+   }
+  },
+  "yaxis": {
+   "title": {
+    "text": "probe KL"
+   }
+  }
+ },
+ "meta": {
+  "encoding": [
+   {
+    "label": "alarm threshold",
+    "mark": "dashed"
+   },
+   {
+    "label": "out of bounds",
+    "mark": "tint"
+   },
+   {
+    "label": "alarm episode",
+    "mark": "tint"
+   }
+  ],
+  "gutter_px": 136,
+  "mode": "light",
+  "scale": {
+   "y": "kl"
+  },
+  "size": {
+   "aspect": 2.4,
+   "kind": "single",
+   "max_h": 420,
+   "min_h": 220
+  },
+  "x": "step"
+ }
+}

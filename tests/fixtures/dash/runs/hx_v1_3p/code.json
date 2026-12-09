@@ -1,0 +1,14 @@
+{
+ "bgrl": {
+  "files": 144,
+  "package": "bgrl",
+  "source_hash": "3a22367bf1cb80bda5d91638a3f4e45c5a1c49f96c1f1a2a966a23f124ab7c9f",
+  "version": "0.3.0"
+ },
+ "game": {
+  "files": 10,
+  "package": "hexrailway",
+  "source_hash": "93c5695d772f7df70e4210b16bd860720dc1588eff5fd88df04dbb8dd294496d",
+  "version": "0.1.0"
+ }
+}

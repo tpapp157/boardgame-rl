@@ -1,0 +1,31 @@
+<GAME> -- DATA TRANSCRIPTION: <TOPIC (board | cards | setup | ...)>
+================================================================================
+<date>. Status: PROVISIONAL | OWNER-VERIFIED <date>.
+Confidence per item: HIGH (read clearly from a clean source) | MED (inferred,
+or read from an unclear source) | LOW (guess -- owner please check).
+
+SOURCES
+  <image / page>   <what it shows, resolution, what is cut off or covered>
+
+1. CONVENTIONS
+================================================================================
+# Coordinate system, orientation, ids, units. Pick ids that survive into
+# the package data (stable, no display names as keys).
+
+2. DATA
+================================================================================
+# A table or a block per item. Prefer a form a script can parse.
+  id    <field>   <field>   ...   conf   note
+  n01   ...                       HIGH
+
+3. VERIFICATION
+================================================================================
+# Invariants checked (counts, connectivity, symmetry, totals the rulebook
+# states), the check script, the cross-check against a second source, and
+# the render for the owner.
+  * <invariant>: <expected> == <found>   (script: <path>)
+  * Render: <path>.png -- owner check <pending | OK date>
+
+4. OPEN ITEMS
+================================================================================
+  T1  <LOW/MED item, what would resolve it>

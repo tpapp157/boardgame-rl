@@ -1,0 +1,12 @@
+<GAME> -- RULEBOOK COMPLIANCE CHECKLIST
+================================================================================
+Authority: docs/RULES.txt ([Rnn]). House rules: <P>_01 sec <n> ([Hnn]).
+Each rule -> code -> test. "PENDING <P>-nn" = not implemented yet. Update
+this file in the task that implements a rule.
+
+<SECTION, as in RULES.txt>
+  R01 <short rule>                         <module.function / constant>
+        <test_file::test_name>
+  R02 / H3 <rule + house rule>             <code ref>
+        <test>
+  R05 <rule>                               PENDING <P>-nn

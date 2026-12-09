@@ -1,0 +1,12 @@
+{
+ "config_segment": 0,
+ "created": "2026-11-30T10:00:00+00:00",
+ "cycle": 8,
+ "framework_version": "0.3.0",
+ "game": "sidegame.game:GAME",
+ "parent": null,
+ "round": 8,
+ "run_id": "asym_a",
+ "schema_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+ "updated": "2026-11-30T14:00:00+00:00"
+}

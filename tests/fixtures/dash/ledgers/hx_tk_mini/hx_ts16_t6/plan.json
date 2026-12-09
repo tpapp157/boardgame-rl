@@ -1,0 +1,75 @@
+{
+ "anchors": [],
+ "cells": [
+  {
+   "cell": 0,
+   "composition": {
+    "bot:investor": 1,
+    "hx_ts_mixaug/190000": 1,
+    "hx_ts_mixaug/220000": 1
+   },
+   "games_per_cell": 100,
+   "num_players": 3,
+   "rotations": [
+    [
+     "bot:investor",
+     "hx_ts_mixaug/190000",
+     "hx_ts_mixaug/220000"
+    ],
+    [
+     "bot:investor",
+     "hx_ts_mixaug/220000",
+     "hx_ts_mixaug/190000"
+    ],
+    [
+     "hx_ts_mixaug/190000",
+     "bot:investor",
+     "hx_ts_mixaug/220000"
+    ],
+    [
+     "hx_ts_mixaug/190000",
+     "hx_ts_mixaug/220000",
+     "bot:investor"
+    ],
+    [
+     "hx_ts_mixaug/220000",
+     "bot:investor",
+     "hx_ts_mixaug/190000"
+    ],
+    [
+     "hx_ts_mixaug/220000",
+     "hx_ts_mixaug/190000",
+     "bot:investor"
+    ]
+   ],
+   "seed_key": [
+    1172682545,
+    0
+   ],
+   "spec": {
+    "num_players": 3
+   },
+   "spec_family": "3p"
+  }
+ ],
+ "entrants": [
+  "bot:investor",
+  "hx_ts_mixaug/190000",
+  "hx_ts_mixaug/220000"
+ ],
+ "params": {
+  "anchor_every": 4,
+  "chords": 1,
+  "families": [
+   "3p"
+  ],
+  "family_weights": {},
+  "games_per_cell": 100,
+  "k": 2,
+  "max_rotations": 120,
+  "seed": 0,
+  "table_sizes": []
+ },
+ "study": "hx_ts16_t6",
+ "v": 1
+}
