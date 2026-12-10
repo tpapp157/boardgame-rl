@@ -155,4 +155,6 @@ chapter is written, its content is in these pages:
 - [New game workflow with coding agents](new_game_agent_flow/README.md):
   take a game from its rulebook to a trained agent with coding agents.
 - [Contributing](contributing/README.md): working on bgrl itself.
+- [mygame](examples/mygame/README.md): the tutorial game the chapters use as
+  their running example, complete with tests and a run file.
 - [Examples](examples/): the quickstart run file and an LLM agent sketch.
