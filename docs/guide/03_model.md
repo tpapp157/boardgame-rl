@@ -15,7 +15,7 @@ Before this: [2. Encoder](02_encoder.md).
 - Each reward stream gets a value head; each policy head of your encoder
   gets an output layer.
 - Every `model.*` setting is **structural**: it fixes the network's shape,
-  so a run cannot change it later. To try another size, start or fork a run.
+  so a run cannot change it later. To try another size, start a new run.
 
 ## Why
 
@@ -132,8 +132,9 @@ All of these are structural: set them when a run starts.
 | `model.self_attention` | attention within entity sets | turn it off only for very large sets (over `model.self_attn_max`, 256 tokens) | on |
 | `model.value_family` | the value head per stream (above) | see the table above | by stream kind |
 
-Changing a structural setting during a run is refused. To try another
-size, fork the run ([chapter 7](07_managing_runs.md)) or start a new one.
+Changing a structural setting during a run is refused, and so is a fork
+that changes one ([chapter 7](07_managing_runs.md)): the weights must load
+exactly. To try another size, start a new run.
 
 ## Going further
 

@@ -167,8 +167,8 @@ Steps:
 
 1. **Read bgrl.**
    * Docs: [concepts](../start/concepts.md), guide chapters
-     [1 to 4](../guide/01_game_engine.md) and the topics they link,
-     [running](../running.md), [evaluation](../evaluation.md),
+     [1 to 9](../guide/01_game_engine.md) and the topics they link,
+     [evaluation](../evaluation.md),
      and the declarations section of
      [dashboard](../dashboard.md).
    * The docstrings of `bgrl/core/game.py` and `bgrl/core/schema.py`.

@@ -285,7 +285,8 @@ def base_spec(rng, params, cfg):
 ```
 
 Always give a default in `params.get`: the conformance kit calls generators
-with empty `params`. [Chapter 8](08_selfplay.md) shows how a run mixes
+with empty `params`. A run that sets no spec mixture plays the generator
+named `default`; mygame has none, so its run files list `base` explicitly. [Chapter 8](08_selfplay.md) shows how a run mixes
 generators.
 
 **Bots** are plain functions. mygame's `bot:high` plays its highest card on

@@ -53,7 +53,7 @@ bgrl-dash panels --check --game mygame
 
 **3. Run variants.** A variant is a run with other config values, or a
 fork of a checkpoint. Long `--set` lists go in a
-[run file](running.md#run-files).
+[run file](guide/05_first_run.md#the-minimum).
 
 ```bash
 bgrl-run --game mygame.game:GAME --run mg_base --cycles 40
@@ -79,7 +79,7 @@ A run name opens its **Run page**. **Health** groups the training signals
 into six areas, and **Cycling** shows whether the policy goes round in
 circles. Cycling's recurrence matrix needs the probe job, either during
 training (`--set dash.enabled=true` on `bgrl-run`, the
-[dash stage](running.md#the-dash-stage)) or afterwards:
+[dash stage](guide/05_first_run.md#the-dash-stage)) or afterwards:
 
 ```bash
 bgrl-dash compute mg_base --game mygame --missing

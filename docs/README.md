@@ -142,7 +142,6 @@ causes and the fix.
 
 The documentation is being reorganized into the chapters above. Until a
 chapter is written, its content is in these pages:
-[Running training](running.md) ·
 [Evaluation and analysis](evaluation.md) ·
 [Training dashboard](dashboard.md) ([reference](dashboard_reference.md)) ·
 [Interactive play](interactive.md) ·

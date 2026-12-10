@@ -9,6 +9,8 @@ from the project root with `python -I tools/<script>.py`. Back to the
 | `precommit.py` | local stand-in for CI: ruff (if installed) + layering check + fast CPU tests (`-m "not slow and not gpu"`) |
 | `update_golden.py` | check (exit 1 on a difference) or regenerate the golden text files and SVGs under `tests/golden` |
 | `make_play_schemas.py` | regenerate `bgrl/play/schemas/*.json` (a test asserts they are current) |
+| `make_config_reference.py` | regenerate `docs/reference/config.md` from the settings' metadata; `--check` exits 1 if it is stale (a test runs it) |
+| `make_cli_reference.py` | regenerate `docs/reference/cli.md` from every command's `--help`; `--check` as above |
 | `make_web_contract.py` | write the web-client contract fixtures under `tests/fixtures/web_contract` |
 | `contract_lint.py` | lint the web client's property accesses against the snapshot schemas |
 | `web_smoke.py`, `web_smoke_hotseat.py` | headless Edge smoke tests of the browser client against a running `bgrl-serve` URL (not run by pytest) |
@@ -24,4 +26,4 @@ from the project root with `python -I tools/<script>.py`. Back to the
 
 The fixture generators are kept so that frozen fixtures can be rebuilt. The
 tests themselves only read the stored fixtures. Run-file launchers for real
-games live in each game's own package (see [Running training](../docs/running.md#run-files)).
+games live in each game's own package (see [5. First training run](../docs/guide/05_first_run.md)).

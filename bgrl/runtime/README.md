@@ -38,7 +38,8 @@ learner entry points. The driver process never imports it. Back to the
 | `gpumon.py` | dedicated and **shared** GPU memory counters (Windows performance counters) |
 
 For the run-directory layout and `--set` usage, see
-[Running training](../../docs/running.md).
+[5. First training run](../../docs/guide/05_first_run.md) and the
+[run directory reference](../../docs/reference/run_directory.md).
 
 ## CycleFold: reading metrics.jsonl
 

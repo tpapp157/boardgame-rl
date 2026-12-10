@@ -73,9 +73,8 @@ D1  <title>
 # Stages S1..Sn: variant, players, opponents, shaping (and when it anneals
 # to 0), the gate to move on, compute estimate.
   Runs are started with `bgrl-run --run-file runs/<p>_v1.json --cycles N`
-  (bgrl docs/running.md, "Run files").
-  Starting point for the run file's "set" (bgrl docs/running.md, "Rows per
-  game"):
+  (bgrl docs/guide/05_first_run.md).
+  Starting point for the run file's "set" (bgrl docs/topics/row_sampling.md):
     "learner.cap_unit": "seat",
     "learner.cap": 64,
     "selfplay.min_games": 5000

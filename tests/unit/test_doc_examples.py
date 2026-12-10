@@ -47,6 +47,12 @@ MULTI, BOARDS, SYMS = ("topics/multi_part_moves.md", "topics/boards_and_maps.md"
                        "topics/symmetries.md")
 LONG, AUX, CURRIC, DASH = ("topics/long_games.md", "topics/aux_heads.md",
                            "topics/curricula.md", "topics/dashboard_declarations.md")
+CH5, CH7, CH8, CH9 = ("guide/05_first_run.md", "guide/07_managing_runs.md",
+                      "guide/08_selfplay.md", "guide/09_learner.md")
+CUSTOM = "topics/custom_models.md"
+# blocks of bare "dotted.path": value settings; each is checked against mygame
+SETTINGS = [(CH8, '"selfplay.specs": ['), (CH8, '"selfplay.seating": ['),
+            (CH9, '"learner.stream_weights"'), (LONG, '"learner.lam"')]
 
 # {page: {first line(s) of the block: test name | QUOTE | FRAGMENT}}
 PAGES = {
@@ -78,9 +84,16 @@ PAGES = {
              'TensorSpec("card_x"': "test_pair_schema"},
     SYMS: {"from bgrl.core.policy import Symmetry": "test_symmetry_list",
            '{"game": "mygame.game:GAME"': "test_run_file_blocks"},
+    CH5: {'{\n  "_doc"': "test_ch05_run_file"},
+    CH7: {'{"clock": "cycle"': "test_schedule_block"},
+    CH8: {'"selfplay.specs": [': "test_settings_blocks",
+          '"selfplay.seating": [': "test_settings_blocks"},
+    CH9: {'"learner.stream_weights"': "test_settings_blocks"},
     LONG: {"def potential(state)": "test_hook_examples",
-           "@property\ndef game_time(self)": "test_game_clock"},
+           "@property\ndef game_time(self)": "test_game_clock",
+           '"learner.lam"': "test_settings_blocks"},
     AUX: {"from bgrl.core import AuxHook": "test_hook_examples"},
+    CUSTOM: {"GAME = GameModule(": FRAGMENT},
     CURRIC: {"def base_spec(": "test_named_option_curriculum",
              '{"family": "base"': "test_named_option_curriculum"},
     DASH: {"hooks = GameHooks(": "test_hook_examples"},
@@ -199,6 +212,26 @@ def test_run_file_blocks(mygame, tmp_path):
         rf = load_run_file(path)
         assert rf.game == "mygame.game:GAME"
         fresh_config(mygame.game.GAME, rf.sets)          # every path and value is valid
+
+
+def test_ch05_run_file():
+    shown = json.loads(block(CH5, '{\n  "_doc"'))
+    shipped = json.loads((MYGAME / "runs" / "mg_v1.json").read_text(encoding="utf-8"))
+    assert shown == shipped
+
+
+def test_schedule_block():
+    from bgrl.core.config import Schedule
+    s = Schedule.from_json(json.loads(block(CH7, '{"clock": "cycle"')))
+    assert s(RunClocks(cycle=0)) == 1.0 and s(RunClocks(cycle=5)) == 0.75
+    assert s(RunClocks(cycle=99)) == 0.5
+
+
+def test_settings_blocks(mygame):
+    from bgrl.runtime.config import fresh_config
+    for doc, start in SETTINGS:
+        sets = json.loads("{" + block(doc, start) + "}")
+        fresh_config(mygame.game.GAME, [f"{k}={json.dumps(v)}" for k, v in sets.items()])
 
 
 # ---------------------------------------------------------------------------
