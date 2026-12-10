@@ -21,10 +21,10 @@ Templates for every file the agent writes are in [`templates/`](templates/).
 
 ## Before you start
 
-* **Install bgrl and run the toy game.** Follow [Installation](../install.md)
-  and [Getting started](../getting_started.md). The second takes a few
+* **Install bgrl and run the toy game.** Follow [Installation](../start/install.md)
+  and [Quickstart](../start/quickstart.md). The second takes a few
   minutes and shows you the self-play cycle on a tiny game. Then skim
-  [Concepts](../concepts.md).
+  [Concepts](../start/concepts.md).
 * **A coding agent.** One that reads and writes files and runs commands,
   such as Claude Code. Phase 4 runs several reviewers at once. If your agent
   cannot spawn subagents, run each reviewer in its own fresh session.
@@ -166,7 +166,7 @@ implementation task.
 Steps:
 
 1. **Read bgrl.**
-   * Docs: [concepts](../concepts.md), [adding a game](../adding_a_game.md),
+   * Docs: [concepts](../start/concepts.md), [adding a game](../adding_a_game.md),
      [designing an encoder](../designing_an_encoder.md),
      [running](../running.md), [evaluation](../evaluation.md),
      [testing](../testing.md), and the declarations section of

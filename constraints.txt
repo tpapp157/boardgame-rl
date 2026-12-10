@@ -2,7 +2,7 @@
 #   pip install -e .[nn,dev] -c constraints.txt
 # The torch pin is a CUDA 12.8+ build. For another CUDA version or a
 # CPU-only machine, install torch for your platform first and drop or
-# edit the torch line (see docs/install.md).
+# edit the torch line (see docs/start/install.md).
 numpy==2.0.2
 packaging==24.2
 torch==2.12.0+cu132

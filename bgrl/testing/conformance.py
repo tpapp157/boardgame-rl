@@ -1208,7 +1208,7 @@ def check_t8(gm: Any, kit: KitConfig) -> CheckResult:
     for v in violations:
         fails.add(f"T8 layering: importing {module} pulls in {v.imported} at module scope "
                   f"(forbidden: {v.rule}); import it lazily inside the function that needs "
-                  f"it [{F01}: layering, docs/concepts.md]")
+                  f"it [{F01}: layering, docs/contributing/README.md]")
     return fails.result("T8", {"module": module,
                                "seconds": round(time.monotonic() - t0, 2)})
 
