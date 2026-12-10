@@ -77,17 +77,22 @@ class State(RngStreams):
             for _ in range(self.spec["hand_size"]):
                 self.hands[seat][self._draw_card()] += 1
         settle(self, apply=self._apply_raw)
+        self.last_ply_blocks_undo = False
 
     # ---- random draws (late: the deck has no stored order) ------------------
+    # A draw shows a new card, so the move that caused it cannot be taken
+    # back in interactive play (last_ply_blocks_undo).
     def _draw_card(self) -> int:
         cards = sorted(self.deck.elements())
         card = cards[int(self.rng_for("deck").integers(len(cards)))]
         self.deck[card] -= 1
+        self.last_ply_blocks_undo = True
         return card
 
     def _draw_prize(self) -> int:
         if not self.prize_supply:
             return 0
+        self.last_ply_blocks_undo = True
         i = int(self.rng_for("prize").integers(len(self.prize_supply)))
         return self.prize_supply.pop(i)
 
@@ -104,6 +109,7 @@ class State(RngStreams):
         return moves
 
     def apply(self, move: Any) -> None:
+        self.last_ply_blocks_undo = False
         self._apply_raw(move)
         settle(self, apply=self._apply_raw)
 
@@ -181,6 +187,7 @@ class State(RngStreams):
         c.turn = self.turn
         c.current_player = self.current_player
         c.phase = self.phase
+        c.last_ply_blocks_undo = self.last_ply_blocks_undo
         return c
 
     # ---- helpers and optional members -----------------------------------------
