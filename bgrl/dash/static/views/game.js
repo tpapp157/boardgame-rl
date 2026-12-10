@@ -239,7 +239,7 @@ async function render(el, state, shell) {
   if (panels.length) parts.push(...panelRows(panels, state, keep));
   else parts.push(h("section", { class: "panel" }, titleRow("Panels", p.help.panels),
     emptyState({ why: "The game declares no panels.",
-                 next: "Add GameHooks.dash panels (docs/adding_a_game.md, 'Dashboard declarations')." })));
+                 next: "Add GameHooks.dash panels (docs/topics/dashboard_declarations.md)." })));
   // declared functions grouped by name across the runs (and modules)
   for (const kind of ["metrics", "figures"]) {
     const groups = new Map();

@@ -166,10 +166,10 @@ implementation task.
 Steps:
 
 1. **Read bgrl.**
-   * Docs: [concepts](../start/concepts.md), [adding a game](../adding_a_game.md),
-     [designing an encoder](../designing_an_encoder.md),
+   * Docs: [concepts](../start/concepts.md), guide chapters
+     [1 to 4](../guide/01_game_engine.md) and the topics they link,
      [running](../running.md), [evaluation](../evaluation.md),
-     [testing](../testing.md), and the declarations section of
+     and the declarations section of
      [dashboard](../dashboard.md).
    * The docstrings of `bgrl/core/game.py` and `bgrl/core/schema.py`.
    * The bundled games in `bgrl/games/`, the smallest complete examples.

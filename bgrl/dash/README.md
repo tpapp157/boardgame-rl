@@ -27,7 +27,7 @@ This page is for working on the dashboard's code. To use it, read the
 - **Layering.** `bgrl.dash` is above every other bgrl package and may
   import any of them. Nothing imports it, and games never do: a game
   describes itself through `GameHooks.dash`, plain data validated by
-  `bgrl.core.dashdecl` (see [Adding a game](../../docs/adding_a_game.md#dashboard-declarations-optional)).
+  `bgrl.core.dashdecl` (see [Dashboard declarations](../../docs/topics/dashboard_declarations.md)).
 - **No torch at module scope.** The collector, server and figures never
   touch torch. Checkpoint jobs import `bgrl.nn` inside the job and run
   CPU-only unless given `--gpu`.

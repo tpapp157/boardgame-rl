@@ -41,5 +41,5 @@ from bgrl.core.schema import TensorSchema, ActionSchema
 from bgrl.core.game import settle, tie_split
 ```
 
-See [Adding a game](../../docs/adding_a_game.md) for how a game
+See [Game engine](../../docs/guide/01_game_engine.md) for how a game
 uses these pieces.

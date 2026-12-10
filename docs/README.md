@@ -142,8 +142,6 @@ causes and the fix.
 
 The documentation is being reorganized into the chapters above. Until a
 chapter is written, its content is in these pages:
-[Adding a game](adding_a_game.md) ·
-[Designing an encoder](designing_an_encoder.md) ·
 [Running training](running.md) ·
 [Evaluation and analysis](evaluation.md) ·
 [Training dashboard](dashboard.md) ([reference](dashboard_reference.md)) ·

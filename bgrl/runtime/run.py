@@ -267,7 +267,7 @@ def check_run_time(game: str, cfg: RunConfig, clocks: Any) -> list[str]:
             rng, game_cfg, clocks)
         if read_game_time(gm.new_state(spec, 0, game_cfg)) is None:
             raise ConfigError(f"learner.time_unit 'game': the states of {gm.name!r} have no "
-                              f"game_time (docs/adding_a_game.md, \"A game clock\")",
+                              f"game_time (docs/topics/long_games.md, \"A game clock\")",
                               context={"field": "learner.time_unit"})
     seat = sorted(s for s, f in (cfg.model.value_family or {}).items() if f == "seat_vector")
     if lc.gamma < 1.0 and seat:

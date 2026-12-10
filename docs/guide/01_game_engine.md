@@ -98,7 +98,8 @@ def legal_moves(self):
     hand = self.hands[self.current_player]
     moves = [("play", card, pile) for card in sorted(hand)
              for pile, prize in enumerate(self.prizes) if prize]
-    if 0 < sum(hand.values()) <= sum(self.deck.values()):
+    size = sum(hand.values())
+    if 0 < size <= sum(self.deck.values()):
         moves.append(SWAP)
     return moves
 
@@ -267,7 +268,7 @@ explains the output and shows how to play the game yourself.
 | `decision_cap(spec)` | a hard limit on decisions per game; passing it is an engine error | the engine could loop by mistake | no limit |
 | `max_decisions_per_turn` | the most decisions one turn may hold | you know the number; the kit then checks it | no limit |
 | `bots` | `{name: fn(state, rng) -> move}`, used as `bot:<name>` | you have a scripted player to test and evaluate against | none |
-| `heuristic_value(player)` | a state method: an estimate of each stream per seat | you want the built-in `bot:greedy1` and `bot:minimax_k` | absent |
+| `heuristic_value(player)` | a state method: an estimate of each stream per seat | you want the built-in `bot:greedy1` (and `bot:minimax_k` in 2-player open games) | absent |
 | `raw_outcome()` | a state method: final results in game units, such as the score | evaluation should report score margins | absent |
 | `state_digest()` | a state method: a dict of public facts after each move | a move can leave the legal moves unchanged (see below) | absent |
 | `config_cls` | a dataclass of game settings, set in runs as `game.*` | the rules have options that are not part of the spec | no settings |
@@ -289,8 +290,9 @@ generators.
 
 **Bots** are plain functions. mygame's `bot:high` plays its highest card on
 the pile with the largest prize. The framework gives every game
-`bot:random`, and, when the state has `heuristic_value`, also `bot:greedy1`
-and `bot:minimax_k` (such as `bot:minimax_2`).
+`bot:random`, and, when the state has `heuristic_value`, also `bot:greedy1`.
+`bot:minimax_k` (such as `bot:minimax_2`) searches k decisions ahead; it
+plays only 2-player games with open information.
 
 **State digests** let saved games be checked move by move. Without one, a
 saved game that was edited or damaged is caught only when a move turns out

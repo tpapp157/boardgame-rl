@@ -139,7 +139,7 @@ absolute seat order trains silently wrong.
 absolute seat of each slot:
 
 ```python
-out = np.zeros((MAX_PLAYERS, 4), np.float32)
+out = np.zeros((MAX_PLAYERS, 4), dtype=np.float32)
 for slot, seat in enumerate(seat_map(player, state.num_players)):
     out[slot, 0] = state.scores[seat] / 30.0
     out[slot, 1] = sum(state.hands[seat].values()) / MAX_HAND

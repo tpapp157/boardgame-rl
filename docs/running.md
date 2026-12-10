@@ -149,7 +149,7 @@ In PowerShell, run `$env:CUDA_VISIBLE_DEVICES = "-1"` first.
 
 Test the specs that the file uses before you start a long run:
 `bgrl-test --run-config runs/mg_v5.json` (see
-[Testing](testing.md#testing-the-specs-of-a-run)).
+[Check and play](guide/04_check_and_play.md#common-options)).
 
 ## Pause, resume, change, fork, roll back
 
@@ -274,7 +274,7 @@ bgrl-config diff RUN                         # a run's config history
 | `learner.lam` | `{}` | lambda per stream |
 | `learner.time_unit` | `decision` | what lambda and gamma are counted in: `decision`, `turn` or `game` (see [Long turns](#long-turns)) |
 | `learner.stream_weights` | null | advantage weight per stream; null: only the game's first stream moves the policy. The train log and the footer of `bgrl-run` name the streams with no weight |
-| `learner.k_shape` | 0 | reward-shaping strength: a number, a schedule, or `{stream: number or schedule}` with 0 for unlisted streams (see [Reward shaping](adding_a_game.md#reward-shaping)) |
+| `learner.k_shape` | 0 | reward-shaping strength: a number, a schedule, or `{stream: number or schedule}` with 0 for unlisted streams (see [Reward shaping](topics/long_games.md#reward-shaping)) |
 | `learner.cap`, `learner.cap_unit` | 64, `game` | most learner rows drawn per game, or per learner seat with `seat` (see [Rows per game](#rows-per-game)) |
 | `learner.balance` | `{"mode": "off", ...}` | draw rare kinds of decision more often (see [Rare decisions](#rare-decisions)) |
 | `learner.refs` | EMA magnet (alpha 0.05, lag 2000 steps) | reference policies for the KL terms |
@@ -284,7 +284,7 @@ bgrl-config diff RUN                         # a run's config history
 | `model.builder` | `bgrl.nn.trunk:build_reference_model` | model builder `module:fn` |
 | `model.dim`, `model.blocks`, `model.heads` | 128, 3, 4 | reference trunk size |
 | `model.kernel`, `model.grid_kernel` | 3, `{}` | GridBlock kernel; per grid `{grid: k or [kh, kw]}` (1 on an axis = no mixing along it) |
-| `model.aux` | `[]` | aux heads; each `name` must have a target (see [Adding a game](adding_a_game.md#aux-targets)) |
+| `model.aux` | `[]` | aux heads; each `name` must have a target (see [Aux heads](topics/aux_heads.md#aux-targets)) |
 | `learner.forward_batch` | 2048 | rows per forward when the snapshot re-scores off-policy games (spans games) |
 | `eval.enabled`, `eval.anchors`, `eval.games_per_cell` | true, `["bot:random"]`, 8 | per-cycle mini-eval |
 | `retention.keep_shards` | 4 | finished shards kept on disk |
@@ -393,7 +393,7 @@ seat's own consecutive decisions:
 | --- | --- | --- |
 | `decision` (default) | always 1 | turns have one or a few decisions |
 | `turn` | 0 if both belong to the same turn (`state.turn`), otherwise 1 | turns have many decisions, or their number varies a lot |
-| `game` | the difference in the game's own clock | turns differ in length, or you want some fading within a turn. The game must [provide a clock](adding_a_game.md#a-game-clock) |
+| `game` | the difference in the game's own clock | turns differ in length, or you want some fading within a turn. The game must [provide a clock](topics/long_games.md#a-game-clock) |
 
 - It has no effect while lambda and gamma are 1, which is the default unless
   the game or the run sets them.

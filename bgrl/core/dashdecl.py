@@ -72,7 +72,7 @@ The `ctx` a metrics / figures function receives is a DeclCtx of version
 CTX_API_VERSION: plain lists / dicts through
 ctx.series(key, split=None), ctx.keys(glob), ctx.config, ctx.spec_families,
 ctx.shards(cycle=None), ctx.run_dir, ctx.run, ctx.game, ctx.api_version.
-docs/adding_a_game.md has the reference.
+docs/reference/dashboard.md has the reference.
 
 validate() checks types, kinds, globs and the 'module:attr' form. It never
 imports the callables (that would pull the game's heavy code into the

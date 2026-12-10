@@ -34,7 +34,7 @@ ratio-corrected by default (`learner.tempered`).
 | `epoch.py` | `run_epoch`: the one epoch algorithm, shared by the train stage and the bench; off-policy games are re-scored by the snapshot in batches spanning games (`snapshot_forward_many`, `learner.forward_batch` rows) |
 | `metrics.py` | trust-region and epoch metrics |
 | `learner_config.py`, `model_config.py`, `server_config.py` | the torch-free config sections `learner.*`, `model.*`, `selfplay.server.*` |
-| `trunk.py` | the reference trunk (`build_reference_model`): entity attention, grids (per-grid kernels, hex geometry via `HexConv2d`, `cellmask:` per-cell masks), relations, index_into, pooling, pair-feature tensors; see [Designing an encoder](../../docs/designing_an_encoder.md) |
+| `trunk.py` | the reference trunk (`build_reference_model`): entity attention, grids (per-grid kernels, hex geometry via `HexConv2d`, `cellmask:` per-cell masks), relations, index_into, pooling, pair-feature tensors; see [Model](../../docs/guide/03_model.md) and the [encoder schema reference](../../docs/reference/encoder_schema.md) |
 | `builders.py`, `heads.py`, `model.py`, `wrap.py` | MLP builders, policy heads (fixed / pointer / grid / seat / pair) and value/aux heads, `BGRLModel` contract checks, the `PolicyValue` wrapper |
 | `forward.py` | the one collate -> forward -> slice path shared by the server and `LocalInference` |
 | `server.py` | the inference server process: one duplex pipe per actor, batching with a flush deadline, resident-model cache, `empty_cache` every pass |

@@ -62,4 +62,4 @@ imported lazily (`play` extra).
 
 A game opts into graphics with the `render`, `render_static`,
 `render_size`, `move_ui` and `describe_anchor` hooks (see
-[Adding a game](../../docs/adding_a_game.md)).
+[Rendering and UI](../../docs/guide/12_rendering_and_ui.md)).

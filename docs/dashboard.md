@@ -32,7 +32,7 @@ The flow is: integrate a game, run variants, watch them, pick a
 checkpoint, compare runs, note what you saw. The commands use a game
 package `mygame` with its `GameModule` at `mygame.game:GAME`.
 
-**1. Integrate.** Write the game ([Adding a game](adding_a_game.md)), pass
+**1. Integrate.** Write the game ([Game engine](guide/01_game_engine.md)), pass
 the conformance kit and make a short smoke run. The dashboard shows the
 run straight away; no declaration is needed.
 

@@ -29,7 +29,7 @@ another origin are refused. The dashboard reads run directories and never
 writes into them. Its own files go to `<runs_root>/_dash/<package>/`, or
 `$BGRL_DASH_STORE/<package>` when that variable is set. Ctrl+C stops it.
 The page header names the game: the declared `display_name`
-([adding_a_game.md](adding_a_game.md#dashboard-declarations-optional)),
+([dashboard declarations](topics/dashboard_declarations.md)),
 else the GameModule's `name`, else the package as written (`mygame`).
 
 **First load and refreshing.** The URL prints at once. A background
@@ -809,7 +809,7 @@ The table-size mix is never a rule. Strength is compared per table size,
 so a 3-player run and a 3-to-5-player run of one module are H2H at 3
 players. Without a rules declaration every spec param and `game.*` key is
 a rule, and another module is ANCHOR. A game narrows this with
-`GameHooks.dash.rules` ([Adding a game](adding_a_game.md#dashboard-declarations-optional)):
+`GameHooks.dash.rules` ([Dashboard declarations](topics/dashboard_declarations.md)):
 `rule_keys` (globs over spec params and `game.*` keys) and
 `shares_rules_with` (modules of the package that play the same game).
 
@@ -1079,7 +1079,7 @@ both: Fit"; one click fits them in the background.
 ## Game
 
 The Game tab shows what the game itself tells the dashboard through
-`GameHooks.dash` ([Adding a game](adding_a_game.md#dashboard-declarations-optional)):
+`GameHooks.dash` ([Dashboard declarations](topics/dashboard_declarations.md)):
 per game module of the selected runs, an **integration checklist** (board
 render, game diagnostics, labels, rules, panels, passive moves, states,
 metrics, figures: which ones the game has), then the game's **panels**, its
@@ -1572,7 +1572,7 @@ Every subcommand takes `--game` (a package, a module, or one
 | `bgrl-dash compute RUN` | checkpoint jobs: probe, value, gallery ([Checkpoint jobs](#checkpoint-jobs)) | `--jobs a,b`, `--steps s,t` or `--missing`, `--stride K`, `--force`, `--threads N`, `--gpu`, `--gpu-memory-fraction F` |
 | `bgrl-dash gc` | remove computed results no run holds any more | `--dry-run` |
 | `bgrl-dash states sample\|freeze\|verify\|list RUN` | gallery state sets ([State sets](#state-sets)) | `--n N` or `--per K`, `--strata a,b`, `--seed S`, `--set FILE`, `--json` |
-| `bgrl-dash panels --check` | check `GameHooks.dash` against the runs ([Adding a game](adding_a_game.md#dashboard-declarations-optional)) | `--run RUN`, `--json` |
+| `bgrl-dash panels --check` | check `GameHooks.dash` against the runs ([Dashboard declarations](topics/dashboard_declarations.md)) | `--run RUN`, `--json` |
 | `bgrl-dash replays RUN` | replay commands for crash dumps and truncated games ([Replay links](#notes-saved-views-and-replay-links)) | `--round R` (scan one shard), `--json` |
 
 Exit codes: **0** ok; **1** a checkpoint job failed (`compute`) or the

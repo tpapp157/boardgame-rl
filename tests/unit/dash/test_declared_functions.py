@@ -190,7 +190,7 @@ def test_ctx_tables_removed_message(core):
     v = core.refresh(RUN)
     with pytest.raises(ConfigError, match=r"ctx\.tables was removed in DeclCtx v2") as ei:
         D.DeclCtx.of(RUN, v).tables
-    assert "ctx.series(key" in str(ei.value) and "adding_a_game.md" in str(ei.value)
+    assert "ctx.series(key" in str(ei.value) and "reference/dashboard.md" in str(ei.value)
     out = G.run_declared("metrics", RUN, v, "uses_tables",
                          G.decl_of(v).dash.metrics["uses_tables"], core)
     assert out["state"] == "done" and "ctx.tables was removed in DeclCtx v2" in out["error"]
