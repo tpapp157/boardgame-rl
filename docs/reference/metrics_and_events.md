@@ -44,3 +44,29 @@ dashboard are built from this file.
 | `gpu` | dedicated and shared GPU memory samples (Windows) |
 | `budget` | a round stopped on a time or game budget |
 | `bot_budget` | a bot was slower than its time budget |
+
+## The `eval` event
+
+The mini-eval writes one `eval` event per cycle:
+
+| Field | Contents |
+| --- | --- |
+| `ratings` | `{id: {elo, lo, hi, games, bound}}`, pooled over table sizes |
+| `ratings_by_n` | `{"3": {id: ...}, "4": ...}`: one fit per table size; equal to `ratings` with one size |
+| `vs`, `vs_prev` | the newest checkpoint's score this cycle against each opponent, and against the previous checkpoint |
+
+A `vs` entry has `kind`, `score`, `score_lo`, `score_hi`, `n` (games),
+`elo`, `lo`, `hi`, `bound` and `by_n` (the same keys per table size).
+Read `kind` first:
+
+- `head_to_head`: the two-seat share of games won, also given as Elo.
+- `rank_score`: the rank score
+  ([Evaluation statistics](eval_statistics.md#scores)); `elo`, `lo`, `hi`
+  and `bound` are null, `n_groups` is the number of deals, and `note` says
+  when they are too few.
+
+With two-seat tables among the sizes, the entry is the two-seat value;
+otherwise it is the rank score over all games. Co-op games log mean
+results per entrant instead. `bgrl-eval abr` and the cross-seed matrix
+write `eval` events with a `job` field (`abr`, `cross_seed`) into the
+exploiter's or the study's own `metrics.jsonl`.

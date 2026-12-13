@@ -9,9 +9,11 @@ of:
 
 A new block needs an entry; test_every_block_is_classified fails otherwise."""
 
+import ast
 import copy
 import dataclasses
 import importlib
+import inspect
 import json
 import math
 import re
@@ -50,6 +52,9 @@ LONG, AUX, CURRIC, DASH = ("topics/long_games.md", "topics/aux_heads.md",
 CH5, CH7, CH8, CH9 = ("guide/05_first_run.md", "guide/07_managing_runs.md",
                       "guide/08_selfplay.md", "guide/09_learner.md")
 CUSTOM = "topics/custom_models.md"
+CH12, TOURN, ANALYSIS, EXTERNAL = ("guide/12_rendering_and_ui.md",
+                                   "topics/tournaments_and_ratings.md",
+                                   "topics/analysis_tools.md", "topics/external_agents.md")
 # blocks of bare "dotted.path": value settings; each is checked against mygame
 SETTINGS = [(CH8, '"selfplay.specs": ['), (CH8, '"selfplay.seating": ['),
             (CH9, '"learner.stream_weights"'), (LONG, '"learner.lam"')]
@@ -96,7 +101,21 @@ PAGES = {
     CUSTOM: {"GAME = GameModule(": FRAGMENT},
     CURRIC: {"def base_spec(": "test_named_option_curriculum",
              '{"family": "base"': "test_named_option_curriculum"},
-    DASH: {"hooks = GameHooks(": "test_hook_examples"},
+    DASH: {"hooks = GameHooks(": "test_hook_examples",
+           "def turns_by_family(ctx):": "test_dash_metric_fn",
+           '"rules": {': "test_dash_fragments",
+           '"fanout": {': "test_dash_fragments"},
+    CH12: {"def view_json(": QUOTE,
+           "def notation(": QUOTE,
+           "def move_visibility(": QUOTE,
+           "s = Svg(w, h)": QUOTE,
+           "def move_ui(": QUOTE},
+    TOURN: {'{"roots": [': "test_pool_block"},
+    ANALYSIS: {"from bgrl.analysis.action_mix import": "test_analysis_calls",
+               "from bgrl.analysis import infer, probe as P": "test_analysis_calls"},
+    EXTERNAL: {"for line in sys.stdin:": "test_reference_agent_excerpt",
+               '{"rand": {"cmd": [': "test_program_registry",
+               "from bgrl.play.api import new_local_session": "test_local_session_block"},
 }
 
 
@@ -181,9 +200,11 @@ def test_ch01_module(mygame):
              high_bot=mygame.bots.high_bot, describe_move=g.describe_move)
     doc, real = ns["GAME"], g.GAME
     for f in dataclasses.fields(GameModule):
-        if f.name != "encoder":
+        if f.name not in ("encoder", "hooks"):
             assert getattr(doc, f.name) == getattr(real, f.name), f.name
     assert doc.encoder.actions == real.encoder.actions
+    # chapter 12 adds the interactive hooks of mygame/ui.py
+    assert doc.hooks.describe_move is real.hooks.describe_move
 
 
 def test_ch02_basic_encoder(mygame):
@@ -641,3 +662,79 @@ def test_hook_examples():
     from bgrl.core.dashdecl import DashDecl, validate
     ns = run(DASH, "hooks = GameHooks(", GameHooks=GameHooks)
     assert isinstance(validate(ns["hooks"].dash), DashDecl)
+
+
+def test_dash_metric_fn():
+    from bgrl.core.dashdecl import DashDecl, validate
+    ns = run(DASH, "def turns_by_family(ctx):")
+    rows = [{"step": 10 * c, "cycle": c, "value": 20 + c, "family": f}
+            for c in (1, 2) for f in ("2p", "3p")]
+    ctx = types.SimpleNamespace(series=lambda key, split=None: rows)
+    assert ns["turns_by_family"](ctx) == [{"family": "2p", "turns": 22},
+                                          {"family": "3p", "turns": 22}]
+    assert isinstance(validate(ns["DASH"]), DashDecl)
+
+
+def test_dash_fragments():
+    from bgrl.core.dashdecl import DashDecl, validate
+    for start in ('"rules": {', '"fanout": {'):
+        decl = validate(json.loads("{" + block(DASH, start) + "}"))
+        assert isinstance(decl, DashDecl)
+
+
+def test_pool_block():
+    from bgrl.eval.ledger import PoolSpec
+    spec = PoolSpec.from_dict(json.loads(block(TOURN, '{"roots": [')))
+    assert spec.include == ("mg_*", "ladder*") and spec.exclude_derived
+
+
+def _check_calls(src):
+    """Every call of an imported function or module attribute in `src` names
+    a real function and binds to its signature (the block itself needs a
+    trained run, so it is not executed)."""
+    tree = ast.parse(src)
+    ns: dict = {}
+    imports = [n for n in tree.body if isinstance(n, (ast.Import, ast.ImportFrom))]
+    exec(compile(ast.Module(imports, []), "imports", "exec"), ns)  # noqa: S102
+    n_checked = 0
+    for node in ast.walk(tree):
+        if not isinstance(node, ast.Call):
+            continue
+        f = node.func
+        if isinstance(f, ast.Name) and f.id in ns:
+            fn = ns[f.id]
+        elif isinstance(f, ast.Attribute) and isinstance(f.value, ast.Name) and f.value.id in ns:
+            fn = getattr(ns[f.value.id], f.attr)
+        else:
+            continue
+        inspect.signature(fn).bind(*node.args, **{k.arg: k.value for k in node.keywords})
+        n_checked += 1
+    return n_checked
+
+
+def test_analysis_calls():
+    assert _check_calls(block(ANALYSIS, "from bgrl.analysis.action_mix import")) == 4
+    assert _check_calls(block(ANALYSIS, "from bgrl.analysis import infer, probe as P")) == 7
+
+
+def test_reference_agent_excerpt():
+    src = Path(__file__).resolve().parents[2] / "bgrl" / "play" / "reference_agent.py"
+    source = _code_lines(src.read_text(encoding="utf-8"))
+    for line in _code_lines(block(EXTERNAL, "for line in sys.stdin:")):
+        assert any(line in s for s in source), line
+
+
+def test_program_registry():
+    from bgrl.play.external import registry_from
+    reg = registry_from(json.loads(block(EXTERNAL, '{"rand": {"cmd": [')))
+    assert reg["rand"].cmd[-1] == "bgrl/play/reference_agent.py" and reg["rand"].multi_game
+
+
+def test_local_session_block(mygame, tmp_path, monkeypatch):
+    monkeypatch.setenv("BGRL_RUNS", str(tmp_path))
+    ns = run(EXTERNAL, "from bgrl.play.api import new_local_session")
+    s, me = ns["s"], ns["me"]
+    try:
+        assert s.observe(me).snapshot.ply >= 1
+    finally:
+        s.close()

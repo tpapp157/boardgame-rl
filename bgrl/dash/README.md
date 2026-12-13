@@ -7,7 +7,7 @@ It reads run directories and ledgers and never writes into them. Back to
 the [main README](../../README.md).
 
 This page is for working on the dashboard's code. To use it, read the
-[guide](../../docs/dashboard.md) and the [reference](../../docs/dashboard_reference.md).
+[guide](../../docs/guide/11_dashboard.md) and the [reference](../../docs/reference/dashboard.md).
 
 ## Entry points
 

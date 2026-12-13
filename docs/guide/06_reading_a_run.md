@@ -94,7 +94,7 @@ lasts, and once when it clears:
 
 | Alarm | Fires when | What to do |
 | --- | --- | --- |
-| `abandoned` | a game crashed in the engine | must be 0: open the crash dump in `crash_logs/` with `bgrl-play --load` |
+| `abandoned` | a game crashed in the engine | must be 0: replay the crash dump in `crash_logs/` with `bgrl-replay --crash FILE --text` |
 | `shortfall` | self-play supplied fewer rows or games than the learner needs, and the learner fell back (it names the fallbacks it took) | raise `selfplay.target_rows` or `selfplay.min_games`, or check truncation |
 | `probe_kl_max` | the epoch moved the policy far (KL above 1) | if it stays on and strength falls: lower `learner.lr` or set `learner.kl_stop` |
 | `ratio_p95_max` | trained rows are far off the policy that played them | common in the first cycles; act only if it stays on |

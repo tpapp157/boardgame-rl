@@ -67,6 +67,33 @@ action mix and the policy's entropy per phase, and:
 `retention.keep_shards` limits the shards kept; summaries are kept
 forever.
 
+## Ledgers
+
+A study is a directory `eval/<study>/` (or `<runs_root>/_eval/<study>/`)
+holding:
+
+| File | Contents |
+| --- | --- |
+| `plan.json` | the design: entrants, anchors, cells (composition, spec, family, seat rotations, games per cell), and a `kind` for typed studies |
+| `results.jsonl` | the ledger: one JSON object per finished game, appended, never rewritten |
+
+A ledger row:
+
+| Key | Contents |
+| --- | --- |
+| `study`, `cell`, `rotation`, `game_in_cell`, `game_idx` | where the game sits in the plan; the rotations of one deal share `game_in_cell` and the seed |
+| `game`, `encoder_version`, `framework_version` | what played it |
+| `spec`, `spec_family`, `num_players` | the variant |
+| `slots` | per seat: `entrant`, `seat`, `weights_hash` (null for bots), and `role` with `role_of` |
+| `returns`, `raw_outcome`, `rank_key` | the results per seat |
+| `finished`, `truncation_reason`, `turns`, `decisions` | how it ended |
+| `seed`, `seed_key`, `moves_hash` | the game's identity, with `game` and `slots`: two rows with equal identity are the same game |
+| `duplicate_of` | set when the row repeats a game already in the ledger; fits skip it |
+| `composition`, `opening_plies`, `created`, `v` | the cell's composition, random opening plies, time, format version |
+
+A rerun of a study plays only the games its ledger lacks. Fits match
+checkpoints by `weights_hash`, so a renamed run still matches its rows.
+
 ## Writes
 
 Every write is atomic: a temporary file, then a rename, retried on

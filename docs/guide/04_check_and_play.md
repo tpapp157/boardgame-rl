@@ -98,25 +98,26 @@ bgrl-play --game mygame.game:GAME --vs bot:random
 
 You play seat 0; `--vs` names the controllers of the other seats
 (`bot:high`, `bot:greedy1`, or a trained checkpoint later). In the loop,
-type `legal` to see the numbered moves, `move m3` to play one, `state` to
-show the position, `undo` to take back a move, and `help` for the rest.
-mygame refuses `undo` after a move that drew a card, since you have seen
-the card: a state says so with `last_ply_blocks_undo`.
+type `legal` to see the numbered moves, `move m3` or `move 4>1` to play
+one, `state` to show the position, `undo` to take back a move, and `help`
+for the rest. mygame refuses `undo` after a move that drew a card, since
+you have seen the card: a state says so with `last_ply_blocks_undo`.
 
 ```
 legal moves:
   main:
-    [m0] Play 4 on pile 1
-    [m1] Play 4 on pile 2
+    [m0] Play 4 on pile 1 (4>1)
+    [m1] Play 4 on pile 2 (4>2)
     ...
-    [m9] Swap the hand
+    [m9] Swap the hand (swap)
 ```
 
-The move names come from the game's `describe_move` hook. Without it, moves
-are shown as JSON. Other seats' moves in a game with hidden information are
-shown as "P1 acts in main", because by default a player does not see what
-others played; `GameHooks.move_visibility` says what is public
-([chapter 12](12_rendering_and_ui.md)).
+The move names come from the game's `describe_move` hook, which the play
+tools require. mygame's other interactive hooks show the position as
+tables and give each move a short name to type (`4>1`);
+[chapter 12](12_rendering_and_ui.md) adds them one by one. Without
+`move_visibility`, other seats' moves in a game with hidden information
+are shown as "P1 acts in main".
 
 Choose the variant with `--spec '{"num_players": 3}'` and the seed with
 `--seed`. Play at least one full game of every variant you plan to train.

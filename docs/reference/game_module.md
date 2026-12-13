@@ -136,7 +136,7 @@ Chapter 12 explains them.
 | --- | --- | --- |
 | `describe_move` | `(state, move, viewer=None, form="long") -> str` | a move in words; `form` is `"long"` or `"short"` |
 | `move_visibility` | `(state, move) -> "public" / {"seats": [...]} / "reveal_later"` | who sees a move; default: public, or the mover only in a hidden-information game |
-| `notation` | `(state, move, viewer=None) -> str` | a compact name players can type |
+| `notation` | `(state, move) -> str` | a compact name players can type, unique among the legal moves |
 | `parse` | `(state, text) -> move or None` | reads typed notation |
 | `prompt` | `(state, viewer) -> str` | the question shown to the player; default: the phase |
 | `text_view` | `(state, viewer, view) -> str` | the position as text |
@@ -148,19 +148,60 @@ Chapter 12 explains them.
 | `render` | `(state, view) -> drawing` | the board as a drawing (SVG layers) |
 | `render_static` | `(spec, view) -> drawing` | the parts of the drawing that never change |
 | `render_size` | `(spec, view) -> (w, h)` | the drawing's fixed size; checked by T16 |
-| `move_ui` | `(state, viewer, legal) -> [{anchor_paths, hints}]` | clickable moves, aligned with `legal` |
+| `move_ui` | `(state, viewer, legal) -> [{anchor_paths, hints}]` | clickable moves, aligned with `legal`; see [Move UI hints](#move-ui-hints) |
 | `describe_anchor` | `(state, anchor, viewer) -> str` | hover text for a part of the drawing |
-| `anchor_of_entity` | callable | maps a game object to its drawing anchor |
-| `diff_events` | `(prev, move, cur) -> [event dict]` | events shown after a move |
+| `anchor_of_entity` | `(state, seat, tensor, row) -> anchor or None` | the anchor of row `row` of the entity set `tensor` of `seat`'s encoding; the analyzer draws saliency there |
+| `diff_events` | `(prev, move, cur) -> [event dict]` | events shown after a move; see [Events](#events) |
 | `trace_to_events` | `(prev, move, cur, entries) -> [event dict]` | events from the engine trace |
 | `reveal_ply` | `(prev, move, cur) -> bool` | this move reveals earlier `"reveal_later"` moves |
 | `omniscient_kinds` | collection of event kinds | events only a revealing viewer sees |
-| `queries` | dict | named questions a player can ask about a position |
-| `macros` | data | multi-move shortcuts; default: generated |
-| `orientations` | sequence | board orientations a viewer can choose |
+| `queries` | `{name: {on, anchor_prefix, fn, label}}` | previews on hover or modifier-click; see [Queries](#queries) |
+| `macros` | `(state, seat, anchor, auto) -> [macro]` | several plies in one gesture; default: `auto`, generated from `move_ui`; see [Macros](#macros) |
+| `orientations` | sequence of str | board orientations a viewer can choose; the choice arrives as `view.orientation` |
 | `legal_for` | `(state, seat) -> list` | a seat's moves in a simultaneous phase |
 | `analyzer_extras` | `(state, seat, outputs) -> [{label, value or text}]` | extra rows in the analyzer |
 | `hidden_tokens` | `(state, seat) -> tuple[str]` | strings a seat must never be shown; T15 searches for them |
+
+#### Move UI hints
+
+Each `move_ui` entry is `{"anchor_paths": [[anchor, ...], ...], "hints": {...}}`;
+`{}` puts the move in the action bar. A path is the anchors clicked in order;
+a move may have several paths.
+
+| Hint | Value | Effect |
+| --- | --- | --- |
+| `blocks_undo` | bool | the move cannot be taken back; default: the state's `last_ply_blocks_undo` after it |
+| `select` | `{"group", "key", "min", "max", "multiset"}` | the move adds `key` to a multi-select `group` |
+| `select` | `{"group", "done": true}` | the move confirms the selection |
+| `widget` | `{"kind": "number", "value"}` | moves of one group become a number input |
+| `arrow`, `badge`, `detail` | | drawing hints for the client |
+
+#### Events
+
+An event dict from `diff_events` or `trace_to_events` has `kind` and
+`text`, and optionally `seat`, `visibility` (as `move_visibility`),
+`text_public` (what others read of a hidden event), `text_by_seat`
+(`{seat: text}`), `text_full`, `auto`, `chance`, `data` and `pause_ms`.
+Kinds listed in `omniscient_kinds` reach only viewers that may see
+everything.
+
+#### Queries
+
+`queries = {name: {"on": "hover" | "modifier-click", "anchor_prefix": str,
+"fn": fn, "label": str}}`, with
+`fn(state, viewer, anchor, ctx) -> {"overlays": overlay, "text": str}`.
+`ctx` holds the client's gesture state (`phase`, `selection`, `piece`,
+`modifiers`). In a hidden-information game, `fn` runs on a state resampled
+to the viewer's information, so a query cannot leak.
+
+#### Macros
+
+A macro is `{"id", "label", "cost", "steps": [{"move", "anchors", "label"}]}`.
+The default lists every chain of the seat's own plies (up to 6) whose last
+step ends on the clicked anchor; a chain stops at a move that blocks undo,
+a chance event, the end of the game or another seat's turn. A game's
+`macros(state, seat, anchor, auto)` receives that list as `auto` and
+returns its own.
 
 ### Conformance and dashboard
 

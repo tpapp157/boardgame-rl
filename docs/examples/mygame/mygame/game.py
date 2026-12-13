@@ -8,7 +8,7 @@ import numpy as np
 
 from bgrl.core import GameHooks, GameModule, StreamSpec
 
-from mygame import engine
+from mygame import engine, ui
 from mygame.bots import high_bot
 from mygame.encoder import Encoder
 from mygame.encoder_basic import BasicEncoder
@@ -51,7 +51,7 @@ def _module(name: str, encoder: Any) -> GameModule:
         spec_generators={"base": base_spec, "long": long_spec},
         eval_specs=eval_specs,
         bots={"high": high_bot},
-        hooks=GameHooks(describe_move=describe_move),
+        hooks=GameHooks(describe_move=describe_move, **ui.HOOKS),
     )
 
 
