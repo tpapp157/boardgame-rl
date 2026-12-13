@@ -52,7 +52,7 @@ default. Once you tick or untick it, your choice is kept in the URL
 
 **Loading.** A page draws its titles first. Until a chart's figure
 arrives, the chart shows a skeleton (axes and gridlines in the rule
-colours), with a spinner in its centre after 300 ms, so a fast answer
+colors), with a spinner in its center after 300 ms, so a fast answer
 never flashes one. A chart that is already drawn keeps its figure while
 it is re-read.
 
@@ -76,7 +76,7 @@ not fit, it scrolls sideways and keeps the open view in sight. Below
 1000 px the nav takes its own row, chart and card grids are one column
 (Health's small multiples too: the page asks for one-column figures), and
 wide tables scroll inside their card, so the page itself never scrolls
-sideways. The page is centred at its 1680 px maximum width.
+sideways. The page is centered at its 1680 px maximum width.
 
 ## Keyboard and accessibility
 
@@ -88,7 +88,7 @@ sideways. The page is centred at its 1680 px maximum width.
   move the focus run. **Delete** (or Backspace) on a chip removes that run
   from the selection; the **×** is for the mouse. **+ Add run**: type to
   filter, **↓** enters the list, **↑/↓/Home/End** move, **Enter** picks,
-  **Escape** closes. With "Group by" on, each group is a labelled group of
+  **Escape** closes. With "Group by" on, each group is a labeled group of
   options.
 - A **…** menu, a (?) popover and the Save view box close on **Escape**.
   Folds such as "n notes" and "List (n)" are `<details>`: **Enter**
@@ -101,7 +101,7 @@ sideways. The page is centred at its 1680 px maximum width.
   PNG.
 - **Contrast.** Text is at least 4.5:1 on every background it sits on;
   the outlines of buttons, inputs and chips are at least 3:1
-  (`--border-control`). Status is never colour alone: each status has a
+  (`--border-control`). Status is never color alone: each status has a
   shape and a word. A **new** alarm is a filled ▲ (or ■ when hard) with
   its words in bold; a **chronic** one is a half-filled ◐ in regular
   weight. Compare's comparability classes use their own glyphs (⇄ ◇ ∅ ≈),
@@ -110,10 +110,10 @@ sideways. The page is centred at its 1680 px maximum width.
 - Filter boxes (Runs, Studies, + Add run) have a visible label.
 - There is no dark theme yet.
 
-## Selecting runs and run colours
+## Selecting runs and run colors
 
 Every page that shows runs has one **run bar** under the header: the
-selected runs (1-4), each a chip with its colour, name and status. It is
+selected runs (1-4), each a chip with its color, name and status. It is
 the legend of every chart on the page, and the only place where runs are
 chosen: no page has a run picker of its own. The selection is in the URL
 (`r=`), so it stays when you switch pages and travels with Copy link.
@@ -139,12 +139,12 @@ both find a run), seed groups and status words, and it can group the
 list like the Runs table (by seed group or by one facet's value). Hover
 a run in the list for its facet values.
 
-A run gets a colour when it is first selected, from the colours not
+A run gets a color when it is first selected, from the colors not
 taken in that selection, and keeps it as a preference: whenever that
-colour is free in a later selection the run gets it back. The preference
+color is free in a later selection the run gets it back. The preference
 is saved when you change the selection in the run bar. A link or a
-default selection only shows the colours and does not save them. Two selected
-runs never share a colour. Runs that are not selected are grey
+default selection only shows the colors and does not save them. Two selected
+runs never share a color. Runs that are not selected are grey
 everywhere, including the Runs page.
 
 ## Reading the charts
@@ -152,7 +152,7 @@ everywhere, including the Runs page.
 Every chart on every page follows the same rules, so one reading carries
 over.
 
-- **Colour is the run.** The run bar is the legend: no chart has a legend
+- **Color is the run.** The run bar is the legend: no chart has a legend
   entry for a run. With 2 to 6 runs on a chart, each run's line ends in a
   label with its name in the right margin. A single-run chart has no end
   labels.
@@ -160,7 +160,7 @@ over.
   reference lines (thresholds, the fair-share 1.0, a ceiling, an anchor
   bot) share the margin. When two would collide they are stacked, and a
   thin leader points from each label to its value. A run whose line ends
-  early (a fork's parent, a stopped run) is labelled only if there is
+  early (a fork's parent, a stopped run) is labeled only if there is
   room next to its last value; otherwise the run bar names it.
 - **A split is its own panel.** When a metric is split (by table size N,
   phase, family, or metric), each value usually gets its own small panel,
@@ -207,7 +207,7 @@ over.
 - **The event lane says why a curve moved.** A thin row above the panels
   of every chart that shares the x axis (each Health area, Curves, the
   Strength grids, the Health charts on Compare) holds one line per run,
-  top to bottom in run-bar order, with a glyph in the run's colour for
+  top to bottom in run-bar order, with a glyph in the run's color for
   each lifecycle event: config change (diamond), fork (triangle up),
   rollback (x), resume (triangle right), code change (square) and stage
   failure (circle with a red outline). A grid with several columns has one
@@ -247,8 +247,8 @@ end, and the run is read again when its files change (or after 30 s).
 
 | Field | What it means |
 | --- | --- |
-| colour edge | The run's alarm light: red for an active HARD alarm (abandoned games, a stage failure, GPU spill), amber for a NEW soft alarm. Chronic soft alarms never turn it red. The run bar shows the same light after each run's name. |
-| square before the name | Empty unless the run is selected in the run bar; then it is filled with the run's colour in every chart. |
+| color edge | The run's alarm light: red for an active HARD alarm (abandoned games, a stage failure, GPU spill), amber for a NEW soft alarm. Chronic soft alarms never turn it red. The run bar shows the same light after each run's name. |
+| square before the name | Empty unless the run is selected in the run bar; then it is filled with the run's color in every chart. |
 | `c90 · step 182k` | The last logged cycle and training step. |
 | last cycle … ago (typical …) | Time since the last cycle's round started, and the run's typical cycle length (the median of its last 10 cycles). A first number much larger than the second means the run has stopped or is stuck. |
 | Strength | Fair-share scores (1.0 = a fair share at any table size) for each player count N, in two designs. **1 learner vs bots** is the learner in one seat against bots (from the round events, `per_entry.vs_bots`, multiplied by N). With several N in self-play this is one pooled row, "pooled N", divided by the same cycle's mirror share (all-learner games, whose mean seat share is the fair share E[1/N] of the run's table-size mix); this assumes the vs-bots games follow the self-play N mix. Without mirror games the pooled row is a raw share and has no 1.0 line. **`<bot>` vs learners** is one bot against N-1 copies of the newest checkpoint (from the `mini_c*` ledgers), shown as the learners' share. The bot is the strongest anchor: the one with the lowest learner scores, because a weak bot's series sits at its ceiling. Hover the heading to see the other anchors. Next to each score: its 95% CI and the **recent trend**: the Theil-Sen slope over the last 10 cycles or the last 25% of the run's steps, whichever is more. **↑ up** / **↓ down** appear only when the slope's CI excludes 0; otherwise you see "~ flat". "at ceiling" means the series is saturated. A CI never leaves [0, ceiling]: a cycle in which every game was lost (or won) gets a Wilson interval instead of [0, 0]. |
@@ -264,10 +264,10 @@ end, and the run is read again when its files change (or after 30 s).
 
 | Column | What it means |
 | --- | --- |
-| Run | The first column; it stays in place when the table scrolls sideways. It holds the **Compare tick box** (always visible), the colour square (filled only for a run selected in the run bar) and the name. Click a row (or its name) to open its Run page. |
+| Run | The first column; it stays in place when the table scrolls sideways. It holds the **Compare tick box** (always visible), the color square (filled only for a run selected in the run bar) and the name. Click a row (or its name) to open its Run page. |
 | Cycle, Step, Games | The last cycle and step, and the sum of games logged per cycle. |
 | Last update | The newest activity: an event, the metrics log or a stage log. |
-| Fair share · … | The headline score: 1 learner vs bots, or failing that the anchor bot vs learners at the run's first N; coop games show the mean return. There is **one column per quantity**: "Fair share · 1 learner vs bots" and "Fair share · bot:x vs learners" are different numbers and never share a column (a run shows "–" in a column it has no score for). Every cell carries its **N cue**: "pooled N" (one share normalised over the run's table sizes) or "3p" (tables of three). Next to the score: the 95% CI, an arrow only when the recent trend is significant, "at ceiling" for a saturated series, ▲ **down from peak** when the drawdown flag is set (hover it for the peak step and values), and a sparkline of the last 12 evaluations with a dot at the newest value and its **min–max** written beside it. Hover the header for the unit. |
+| Fair share · … | The headline score: 1 learner vs bots, or failing that the anchor bot vs learners at the run's first N; coop games show the mean return. There is **one column per quantity**: "Fair share · 1 learner vs bots" and "Fair share · bot:x vs learners" are different numbers and never share a column (a run shows "–" in a column it has no score for). Every cell carries its **N cue**: "pooled N" (one share normalized over the run's table sizes) or "3p" (tables of three). Next to the score: the 95% CI, an arrow only when the recent trend is significant, "at ceiling" for a saturated series, ▲ **down from peak** when the drawdown flag is set (hover it for the peak step and values), and a sparkline of the last 12 evaluations with a dot at the newest value and its **min–max** written beside it. Hover the header for the unit. |
 | Alarms | As on the card; hover for the one-line summaries. |
 | GPU shared peak | The largest shared-memory sample over the last 10 logged cycles (the column is hidden when no run has samples). |
 | Notes | Data-quality warnings as a collapsed **n notes** chip. Open it for one plain line per warning ("a per-game breakdown has only one group, so it splits nothing"); the (?) next to a line holds the technical text and the fix. |
@@ -345,7 +345,7 @@ not a tab. From top to bottom:
 The Health tab answers "is this run healthy?" in one screen. On top is a
 **status matrix**: one row per selected run (the run bar), one column per
 area (Strength, Data, Learner, Value, Policy, System). Each cell shows the
-status shape and colour and **one fact**, written out in full (it wraps
+status shape and color and **one fact**, written out in full (it wraps
 rather than being cut):
 
 - not OK: the worst measure against its threshold, e.g. "probe_kl_max
@@ -392,7 +392,7 @@ and `cycle`.
 | Data | resolved %, truncated share per N (`1 − per_family.resolved`, games-weighted over a table size's families; N per family from `selfplay.specs.<i>.params.num_players`), window coverage p10, shortfall rung, **median game length per N** (`per_family.median_len`: the learner seats' logged decisions per game), and **seat share × N per N** (1 = a fair seat) for every key the game declares with label kind `per_seat_share` in `GameHooks.dash` (no sub-panel otherwise): dots with the Wilson 95% interval over that size's games in the cycle, a rolling median, and the game count in the hover. With `role_of`, **win share × N per role** (self-play; 1 = an equal share): one sub-panel per game role, runs overlaid, Wilson band, one level per role · family when the run trains several families; above 4 roles a role × cycle heatmap under the area instead ([Roles](#roles-asymmetric-games)). Also **game length p90 / p10** (`per_family.p90_len / p10_len`) and the **tie share** (`per_family.tie_frac`: finished games whose best result is shared; not logged for cooperative games) per N |
 | Learner | probe KL as a multiple of `kl_stop.kl_target` (the subtitle says whether kl_stop is on), ratio p95, **ratio p05** (`ratio.p05`: the low tail of π/μ; near 0 means stale or over-tempered rows), sign agreement, magnet KL, effective lag, **token distinctness** (`metrics.tokens`: the least distinct entity set or grid; see [Learner diagnostics](../topics/learner_diagnostics.md)) |
 | Value | held-out BSS per probability stream, **BSS early vs late in the game** (the mean of progress deciles 1-3 and 8-10 of `held_out.<stream>.bss_by_decile`), explained variance per real stream, and the **value bias** mean(v − y) per stream (`held_out.<stream>.bias`, in the stream's scaled units; explained variance does not see a constant offset). Under the charts: the **reliability** panel (latest epoch, 10 equal-width forecast bins, observed vs forecast with the diagonal). On the Curves page: the bias per table size and per game role (`bias_by_n`, `bias_by_role`) and `bss_stratified`, the BSS against the mean outcome of the row's (table size, role) group. The pooled BSS of a run with mixed table sizes includes free skill from the base rates 1/N; the stratified one does not |
-| Policy | normalised entropy per phase (with the entropy floor when set), action-mix total variation to the previous cycle per phase, and **vs previous checkpoint (fair = 1)** per N > 2 (see [Strength](#strength)); when the upper end of the 95% CI is below 1 at 3 or more evals in a row, the sub-panel title says "below 1 for k evals" and the Policy cell turns amber |
+| Policy | normalized entropy per phase (with the entropy floor when set), action-mix total variation to the previous cycle per phase, and **vs previous checkpoint (fair = 1)** per N > 2 (see [Strength](#strength)); when the upper end of the 95% CI is below 1 at 3 or more evals in a row, the sub-panel title says "below 1 for k evals" and the Policy cell turns amber |
 | System | games / min per self-play round minute and per **cycle wall minute** (the time between consecutive epoch ends: self-play + train + eval + start-up), **mean inference batch size** per forward (`perf.server.items / forwards`; else the `perf.server.fill` histogram), **sample reuse** (value presentations per seat-game), GPU dedicated MB, GPU shared MB with the baseline and the spill line (baseline + 200 MB). Under the charts: **wall time per cycle by stage**, a stacked bar of self-play, train, eval, dash and "other" (the rest of the cycle wall: start-up). Eval and dash come from the driver's `cycle_time` event; a bar runs from epoch end to epoch end, so it holds the eval and dash stages that followed the previous epoch. Cycles without that event (older runs) count both under other |
 
 Every win-share hover (the Strength headline, vs previous, seat share)
@@ -461,7 +461,7 @@ axis:
   value differs from its refit value.
 - **Anchor scores.** Fair-share scores against fixed bots. A **dot plot**
   of the latest scores comes first: one row per (anchor, N), one dot with
-  its 95% CI per run in the run's colour, the dotted line at 1.0 (a fair
+  its 95% CI per run in the run's color, the dotted line at 1.0 (a fair
   share); a row at its ceiling says "(at ceiling)". The full **summary
   table** sits below it, folded ("Full table: …"; it stays open while
   `sa=1` is in the URL): one row per (anchor, N, design), and per run the
@@ -474,7 +474,7 @@ axis:
   cells stay empty. A series at its ceiling in every selected run is not
   charted; one line lists them ("At ceiling (not charted): bot:random · 3p
   …"). 1.0 is a fair share at any N, and the dashed line is the ceiling
-  (N/(N−1) for bots vs learners); both are labelled in the right margin.
+  (N/(N−1) for bots vs learners); both are labeled in the right margin.
   These are the numbers to compare across cycles and runs. See
   [Evaluation statistics](eval_statistics.md#over-the-course-of-a-run).
 - **Context gap** (runs that play one table size N): the learners' fair
@@ -509,9 +509,9 @@ axis:
 its own 95% error bar, which is measurement error. Joining the dots would
 suggest that values between them were measured. Variation across
 checkpoints is drawn differently: a rolling median (window 5) and a
-shaded rolling IQR labelled **checkpoint spread**. Nothing on this tab is
+shaded rolling IQR labeled **checkpoint spread**. Nothing on this tab is
 smoothed, and the page's EMA never applies to it. The bots of the refit
-are labelled horizontal lines. A trend word ("up" / "down") appears only
+are labeled horizontal lines. A trend word ("up" / "down") appears only
 when its interval excludes zero. An instability ratio well above 1 flags
 a policy that moves from cycle to cycle. A series pinned at its ceiling
 is marked *saturated* instead.
@@ -538,7 +538,7 @@ follows.
   checkpoint's seats of ONE role against the bot score fair share × N over
   the games where it held that role (the dashboard maps the mini-eval
   seats to roles with `role_of`). Small multiples: one row per (bot, N),
-  one column per role, runs overlaid in their colours. The dotted line is
+  one column per role, runs overlaid in their colors. The dotted line is
   the **role's fair share**, which is not 1.0 in an asymmetric game: the
   role's self-play share × N in the same cycle (what an equally strong
   opponent leaves a seat of that role), or 1.0 when the run trains several
@@ -549,21 +549,21 @@ follows.
   The per-role summary table above the charts gives each series' latest
   value, CI, fair share, trend and drawdown flag. With more than 4 roles
   the panel is one heatmap per (run, bot, N): role × cycle, the score
-  divided by the role's fair share, on a diverging scale centred on 1.
+  divided by the role's fair share, on a diverging scale centered on 1.
 - **Runs card.** A **per role** row: the headline bot's per-role scores at
   the smallest N ([The card](#the-card)).
 - **Health, Data.** Win share × N per role from self-play: 1 = an equal
   share, so a role that stays above 1 is the side the game (or the current
-  policy) favours. One sub-panel per role, runs overlaid, a Wilson band on
+  policy) favors. One sub-panel per role, runs overlaid, a Wilson band on
   each cycle's games; a run with several families splits each role by
   family. More than 4 sub-panels (roles, or role × family): a role ×
-  cycle heatmap per run (diverging, centred on 1) under the Data charts.
+  cycle heatmap per run (diverging, centered on 1) under the Data charts.
 - **Studies.** See [A study's page](#a-studys-page): **Faction balance**
   instead of the rotation check when every seat plays one fixed role, and
   the results per role and entrant.
 
-Roles never take the seat colours of the game's boards: in every chart
-the colour is the run, and the role is the panel (or the heatmap row).
+Roles never take the seat colors of the game's boards: in every chart
+the color is the run, and the role is the panel (or the heatmap row).
 
 ## Cycling
 
@@ -707,9 +707,9 @@ chart, titled with the key's description and the raw key underneath.
 
 | Control | Options |
 | --- | --- |
-| runs | the run bar's selection (up to 4 runs, each in its own colour) |
+| runs | the run bar's selection (up to 4 runs, each in its own color) |
 | x | `training step` (default), `games played` (cumulative), `cycle`, `wall time` (hours since the run's first log event), `active wall time` (the same, but a gap of more than 30 min between log events counts as one typical gap, so pauses and outages vanish), `schedule: <param>` (the scheduled value at each point) |
-| split by | for keys with dimensions: `auto` (the key's first dimension), `none` (the mean over its dimensions) or a dimension. Up to 3 split values share a chart, each value with its own dash (the same in every run) in the run's colour; more values get one panel each ([Reading the charts](#reading-the-charts)). Rows that differ in other dimensions are averaged; the subtitle says so |
+| split by | for keys with dimensions: `auto` (the key's first dimension), `none` (the mean over its dimensions) or a dimension. Up to 3 split values share a chart, each value with its own dash (the same in every run) in the run's color; more values get one panel each ([Reading the charts](#reading-the-charts)). Rows that differ in other dimensions are averaged; the subtitle says so |
 | split values | named "value · dimension" (`big_v2 · family`), or by the game's own label when its `GameHooks.dash` labels has a glob with `=` for it: `labels={"family=big_*": "big board"}`. Such a glob names split values only; it never labels a metric key. The same names appear in trace names, the "unusual now" line, facet titles and Cycling's game diagnostic rows |
 | smoothing | "Smoothing (EMA weight; off = raw)": an exponential moving average weight (0.3 to 0.95), or off. When no ticked key can be smoothed the control is disabled and reads **off (n < 100)** (every series is shorter than 100 points) or **off (estimates)** |
 
@@ -725,7 +725,7 @@ Smoothing rules (applied by the server; the subtitle says what was done):
 
 **Forks.** A forked run continues its parent's step and cycle clocks.
 When the parent run is in scope, the parent's points up to the fork are
-drawn first, faint in the parent's colour, and the fork's games and wall
+drawn first, faint in the parent's color, and the fork's games and wall
 times are offset by the parent's totals at the fork. When the parent is
 not in scope, games and wall time count from the fork, and the subtitle
 says so. When you select the parent as well, it is drawn once, as its own
@@ -908,10 +908,10 @@ there are several; sizes are never pooled, each N is its own scale):
 
 | Card | What it shows |
 | --- | --- |
-| Health | games, truncated share, median length, ties, and each absolute seat's mean finished-ahead score with its CI. Normally this is the **rotation check**: with exchangeable seats every seat should read 0.5, and a seat off 0.5 beyond its CI is flagged. When the ledger slots carry game roles (`role_of`) and every seat plays one fixed role, the check reads **Faction balance**: each seat is labelled with its role, and a seat off 0.5 is the side's advantage (the game's or the policies'), reported in one line and never flagged. With roles the card also lists **by role**: the mean primary return per role and entrant, with CI and games |
+| Health | games, truncated share, median length, ties, and each absolute seat's mean finished-ahead score with its CI. Normally this is the **rotation check**: with exchangeable seats every seat should read 0.5, and a seat off 0.5 beyond its CI is flagged. When the ledger slots carry game roles (`role_of`) and every seat plays one fixed role, the check reads **Faction balance**: each seat is labeled with its role, and a seat off 0.5 is the side's advantage (the game's or the policies'), reported in one line and never flagged. With roles the card also lists **by role**: the mean primary return per role and entrant, with CI and games |
 | Transitivity audit | on request (Run audit): 3-cycles in the pairwise matrix against simulations from the fitted transitive model |
 | Ratings | Plackett-Luce Elo on the study's scale, anchored at 0 on the anchor, with a 95% bootstrap CI (the method is in the (?) text). `>` / `<` mark an entrant that never lost / won (a bound). d(Elo) is the change from the same run's previous checkpoint in the study; d / SE is that change in standard errors, bold beyond 1.96 |
-| Strength vs step | each run's checkpoints on the study scale (dots with CIs, never joined); bots as labelled dotted lines |
+| Strength vs step | each run's checkpoints on the study scale (dots with CIs, never joined); bots as labeled dotted lines |
 | Pairwise | the row entrant's mean finished-ahead score against the column entrant (1 ahead, 0.5 level, 0 behind). Cells marked × were never seated together and show the fit's prediction instead. At most the top 40 entrants by Elo |
 | Context | for each pair, A's score against B split by who else sat at the table, with a chi-square test and a Benjamini-Hochberg q over all tested pairs (a pair is tested when two or more table mixes hold 10+ of its games). Many pairs that differ by table mean strength is not one number here |
 
@@ -1156,14 +1156,14 @@ state is a card with:
 - its board at the shown checkpoint (the newest computed one), with the
   policy mass drawn on the board;
 - a badge row: phase, the seat to move (with its role in asymmetric
-  games, e.g. `P1 · Allies`), normalised entropy and the top move's share;
-- *blunder* or *suspect top move* flags for labelled states;
+  games, e.g. `P1 · Allies`), normalized entropy and the top move's share;
+- *blunder* or *suspect top move* flags for labeled states;
 - a mini policy-change strip: one bar per checkpoint, the total
   variation to the previous one.
 
 Sort by **changed most recently** (the largest last change first), **most
-unstable** (the largest mean change) or name. A labelled set adds the
-labelled-states chart: blunder rate, suspect-top-move rate and the policy
+unstable** (the largest mean change) or name. A labeled set adds the
+labeled-states chart: blunder rate, suspect-top-move rate and the policy
 mass on expected and suspect moves, per checkpoint.
 
 **One state.** Click a card. You get:
@@ -1176,9 +1176,9 @@ mass on expected and suspect moves, per checkpoint.
 - **Checkpoints.** A dot per archived checkpoint. Hollow dots have no
   result yet; the slider snaps to computed ones, and **←** / **→** step
   between them. The strip under the dots jumps to a checkpoint on click.
-- **Moves.** By probability, each with **one fixed colour across
+- **Moves.** By probability, each with **one fixed color across
   checkpoints**: the moves that were ever in a checkpoint's top 5, ranked
-  by their peak probability; the first 5 get colours, the rest are grey
+  by their peak probability; the first 5 get colors, the rest are grey
   "other". Long move lists fold to the top 12.
 - **Values.** Per stream and per seat, as the acting seat sees them. A
   `slot 0 only` chip marks a stream whose head gives the acting seat's
@@ -1203,7 +1203,7 @@ on). The distance between ring and dot is the memorisation gap.
 come from the game's `render`, or a text board without one; move names
 from `describe_move`; roles from `role_of`; anchors from `move_ui`. Limits:
 
-- In a simultaneous phase only `current_player` is analysed.
+- In a simultaneous phase only `current_player` is analyzed.
 - Team outcomes are not supported (the job says so and computes nothing).
 - A raster (PNG) board shows no overlay; the move table still has the
   policy.
@@ -1249,7 +1249,7 @@ and kept: sampling again with the same size and seed returns the frozen set
 Eval ledgers keep no move lists, so a run whose shards are all pruned has
 nothing to sample from, and `sample` says so.
 
-**Declared sets.** `freeze` normalises the game's declared states (dicts, or
+**Declared sets.** `freeze` normalizes the game's declared states (dicts, or
 `(spec, seed, moves)` tuples given generated names; plain moves get their
 seats by replay) and stores them as `labelled_declared_<hash>.json`. A
 changed declaration gives a new file; older results stay valid for the
@@ -1258,7 +1258,7 @@ old one.
 **Verification.** `verify` replays every entry with the current engine.
 An entry that no longer replays (an illegal move, a changed rule) or that
 ends on a terminal position is marked **diverged** with the ply and reason;
-a labelled move that is not legal any more is a warning. Neither is fatal:
+a labeled move that is not legal any more is a warning. Neither is fatal:
 the rest of the set stays usable. A hand-edited set file whose content no
 longer matches its hash is read and flagged.
 
@@ -1337,7 +1337,7 @@ the page). `--dry-run` lists what would go.
 ### Gallery job
 
 `gallery` analyses every state of every state set of the run's module and
-schema (the frozen labelled, stratified and contested sets, and your
+schema (the frozen labeled, stratified and contested sets, and your
 `user/states/` files). It freezes the game's declared states first. When a
 run has no set at all it computes nothing and says so (`bgrl-dash states
 sample RUN` draws one); it never samples behind your back. There is one
@@ -1346,8 +1346,8 @@ state it stores what `bgrl-serve`'s analyzer shows for the **acting seat**:
 
 - the legal moves with their descriptions, probabilities, board anchors and
   heads. Each move carries a canonical key, so a move keeps its identity
-  (and its colour in the Gallery) across checkpoints;
-- the top 5 moves, the normalised entropy and the top move's share;
+  (and its color in the Gallery) across checkpoints;
+- the top 5 moves, the normalized entropy and the top move's share;
 - values per stream in game units, per seat, and the game's
   `analyzer_extras`;
 - the policy mass per board anchor, for the overlay.
@@ -1361,7 +1361,7 @@ For a `slot0` stream, any other seat's number is derived (`1 - v` for a
 two-player win probability) or absent, and the Gallery shows a "slot 0
 only" chip instead of a silent number.
 
-**Labelled states.** An entry with `labels` is scored per checkpoint:
+**Labeled states.** An entry with `labels` is scored per checkpoint:
 
 - the policy mass on its `expected`, `dominated` and `suspect` moves;
 - a **blunder**: the top move is dominated, or `expected` moves are listed
@@ -1394,7 +1394,7 @@ there is no "held-out shard" left. `value` therefore scores three things:
   It is stored with its model inputs and outcomes as
   `<store>/computed/sets/<module>/<schema>/value_g64_s0.pkl.gz`, so it
   outlives the shards. Every checkpoint is scored on the same rows, so the
-  numbers are comparable across steps. The set is labelled "fixed set":
+  numbers are comparable across steps. The set is labeled "fixed set":
   it is neither on-policy nor held out for any one checkpoint.
 - **On-policy.** When the checkpoint's own shard still exists (the one it
   generated, so it never trained on it): 16 of its games.
@@ -1643,7 +1643,7 @@ pruned checkpoints cannot be recomputed. `user/` is yours. You may edit
 its own writes (when its time or size changed), so hand edits are picked
 up on the next write and never overwritten with older settings. Only
 user actions write it (mark seen, pin, saved views, and a run-bar
-selection, which records a new run's colour); opening a page never does.
+selection, which records a new run's color); opening a page never does.
 
 `user/server.pid` names the running server (pid, process start time,
 port) and is removed when it stops. Two servers on one store work, but
@@ -1686,7 +1686,7 @@ section lists every field. A declaration is plain data in
 | `labels` | `{key glob: {label, unit, fmt, kind, help}}`; `kind` is `rate`, `per_seat_share`, `game_units` or `count`; `help` is the key's info-icon text (one or two sentences: what it measures, then how to read it) and replaces the dashboard's own text for the matching keys |
 | `passive` | head / move globs that mean "do nothing" (pass, stop, discard) |
 | `rules` | `{rule_keys: [game.* / spec keys that are rules], shares_rules_with: [modules]}`: which runs are comparable |
-| `states` | `"module:fn"` giving labelled states for the gallery |
+| `states` | `"module:fn"` giving labeled states for the gallery |
 | `metrics`, `figures` | `{name: "module:fn"}` for extra tables or figures; an entry may instead be `{fn, title, help, columns}` (below) |
 | `timeout_s` | seconds a `metrics` / `figures` call may take (default 20) |
 | `fanout` | `{container glob: [dim names]}`: ids under a container of your metrics become dimensions of one key (below) |
@@ -1715,7 +1715,7 @@ Health areas as well (a second one stays on the Game tab, with a note).
   `split_by: "seat"` fails validation with "no framework key has a seat
   dimension; use role or a declared fanout".
 - `x`: `step` (default), `cycle` or `time` (hours since the run's first
-  round). `thresholds`: numbers or `{value, label}`, drawn as labelled
+  round). `thresholds`: numbers or `{value, label}`, drawn as labeled
   lines. `help`: the text of the panel's (?) button.
 - `scale`: optional. Without it every matched metric is drawn on its own
   y axis, and only the split values of one metric share one. A declared
@@ -1841,7 +1841,7 @@ show: a list of dicts `{name, spec, seed, moves, viewer?, labels?}` or
 plain (seats are filled in by replay) or as `[seat, move]` pairs, in their
 JSON form. `labels` may name moves under `expected`, `dominated` or
 `suspect` (checked for legality) and carry other keys such as a `note`
-(shown). `bgrl-dash states freeze RUN --game PKG` stores them as a labelled
+(shown). `bgrl-dash states freeze RUN --game PKG` stores them as a labeled
 [state set](#state-sets); `states verify` replays them with the
 current engine. Import the engine inside the function, as for metrics.
 

@@ -3,8 +3,8 @@
 The run driver and its stages: self-play rounds (supervisor, actors,
 inference server) and training, plus run configuration, config changes,
 forks and the cycle report. Torch is imported only inside the server and
-learner entry points. The driver process never imports it. Back to the
-[main README](../../README.md).
+learner entry points. The driver process never imports it. This page maps the code for [contributors](../../docs/contributing/README.md);
+to use it, read [5. First training run](../../docs/guide/05_first_run.md).
 
 ## Entry points
 

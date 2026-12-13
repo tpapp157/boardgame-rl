@@ -1,8 +1,8 @@
 # bgrl.testing
 
 Reusable test machinery that games and the framework share: the game
-conformance kit, the import-layering check and the algorithm bench. Back to
-the [main README](../../README.md).
+conformance kit, the import-layering check and the algorithm bench. This page maps the code for [contributors](../../docs/contributing/README.md);
+to use it, read [4. Check and play](../../docs/guide/04_check_and_play.md).
 
 ## Entry points
 

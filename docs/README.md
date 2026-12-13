@@ -138,15 +138,9 @@ Read a topic when your game or your run needs it.
 [Troubleshooting](topics/troubleshooting.md) lists symptoms, their likely
 causes and the fix.
 
-## Pages being rewritten
-
-The documentation is being reorganized into the chapters above. Until a
-chapter is written, its content is in these pages:
-[Testing](testing.md)
-
 ## Other
 
-- [New game workflow with coding agents](new_game_agent_flow/README.md):
+- [New game workflow with coding agents](workflows/agent_workflow/README.md):
   take a game from its rulebook to a trained agent with coding agents.
 - [Contributing](contributing/README.md): working on bgrl itself.
 - [mygame](examples/mygame/README.md): the tutorial game the chapters use as

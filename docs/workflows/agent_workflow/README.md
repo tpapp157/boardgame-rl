@@ -1,6 +1,6 @@
 # Your first game on bgrl: a workflow with coding agents
 
-[Docs index](../README.md)
+[Docs index](../../README.md)
 
 This guide takes you from a board game's rulebook to a reviewed plan and a
 phased task list. A coding agent then works through that list across many
@@ -21,10 +21,10 @@ Templates for every file the agent writes are in [`templates/`](templates/).
 
 ## Before you start
 
-* **Install bgrl and run the toy game.** Follow [Installation](../start/install.md)
-  and [Quickstart](../start/quickstart.md). The second takes a few
+* **Install bgrl and run the toy game.** Follow [Installation](../../start/install.md)
+  and [Quickstart](../../start/quickstart.md). The second takes a few
   minutes and shows you the self-play cycle on a tiny game. Then skim
-  [Concepts](../start/concepts.md).
+  [Concepts](../../start/concepts.md).
 * **A coding agent.** One that reads and writes files and runs commands,
   such as Claude Code. Phase 4 runs several reviewers at once. If your agent
   cannot spawn subagents, run each reviewer in its own fresh session.
@@ -109,7 +109,7 @@ is listed.
 **Goal.** The rules and component data as text, each item marked with how
 far it can be trusted.
 
-> **Prompt.** Read `bgrl/docs/new_game_agent_flow/README.md`, phase 2. The materials
+> **Prompt.** Read `bgrl/docs/workflows/agent_workflow/README.md`, phase 2. The materials
 > are in `mygame/source/`. Extract the text of every document, write
 > `docs/RULES.txt` as numbered rules, and transcribe the board, card and
 > component data shown in images into `data_transcription/`. Use the
@@ -157,7 +157,7 @@ implementation task.
 
 **Goal.** A plan that a reviewer can judge without reading the rulebook.
 
-> **Prompt.** Read `bgrl/docs/new_game_agent_flow/README.md`, phase 3. Read the bgrl
+> **Prompt.** Read `bgrl/docs/workflows/agent_workflow/README.md`, phase 3. Read the bgrl
 > docs it lists, `mygame/docs/RULES.txt` and the transcriptions. Write
 > `mygame/docs/<P>_PROJECT_PLAN.txt` from template `03_PROJECT_PLAN.txt`,
 > start `mygame/docs/BGRL_FEEDBACK.txt` from template
@@ -166,9 +166,9 @@ implementation task.
 Steps:
 
 1. **Read bgrl.**
-   * Docs: [concepts](../start/concepts.md), guide chapters
-     [1 to 10](../guide/01_game_engine.md) and the topics they link,
-     and [dashboard declarations](../topics/dashboard_declarations.md).
+   * Docs: [concepts](../../start/concepts.md), guide chapters
+     [1 to 10](../../guide/01_game_engine.md) and the topics they link,
+     and [dashboard declarations](../../topics/dashboard_declarations.md).
    * The docstrings of `bgrl/core/game.py` and `bgrl/core/schema.py`.
    * The bundled games in `bgrl/games/`, the smallest complete examples.
    * Open issues and discussions on the bgrl repository that mention a
@@ -223,7 +223,7 @@ code.
 
 > **Prompt** (send it once per reviewer, all in one message, so they run in
 > parallel). You are Reviewer `<letter>`, `<role>`. Read
-> `bgrl/docs/new_game_agent_flow/README.md`, phase 4. Review
+> `bgrl/docs/workflows/agent_workflow/README.md`, phase 4. Review
 > `mygame/docs/<P>_PROJECT_PLAN.txt` with this focus: `<focus>`. Read the
 > plan in full, the sources and transcriptions you need, the bgrl docs, and
 > the bgrl code the plan relies on. Cite `file:line` and rule numbers.
@@ -236,7 +236,7 @@ code.
 
 ## Phase 5: revise the plan (agent, then you)
 
-> **Prompt.** Read `bgrl/docs/new_game_agent_flow/README.md`, phase 5. Fold the reviews
+> **Prompt.** Read `bgrl/docs/workflows/agent_workflow/README.md`, phase 5. Fold the reviews
 > in `mygame/docs/reviews/` and my answers into version 2 of the plan.
 
 1. Copy the plan to `<P>_PROJECT_PLAN_v1.txt`, and edit the main file.
@@ -261,7 +261,7 @@ feedback (phase 7).
 **Goal.** Tasks that each fit one session, with clear dependencies, grouped
 into phases that each end in something you can train or test.
 
-> **Prompt.** Read `bgrl/docs/new_game_agent_flow/README.md`, phase 6. Turn the
+> **Prompt.** Read `bgrl/docs/workflows/agent_workflow/README.md`, phase 6. Turn the
 > approved `mygame/docs/<P>_PROJECT_PLAN.txt` into the detailed docs and
 > task list, using the templates `06_*.txt`.
 
@@ -289,7 +289,7 @@ into phases that each end in something you can train or test.
         bot.
      3. **Full rules.** Every rule in `RULES_COMPLIANCE.txt` is
         implemented, and training continues on the full game.
-     4. **Scaled training and evaluation.** Training stages with behaviour
+     4. **Scaled training and evaluation.** Training stages with behavior
         gates, and a final tournament.
      5. **Extras.** Interactive play and rendering, ablations, research
         questions.

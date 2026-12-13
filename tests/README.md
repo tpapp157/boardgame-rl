@@ -1,6 +1,6 @@
 # tests
 
-The bgrl test suite (pytest). See also [Testing](../docs/testing.md).
+The bgrl test suite (pytest). See also [Testing bgrl](../docs/contributing/testing.md).
 
 ```bash
 python tools/precommit.py                         # layering + fast CPU suite, in parallel

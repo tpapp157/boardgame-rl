@@ -62,7 +62,7 @@ The [Quickstart](docs/start/quickstart.md) explains each step.
 
 - [Quickstart](docs/start/quickstart.md): play, train and evaluate a small game in ten minutes.
 - [The documentation map](docs/README.md): the path from rules to a trained agent, by depth.
-- [New game workflow with coding agents](docs/new_game_agent_flow/README.md).
+- [New game workflow with coding agents](docs/workflows/agent_workflow/README.md).
 
 ## Status
 

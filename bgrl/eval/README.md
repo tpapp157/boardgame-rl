@@ -1,8 +1,8 @@
 # bgrl.eval (and bgrl.analysis)
 
 Tournaments, the evaluation ledger and ratings (`bgrl.eval`), and
-diagnostics over runs and shards (`bgrl.analysis`). Back to the
-[main README](../../README.md).
+diagnostics over runs and shards (`bgrl.analysis`). This page maps the code for [contributors](../../docs/contributing/README.md);
+to use it, read [10. Evaluation](../../docs/guide/10_evaluation.md).
 
 ## Entry points
 
