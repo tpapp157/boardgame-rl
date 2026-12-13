@@ -1,0 +1,29 @@
+{
+  "_doc": "mygame baseline: 2 and 3 players, measured against the high bot.",
+  "game": "mygame.game:GAME",
+  "run": "mg_v1",
+  "set": {
+    "selfplay.specs": [
+      {
+        "family": "2p",
+        "gen": "base",
+        "weight": 0.7,
+        "params": {
+          "num_players": 2
+        }
+      },
+      {
+        "family": "3p",
+        "gen": "base",
+        "weight": 0.3,
+        "params": {
+          "num_players": 3
+        }
+      }
+    ],
+    "eval.anchors": [
+      "bot:random",
+      "bot:high"
+    ]
+  }
+}

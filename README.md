@@ -47,29 +47,22 @@ pip install -e .[nn,dev] -c constraints.txt
 # play a bundled game (Goofspiel, Kuhn poker or Leduc hold'em) against a bot
 bgrl-play --game bgrl.games.goofspiel:GAME --vs bot:random
 
-# train on it (see the getting-started guide for a CPU-sized configuration)
-bgrl-run --game bgrl.games.goofspiel:GAME --run my_first_run --cycles 2
+# train a tiny model on the CPU (about a minute)
+export CUDA_VISIBLE_DEVICES=-1
+bgrl-run --run-file docs/examples/quickstart_cpu.json --cycles 2 --runs-root ./scratch_runs
 
-# rate the result against a bot
-bgrl-eval match my_first_run/latest bot:random
+# rate it against a bot
+bgrl-eval match quickstart/latest bot:random --runs-root ./scratch_runs \
+  --spec '{"num_players": 2, "n_cards": 4}'
 ```
 
-The [Getting started guide](docs/getting_started.md) walks through a
-CPU-only run in about a minute.
+The [Quickstart](docs/start/quickstart.md) explains each step.
 
 ## Documentation
 
-- [Installation](docs/install.md)
-- [Getting started](docs/getting_started.md)
-- [Concepts and architecture](docs/concepts.md)
-- [Running training](docs/running.md): run files, pause / resume / fork, configuration
-- [Evaluation and analysis](docs/evaluation.md)
-- [Training dashboard](docs/dashboard.md)
-- [Interactive play](docs/interactive.md)
-- [Adding a game](docs/adding_a_game.md) and the [new game workflow](docs/new_game_agent_flow/README.md)
-- [Testing](docs/testing.md)
-
-The full list is in the [docs index](docs/README.md).
+- [Quickstart](docs/start/quickstart.md): play, train and evaluate a small game in ten minutes.
+- [The documentation map](docs/README.md): the path from rules to a trained agent, by depth.
+- [New game workflow with coding agents](docs/workflows/agent_workflow/README.md).
 
 ## Status
 

@@ -1,5 +1,5 @@
 # Form for the "Game feedback" Discussions category (slug: game-feedback).
-# Process: docs/new_game_agent_flow/README.md, phase 7. One discussion per game; later
+# Process: docs/workflows/agent_workflow/README.md, phase 7. One discussion per game; later
 # submissions are comments on it containing only what changed.
 title: "[<prefix>] <Game> - bgrl feedback"
 labels: ["game-feedback"]
@@ -8,7 +8,7 @@ body:
     attributes:
       value: |
         One discussion per game. Paste from the game's `docs/BGRL_FEEDBACK.txt`
-        (template: `docs/new_game_agent_flow/templates/07_BGRL_FEEDBACK.txt`)
+        (template: `docs/workflows/agent_workflow/templates/07_BGRL_FEEDBACK.txt`)
         and attach the full file below. Later updates go in comments on this discussion.
   - type: input
     id: game

@@ -271,7 +271,7 @@ def fn_label(ref: Any) -> str:
 _V1_GONE = ("ctx.tables was removed in DeclCtx v2 (ctx.api_version == 2): the dashboard's "
             "internal tables are not an API. Use ctx.series(key, split=None) -> [{step, "
             "cycle, value, <dim>}], ctx.keys(glob), ctx.config, ctx.spec_families, "
-            "ctx.shards(cycle=None) or ctx.run_dir (docs/adding_a_game.md, 'DeclCtx v2')")
+            "ctx.shards(cycle=None) or ctx.run_dir (docs/reference/dashboard.md, 'DeclCtx v2')")
 _SPEC_KEY = re.compile(r"^selfplay\.specs\.(\d+)\.(family|params\.(.+))$")
 
 

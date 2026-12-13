@@ -31,7 +31,7 @@ PATTERN = re.compile("|".join((TASK_IDS, PLAN_FILES, GAMES, DECISIONS, HOME_PATH
 ALLOWED = {
     ("tests/unit/dash/test_copy.py", "INTERNAL = re.compile"),
     # the user's own decisions about their game project
-    ("docs/new_game_agent_flow/templates/06_PROGRESS.txt", "owner decisions"),
+    ("docs/workflows/agent_workflow/templates/06_PROGRESS.txt", "owner decisions"),
 }
 
 

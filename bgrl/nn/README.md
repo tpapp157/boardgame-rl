@@ -2,7 +2,8 @@
 
 The learner, models, inference and checkpoints (`bgrl.nn`, torch), and the
 learning math they consume (`bgrl.learn`, numpy only, testable without
-torch). Back to the [main README](../../README.md).
+torch). This page maps the code for [contributors](../../docs/contributing/README.md);
+to use it, read [9. Learner](../../docs/guide/09_learner.md).
 
 The framework holds no custom layers. Model builders use standard
 `torch.nn` modules only. A game that needs its own layers ports them to
@@ -30,11 +31,11 @@ ratio-corrected by default (`learner.tempered`).
 | --- | --- |
 | `loss.py` | `compute_loss`: the pure loss. Operators `neurd` / `ppo_mmd` / `pg`, reference-KL terms, value losses per stream (`sigmoid_scalar`, `real_scalar`, `hlgauss`, `seat_vector`), aux, entropy floor, proximal term |
 | `refs.py` | reference policies for the KL terms: `ema` (the magnet), `rnad_discrete`, `mix`, `frozen`, `teacher`. Weights are copied by parameter name. |
-| `learner.py` | the `Learner`: one optimiser step at a time (Adam / AdamW), trust-region checks |
+| `learner.py` | the `Learner`: one optimizer step at a time (Adam / AdamW), trust-region checks |
 | `epoch.py` | `run_epoch`: the one epoch algorithm, shared by the train stage and the bench; off-policy games are re-scored by the snapshot in batches spanning games (`snapshot_forward_many`, `learner.forward_batch` rows) |
 | `metrics.py` | trust-region and epoch metrics |
 | `learner_config.py`, `model_config.py`, `server_config.py` | the torch-free config sections `learner.*`, `model.*`, `selfplay.server.*` |
-| `trunk.py` | the reference trunk (`build_reference_model`): entity attention, grids (per-grid kernels, hex geometry via `HexConv2d`, `cellmask:` per-cell masks), relations, index_into, pooling, pair-feature tensors; see [Designing an encoder](../../docs/designing_an_encoder.md) |
+| `trunk.py` | the reference trunk (`build_reference_model`): entity attention, grids (per-grid kernels, hex geometry via `HexConv2d`, `cellmask:` per-cell masks), relations, index_into, pooling, pair-feature tensors; see [Model](../../docs/guide/03_model.md) and the [encoder schema reference](../../docs/reference/encoder_schema.md) |
 | `builders.py`, `heads.py`, `model.py`, `wrap.py` | MLP builders, policy heads (fixed / pointer / grid / seat / pair) and value/aux heads, `BGRLModel` contract checks, the `PolicyValue` wrapper |
 | `forward.py` | the one collate -> forward -> slice path shared by the server and `LocalInference` |
 | `server.py` | the inference server process: one duplex pipe per actor, batching with a flush deadline, resident-model cache, `empty_cache` every pass |

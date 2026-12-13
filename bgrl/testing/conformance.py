@@ -1,4 +1,4 @@
-"""The game conformance kit (docs/testing.md).
+"""The game conformance kit (docs/reference/conformance_checks.md).
 
     results = run_conformance(gm, KitConfig(games=50))
     bgrl-test --game bgrl.games.goofspiel:GOOFSPIEL --games 20
@@ -549,7 +549,7 @@ def _dead_ends(gm: Any, played: Sequence[tuple[_Job, dict]], mons: Mapping[int, 
         fails.add(f"T1 C-legal: no legal move in phase {d.phase!r} ({where}): {d.describe()}\n"
                   f"      offer only options that can be completed, for example with "
                   f"bgrl.core.completable "
-                  f"[docs/designing_an_encoder.md, \"Options that can be completed\"]")
+                  f"[docs/topics/multi_part_moves.md, \"Offer only options that can be completed\"]")
     return [d.to_dict() for _, d in found], explained
 
 
@@ -1208,7 +1208,7 @@ def check_t8(gm: Any, kit: KitConfig) -> CheckResult:
     for v in violations:
         fails.add(f"T8 layering: importing {module} pulls in {v.imported} at module scope "
                   f"(forbidden: {v.rule}); import it lazily inside the function that needs "
-                  f"it [{F01}: layering, docs/concepts.md]")
+                  f"it [{F01}: layering, docs/contributing/README.md]")
     return fails.result("T8", {"module": module,
                                "seconds": round(time.monotonic() - t0, 2)})
 
@@ -2221,7 +2221,7 @@ class _SlotColumns:
                 f"slot 0. If they describe the seat relative to the viewer (ally, target "
                 f"of), move them to a separate tensor that is not in seat_tensors: declared "
                 f"tensors hold only facts that are the same for every viewer "
-                f"(docs/designing_an_encoder.md, Seats and player counts)")
+                f"(docs/topics/players_seats_roles.md, Declaring seat tensors)")
 
 
 def check_t24(gm: Any, kit: KitConfig) -> CheckResult:
@@ -2314,7 +2314,7 @@ def check_t25(gm: Any, kit: KitConfig) -> CheckResult:
         d = validate_dash(decl)
     except ConfigError as exc:
         return CheckResult("T25", False, f"T25 dashboard declarations: {exc} "
-                           f"[docs/adding_a_game.md]",
+                           f"[docs/topics/dashboard_declarations.md]",
                            {"seconds": round(time.monotonic() - t0, 2)})
     return CheckResult("T25", True, "", {
         "panels": len(d.panels), "labels": len(d.labels), "passive": len(d.passive),
@@ -2347,7 +2347,7 @@ def check_t26(gm: Any, kit: KitConfig) -> CheckResult:
                               f"generator {name!r} returned for params {_canon(p)} (spec keys: "
                               f"{sorted(spec)}); those games are summarised under 'None'. Name "
                               f"a spec key in GameHooks.summary_splits, or have the generator "
-                              f"always write it [docs/adding_a_game.md]")
+                              f"always write it [docs/guide/06_reading_a_run.md]")
     return fails.result("T26", {"splits": len(splits), "generators": len(gm.spec_generators),
                                 "specs": n, "seconds": round(time.monotonic() - t0, 2)})
 

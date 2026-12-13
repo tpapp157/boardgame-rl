@@ -3,7 +3,8 @@
 The game contract and the numpy-only machinery that games, actors and every
 other subpackage share. `core` imports no torch, scipy or sklearn, so game
 modules and actor processes stay light. The layering check enforces this.
-Back to the [main README](../../README.md).
+This page maps the code for [contributors](../../docs/contributing/README.md);
+to use it, read [1. Game engine](../../docs/guide/01_game_engine.md).
 
 ## Key modules
 
@@ -12,11 +13,11 @@ Back to the [main README](../../README.md).
 | `game.py` | `GameModule`, `StreamSpec`, `GameHooks`, `GameState` protocol, `load_game("module:attr")`, helpers `settle`, `check_returns`, `planning_state`, `tie_split` |
 | `completion.py` | `completable`: a decorator for `legal_moves()` that drops options which cannot be completed |
 | `schema.py` | `TensorSchema` (named, possibly ragged tensors an encoder emits) and `ActionSchema` (policy heads and their cells) |
-| `policy.py` | cells, legal masks, observation assembly, the one behaviour distribution (`infoset_policy`), `decode` |
+| `policy.py` | cells, legal masks, observation assembly, the one behavior distribution (`infoset_policy`), `decode` |
 | `batching.py` | generic ragged batching (`collate`): pads every named axis to the batch maximum |
-| `hexgrid.py` | hex boards: the axial-array convention shared with `HexConv2d`, offset layouts, distance / neighbours, `tap_mask`, lattice transforms, `HexBoard` |
+| `hexgrid.py` | hex boards: the axial-array convention shared with `HexConv2d`, offset layouts, distance / neighbors, `tap_mask`, lattice transforms, `HexBoard` |
 | `ranking.py` | final placing of the seats: the primary return, ties broken by `hooks.rank_key` |
-| `seats.py` | relative-seat canonicalisation (encoders see seats from the acting player's point of view) |
+| `seats.py` | relative-seat canonicalization (encoders see seats from the acting player's point of view) |
 | `agents.py` | `Agent` protocol, inference requests, `make_agent`, free bots `random`, `greedy1`, `minimax_<k>` |
 | `play.py` | the play loop: a generator that yields inference requests, plus the `Multiplexer` used by actors |
 | `records.py` | game records, shard reader/writer (`shard_<round>.bgrl.gz`), the canonical move JSON codec, replay |
@@ -41,5 +42,5 @@ from bgrl.core.schema import TensorSchema, ActionSchema
 from bgrl.core.game import settle, tie_split
 ```
 
-See [Adding a game](../../docs/adding_a_game.md) for how a game
+See [Game engine](../../docs/guide/01_game_engine.md) for how a game
 uses these pieces.

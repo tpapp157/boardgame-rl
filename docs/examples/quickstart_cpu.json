@@ -1,0 +1,32 @@
+{
+  "_doc": "Quickstart: a tiny CPU run of the bundled Goofspiel game (2 players, 4 cards), two cycles in about a minute.",
+  "tags": [
+    "quickstart"
+  ],
+  "game": "bgrl.games.goofspiel:GAME",
+  "run": "quickstart",
+  "set": {
+    "train.device": "cpu",
+    "selfplay.server.device": "cpu",
+    "model.dim": 32,
+    "model.blocks": 1,
+    "selfplay.actors": 2,
+    "selfplay.k": 16,
+    "selfplay.target_rows": 4096,
+    "learner.batch_size": 64,
+    "learner.steps_per_epoch": 300,
+    "learner.lr": 0.001,
+    "learner.probe_rows": 64,
+    "eval.enabled": false,
+    "selfplay.specs": [
+      {
+        "family": "default",
+        "gen": "default",
+        "params": {
+          "num_players": 2,
+          "n_cards": 4
+        }
+      }
+    ]
+  }
+}

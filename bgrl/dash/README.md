@@ -3,11 +3,11 @@
 The training dashboard: a local browser page over a game package's runs.
 It shows run health, strength, curves and cycling, helps pick a
 checkpoint, and compares runs. It monitors runs; it does not manage them.
-It reads run directories and ledgers and never writes into them. Back to
-the [main README](../../README.md).
+It reads run directories and ledgers and never writes into them. This page maps the code for [contributors](../../docs/contributing/README.md);
+to use it, read [11. Dashboard](../../docs/guide/11_dashboard.md).
 
 This page is for working on the dashboard's code. To use it, read the
-[guide](../../docs/dashboard.md) and the [reference](../../docs/dashboard_reference.md).
+[guide](../../docs/guide/11_dashboard.md) and the [reference](../../docs/reference/dashboard.md).
 
 ## Entry points
 
@@ -27,7 +27,7 @@ This page is for working on the dashboard's code. To use it, read the
 - **Layering.** `bgrl.dash` is above every other bgrl package and may
   import any of them. Nothing imports it, and games never do: a game
   describes itself through `GameHooks.dash`, plain data validated by
-  `bgrl.core.dashdecl` (see [Adding a game](../../docs/adding_a_game.md#dashboard-declarations-optional)).
+  `bgrl.core.dashdecl` (see [Dashboard declarations](../../docs/topics/dashboard_declarations.md)).
 - **No torch at module scope.** The collector, server and figures never
   touch torch. Checkpoint jobs import `bgrl.nn` inside the job and run
   CPU-only unless given `--gpu`.
@@ -47,29 +47,29 @@ This page is for working on the dashboard's code. To use it, read the
 | `collect.py` | `Collector(store).collect_run(run) -> ChangeSet`: incremental and read-only. See the collector section below |
 | `helptext.py` | the dashboard's help text, ONE source for every info icon: `METRICS` (metric key -> text), `PREFIXES` (key families), `UI` (page items, ids `<view>.<item>`), `LONG_OK` (ids allowed past the length rule, with the reason). `key_help(key, labels)` (a declared label help wins), `ui(id)`, `section(view)`, `client()` (served at `/api/help`). See "Help text" below |
 | `keys.py` | `normalise(event, allow=, fanout=)`: a round / epoch event as `(key, dims, value)` scalars (see "Metric keys" below). `FANOUT` (container -> dimension names, longest prefix wins), `DENY`, `LIST_DIMS`, `SPLIT_DIMS`; `declared_fanout(triple, fanout)` applies a game's declared fan-out. Also `group_of`, `help_of`, `scale_of` |
-| `tables.py` | `TableBuilder(allow=, fanout=)`: per-run tables from the fold; the server passes the game's declared `allow` / `fanout` and rebuilds the builder when the declaration changes. `cycles` (one row per cycle, dimensionless keys), `dims` (long, keys with fan-out dimensions), `probe_kl` (long: phase x head per probe entry), `events`, `gpu`, and `keys` (the catalogue: source, dims, group, scale, help). Only changed cycles are re-normalised. Tables are held in memory only (rebuilt from the persisted fold; no `tables.json`). `degenerate_splits` finds split fields whose only value is `None` |
+| `tables.py` | `TableBuilder(allow=, fanout=)`: per-run tables from the fold; the server passes the game's declared `allow` / `fanout` and rebuilds the builder when the declaration changes. `cycles` (one row per cycle, dimensionless keys), `dims` (long, keys with fan-out dimensions), `probe_kl` (long: phase x head per probe entry), `events`, `gpu`, and `keys` (the catalogue: source, dims, group, scale, help). Only changed cycles are re-normalized. Tables are held in memory only (rebuilt from the persisted fold; no `tables.json`). `degenerate_splits` finds split fields whose only value is `None` |
 | `strength.py` | `strength(run, fold, config=, studies=, outcome=, primary=)` (the server passes the GameModule's outcome and primary stream; `teams` gives only `unsupported`) returns: the refit table (latest mini-eval refit, rolling median / IQR), the as-of series, anchor scores per (anchor, N, design) with trend verdicts and instability ratios (saturated series marked), coop means, 2-seat vs-previous scores as logged (`vs_prev`, event kind `head_to_head` or none), per N > 2 the logged rank scores (`vs_prev_rank`, kind `rank_score`, 0.5 = even, scale `rank_score:prev:<N>p`), `vs_prev_n`: per N > 2 the newest checkpoint's fair share vs its predecessor from the mini ledgers' {newest: N-1, previous: 1} cells (scale `anchor_score:prev:<N>p:learners_vs_prev`, kept apart from `anchors`) with `below_streak` (upper CI < 1 at >= `STREAK_MIN` evals in a row), and (`roles=` = `Decl.roles` when the game declares `role_of`) `roles`: `{names, seat_roles, anchors: {scales.role_score id: {anchor, n, design, role, points, fair, fair_from, **series stats}}}` -- per (anchor, N, design, role) the newest checkpoint's seats of that role vs a bot (`study_role_scores`; seats mapped by `row_roles`: a slot's logged role, else `role_of` on the row's spec), each point with the role's fair share (`role_fair`: self-play `per_role` result_mean x N of the same cycle for a one-N run, else 1.0 'equal'; an approximation); absent without `role_of`. `StrengthCache` keeps per-study anchor results in `derived/` and re-reads a mini ledger only when it changed; `use_roles(roles)` drops cached studies computed the other way (the file records `roles`) |
 | `roles.py` | the role axis: a role is what `GameModule.role_of` returns. `spec_params(config)`, `seat_roles(specs, roles)` / `ledger_seat_roles(rows)` (`{seat: role}` when each seat has one fixed role, else None; role names), Health's `role_share(v, x)` (win share x N per role from `per_role`, Wilson band, `role · family` levels for several families; `{}` past `MAX_FACETS`), `role_matrix` (heatmap input), `health_extras(ctx, cell)` (the Data cell's heatmap extra past 4 roles), Strength's `role_cell` / `role_table`, and `runs_card_row(strength, head)` (the Runs card's per-role row). Nothing for a game without `role_of` |
-| `figures/roles.py` | per-role figures: `facet_or_heatmap(n_roles)` (`multiples` up to `MAX_FACETS`=4, else `heatmap`), `role_estimates` (dots + CI + rolling median, no smoothing), `heatmap(per_run, x)` (role x cycle, diverging scale centred on 1). Colour = run; seat colours are never used |
+| `figures/roles.py` | per-role figures: `facet_or_heatmap(n_roles)` (`multiples` up to `MAX_FACETS`=4, else `heatmap`), `role_estimates` (dots + CI + rolling median, no smoothing), `heatmap(per_run, x)` (role x cycle, diverging scale centered on 1). Color = run; seat colors are never used |
 | `views/roles.py` | panels `strength/roles` (rows = (anchor, N), columns = role, runs overlaid, the role's fair line and the ceiling; past 4 roles one heatmap per (run, anchor, N) of score / fair) and `health/roles` (the role x cycle win-share heatmap, one per run). `views/strength.py` lists `roles` in the summary and adds `role_table` + `help.roles` only when a run has per-role scores; `views/health.py` adds the per-role Data sub-panel; `views/runs.py` adds the card's `roles` row; `views/studies.py` `role_rows` relabels the seat check "Faction balance" and lists `by_role` |
 | `cycling.py` | oscillation statistics from logged data: `lag1`, `lag1_ci` (vectorised moving-block bootstrap), `volatility` (SD / \|lag-1\|, sign kept), `swing` (relative SD × max(0, −lag-1), the ranking score), `alternating` (significant turns of an anchor score), `instability_note`; `cycling_stats(tables, strength)` ranks every anchor score and `game_diag` series (overall, per family / split). Each row has `p` (`P_METHOD='perm'`: `eval.stats.lag1_perm_null`, 999 shuffles; 'boot' = `boot_p` of `lag1_boot`) and `q` (`family_verdicts`: BH over the run's rows); a finding needs its CI to clear 0 AND q < `Q_MAX` (0.1); `verdict_raw` / `fdr_note` keep the per-series reading |
 | `views/cycling.py` | Cycling tab: payloads `cycling/stats` (ranking, anchor rows with instability reading, `lookback` None) and `cycling/probe` (coverage, probe set, job progress, return ratio, contested items with provenance, crossplay studies + pairwise figure); panels `cycling/anchors`, `cycling/recurrence` (metric tv / kl, phase; uncomputed checkpoints marked), `cycling/return_ratio`; action `cycling/freeze_contested`; `probe_summary()` for the Runs card. Probe panels put the record set in `meta._etag` (the figure route adds it to the ETag: records change without a run version bump) |
 | `jobs_probe.py` | the probe job: `ProbeJob` (`inputs`: find or build the frozen probe set; `run`: `analysis.probe.probe_policies` via `analysis.infer` on the guard's device, one model resident), `find_probe` (run's `probe/` else `computed/sets/<module>/<schema12>/probe_n256_s0.pkl.gz`, built with `stratify='phase'`), `current_inputs` (view side, never builds) |
-| `views/gallery.py` | the Gallery view: payloads `sets` (coverage, estimate, one-click sample offer, value coverage), `grid` (thumbnails, TV strips, orders), `state` (per run: snapped step, hollow steps, payload with FIXED move colours, viewers, role-labelled seats; `side` needs one module + schema, `check_pair`; `diff` = `diff_block`); figures `top_moves`, `values`, `entropy`, `labelled`, `value_health`; `board_response` behind `GET /api/gallery/board`; action `sample` |
+| `views/gallery.py` | the Gallery view: payloads `sets` (coverage, estimate, one-click sample offer, value coverage), `grid` (thumbnails, TV strips, orders), `state` (per run: snapped step, hollow steps, payload with FIXED move colors, viewers, role-labeled seats; `side` needs one module + schema, `check_pair`; `diff` = `diff_block`); figures `top_moves`, `values`, `entropy`, `labelled`, `value_health`; `board_response` behind `GET /api/gallery/board`; action `sample` |
 | `jobs_gallery.py` | the gallery job: `GalleryJob` (`inputs_list`: one `InputsSpec` per state set of the run's module + schema, declared set frozen first, `[]` + `empty_reason` when there is none; `run`: `play.analyzer.Analyzer` per entry for the acting seat -> payload with move keys, top-k, values + per-stream `value_seats` vector/slot0, mass, extras, label scores), `score_labels` / `summarise_labels` (expected / dominated / suspect mass, blunder, suspect top), `current_inputs` (view side), `load_results` |
 | `jobs_value.py` | the value job: `build_value_set` (fixed set, 64 finished games / <= 2048 rows with inputs + outcomes, `computed/sets/<module>/<schema12>/value_g64_s0.pkl.gz`), `ValueJob` (fixed set + on-policy shard + the shard before it, `analysis.value_health` metrics, compacted, NaN -> null), `gap` (memorisation gap per stream), `current_inputs`, `load_results` |
 | `boards.py` | gallery boards: `ensure_board` (render once per (state, viewer) into `computed/boards/<set_hash>/<name>__<viewer>.svg` + anchors `.json`; text board without `render`), `load_board`, `overlay_board` (heat over the cached board, cached in `derived/overlays/`), `diff_heat` (A-B on the diverging scale) |
-| `states.py` | gallery state sets: set file format + content hash, `sample` (stratified draw from the run's shards: n split hierarchically phase -> progress -> num_players -> family, frozen to `computed/sets/<module>/<schema12>/`), `freeze_declared` (`GameHooks.dash.states` normalised), `resolve_items` (probe items -> entries from their shard; used by Cycling's freeze), `verify` (replay; diverged marked, never fatal), `list_sets` (module + schema keyed) |
+| `states.py` | gallery state sets: set file format + content hash, `sample` (stratified draw from the run's shards: n split hierarchically phase -> progress -> num_players -> family, frozen to `computed/sets/<module>/<schema12>/`), `freeze_declared` (`GameHooks.dash.states` normalized), `resolve_items` (probe items -> entries from their shard; used by Cycling's freeze), `verify` (replay; diverged marked, never fatal), `list_sets` (module + schema keyed) |
 | `recurrence.py` | read-time relations from probe records (numpy): `records`, `grid` (≤ 48, newest kept), `matrix` (tv / kl, phase), `return_ratio` (fixed stride), `contested` (max pairwise TV over the last W) |
 | `views/health.py` | Health tab: panels `health/<cell>` for `strength`, `data`, `learner`, `value`, `policy`, `system` and `more` (`?runs=&x=step\|cycle`). Each cell's sub-panels are stacked with `multiples.combine`, one scale each, and every cell shares one x range. Thresholds are out-of-bounds bands (logged threshold, then `learner.alarms.*`, then a copy of `nn.metrics.DEFAULT_ALARMS`), and episodes tint their own sub-panel. Payload `health/grid` gives one subtitle line per run (current value + status: hard/new/chronic) plus notes. Helpers `action_tv`, `gpu_series`, the cell table `CELLS` (Compare reads it); series access is `series.py`. Cells carry `notes` (keys the shown runs do not log, the value spec-mix note) and `extras` (panels `health/value_reliability`, `health/stage_time`); helpers `seat_share` (share x N + Wilson, games in the hover), `game_length`, `length_spread`, `tie_share`, `batch_fill`, `cycle_wall_s`, `stage_seconds`, `calibration`, `value_mix_note`, `vs_prev_flags`; the Policy cell adds one vs-previous sub-panel per N > 2 and turns amber on a below-1 streak. `elo_headline(strength)` (the Strength headline: rolling median of the last 5 rated checkpoints + IQR, never the newest), `area_fact(cid, v, status, summary)` (each grid line's `fact` = the matrix cell's `reason`: worst sub-metric vs its threshold via `episode_fact`, the gated Strength verdict, else the first current value); the matrix cell's `detail` = subtitle + status word |
-| `views/strength.py` | Strength tab: panels `strength/elo?mode=refit\|asof` (one sub-panel per run, dots + CI, rolling median, "checkpoint spread" IQR band, anchor bots as labelled lines, "refit @ c<k>" and "pooled over N" in the title), `strength/anchors` (one sub-panel per (anchor, N, design), runs overlaid, fair-share and ceiling lines, trend / instability in the title), `strength/vs_prev` (one panel per N > 2 from `vs_prev_n`, runs overlaid, streak flags in the title; then per N > 2 the logged rank score; 2-seat runs as logged), `strength/coop`. Every trace is `no_smooth`. Payload `strength/summary` (what applies per run, help text) |
+| `views/strength.py` | Strength tab: panels `strength/elo?mode=refit\|asof` (one sub-panel per run, dots + CI, rolling median, "checkpoint spread" IQR band, anchor bots as labeled lines, "refit @ c<k>" and "pooled over N" in the title), `strength/anchors` (one sub-panel per (anchor, N, design), runs overlaid, fair-share and ceiling lines, trend / instability in the title), `strength/vs_prev` (one panel per N > 2 from `vs_prev_n`, runs overlaid, streak flags in the title; then per N > 2 the logged rank score; 2-seat runs as logged), `strength/coop`. Every trace is `no_smooth`. Payload `strength/summary` (what applies per run, help text) |
 | `episodes.py` | one alarm episode per (run, alarm), with state NEW / CHRONIC / CLEARED / ACKED, escalation, HARD vs SOFT tier, the report's "what to read" hint and a `kl_stop off` badge. `status_light` turns red only for an active HARD episode. Escalation = 3 robust SD over the values before the last 3 cycles AND 2 of the last 3 cycles (`escalated_at`; `Episode.escalations` counts its onsets; `status_light()["escalations"]`); CHRONIC beyond 3× its threshold gets `grade='standing'`; `with_ancestry(fold, parent_fold, fork_step)` stitches a fork's parent prefix in front (the server passes the collector's parent fold) and `segment_starts` names the first cycle of each segment, so episodes carry `inherited` / `segment_start` / `onset_note`; `gpu_spill` uses the run's own pids (`shared_by_pid`) when logged, else adapter-wide with `where` saying so |
 | `gating.py` | family-gated verdicts: `strength_verdict(strength)` (amber only for the primary series down -- learner among bots at the most-played N, else the headline bot -- or a family series down with BH q < 0.05; else "k of n series down (expected by chance: x)"), `primary_series`, `p_down` (one-sided p from the recent-trend CI and the drawdown z), `synthesis(strength, episodes, kl_x)` (the Run page's trust-region line). Used by `views/health.py` (Strength cell and subtitle) and `views/run.py` |
 | `activity.py` | `activity(fold, now=, metrics_mtime=, logs_mtime=)` = `{age_s, cadence_s}`: time since the last activity and the typical cycle length. No run state is guessed |
 | `quality.py` | data-quality warnings: degenerate split, eval families the run does not train on, the single-seed note. Each carries `plain` (`PLAIN` by code, the line the Runs page shows); `plain_of(w)` falls back to the technical text |
 | `scales.py` | scale ids: `elo_mini(run, refit_cycle)` / `elo_mini(run, asof=True)`, `elo_study(fit)`, `anchor_score(anchor, n, design)`, `role_score(anchor, n, design, role)` (`<anchor_score>@role=<role>`), and generic ones (`prob`, `unit`, `count`, `ms`, `seconds`, `mb`, `game_units:<u>`, `key:<k>`). `compatible(a, b)` is true only when the ids are equal |
-| `colours.py` | run colours on selection: `assign(selection, prefs)` -> (slot per selected run, preferences to record); pure, used by `figures.base.run_styles`, `runs/bar` and the Runs payloads. Preferences are recorded only by `POST /api/selection` (the run bar), never by a GET |
-| `theme.py` | every colour, font and size (light tokens; a dark set is declared and empty). `css()` gives the page's CSS custom properties; `plotly_template()` gives the one Plotly template. `palette_report()` recomputes the run palette's colour-blind check |
+| `colours.py` | run colors on selection: `assign(selection, prefs)` -> (slot per selected run, preferences to record); pure, used by `figures.base.run_styles`, `runs/bar` and the Runs payloads. Preferences are recorded only by `POST /api/selection` (the run bar), never by a GET |
+| `theme.py` | every color, font and size (light tokens; a dark set is declared and empty). `css()` gives the page's CSS custom properties; `plotly_template()` gives the one Plotly template. `palette_report()` recomputes the run palette's color-blind check |
 | `xrange.py` | the x range control: `?xr=N` on `/api/figure/...` (x = step or cycle) keeps the last N cycles of the run that reaches furthest on x. `parse(v)`, `window(views, runs, n, x)` -> (lo, hi) or None (lead run not longer than N), `clip(fig, lo, hi)` (drops the points before lo of every scatter trace with `meta.run`, per-point arrays and error arrays included; sets every used x axis's range; `meta.x_window`), `apply(fig, views, runs, params)` (called by `panels.build`) |
 | `fmt.py` | number formats applied in Python: Elo as a signed integer, probabilities as %, ms with 0-1 decimals, MB as an integer, counts with thin-space thousands, steps as `130k`, durations. `hover()` builds a tooltip template from pre-formatted values |
 | `views/curves.py` | Curves tab: payload `curves/keys` (picker tree by group with 60-point sparklines, "unusual now" z-scores, split dims, x options incl. `sched:<path>`, the runs' schedules) and panels `curves/chart` (`?key=&x=step\|games\|cycle\|wall\|active\|sched:<path>&split=&value=&sm=`: fork prefix stitched with games / wall offsets; debiased EMA reset at segments, rollbacks and the fork, off below 100 points and on estimates, raw line faint) and `curves/schedules` (the schedule ribbon, per-cycle config from `config_history/`). `curves/key` in `panels.py` stays as the simple one-key panel |
@@ -138,7 +138,7 @@ Refreshing is separate from serving:
 | `GET /api/figure/<view>/<panel>?runs=&hl=&x=&key=&split=&value=&xr=` | a Plotly figure dict (`panels.py`), or one whose `meta.empty` says why there is nothing; `xr=N` (x = step / cycle) keeps the last N cycles (`xrange.py`) |
 | `GET /api/refresh?since=a:3,b:7` | runs the refresher's tick now and waits for it (at most 30 s), then: new cycles / checkpoints / episodes per run since those versions |
 | `POST /api/action/<view>/<name>` | a user action that writes `user/dash.json` (`views.action(view, name)`, `fn(app, body)`); e.g. `runs/seen {"runs": [..]}`, `runs/pin {"run", "pinned"}`. Every cache key holds the settings version, so the page sees the change. Writes go through `settings.Settings`; no GET writes `dash.json` |
-| `POST /api/selection {runs}` | the run bar's selection changed: records a first-selected run's colour slot (`run_colours`) -> `{slots}` |
+| `POST /api/selection {runs}` | the run bar's selection changed: records a first-selected run's color slot (`run_colours`) -> `{slots}` |
 | `GET /api/view/<view>/<name>?runs=` | a view payload (cards, tables, trees; see below) |
 | `GET /api/gallery/board?run=&set=&name=&step=[&viewer=][&b_run=&b_step=]` | a Gallery board (SVG) with the policy overlay, or an A - B difference |
 | `POST /api/notes {run, text, [step], [cycle], [view_url], [supersedes \| tombstone]}` | append a note to `user/notes.jsonl` (`views/notes.py`) |
@@ -153,7 +153,7 @@ handler runs:
 | --- | --- |
 | route and the sorted query | the request itself (`runs`, `hl`, `x`, `key`, ...) |
 | per run read: version, error, `collecting` | the data (an errored run keeps its last good version, so its error is in too) |
-| `Settings.version` | colours, pins, last-seen, pools, eval roots (a counter: no dict dump) |
+| `Settings.version` | colors, pins, last-seen, pools, eval roots (a counter: no dict dump) |
 | notes version | notes appear on figures and payloads |
 | run-list version, process boot id, `bgrl.__version__` | a new run in scope; versions restart per process |
 | a 60-s bucket of the clock: `/api/runs`, `runs/*`, `run/*` only | last activity and data age; no other answer moves with the clock |
@@ -187,11 +187,11 @@ Python).
 | --- | --- |
 | `index.html` | header (game display name, nav, data age · next cycle, Refresh, "Auto-refresh 60 s", Copy link, Save view), banner, `<main>`, toast; an import map `"bgrl-dash/" -> "/static/"`. Modules import each other only by these bare names (a test checks), so `bgrl-dash export` can map them to inlined `data:` URLs that load under `file://` |
 | `app.js` | nav built from the server's view registry (`/api/status` `.views` = `bgrl/dash/views/__init__.py` `VIEWS`: id, label, built, group, arity; only built views are shown, `?all=1` shows the rest greyed; a built view loads `views/<id>.js`; grouped as `.nav_groups` (`.nav-group` spans with a label, `.nav-sep` between)), hash router, refresh and 60 s auto-poll (only while the tab is visible; on by default when `/api/runs` says `autorefresh`, the user's change kept in the hash as `ar=1` / `ar=0`), delta toast from `/api/refresh`, stale banner when the server is unreachable (the last data stays); `#view=<name>` swaps in a saved view's hash; the Save view popover |
-| `lib.js` | helpers for views: `readState` / `writeState` (hash state `#v=health&r=a,b&x=step`), `api()` (ETag revalidation via `cache: 'no-cache'`), `h()` (DOM), `emptyState({why, next, command})`, `draw(el, fig)` (`Plotly.react`; a figure with `meta.empty` becomes an empty state), `chart(url)` (lazy via IntersectionObserver; until its first figure it holds `skeleton()`: axes + gridlines in `--axis` / `--grid` and a centred spinner shown after 300 ms by CSS), `loadingView(el, title)` (a view's title + one skeleton panel on its first mount), `reloadCharts()`, `toast()`; components `info(text)` ((?) popover: hover, keyboard focus or click; `aria-describedby` names its text; `position: fixed`, placed inside the window; `"@<id>"` texts come from `/api/help`), `tip(id)` / `thx(label, help)`, `titleRow(title, help)`, `chip(label, {on})` / `chipGroup(label, chips)` (selected = filled, `aria-pressed`), `sentence()`; `hideEmptyColumns(root)` (a `table.data` column whose body cells are all empty or "–" gets class `col-empty`, hidden; a MutationObserver applies it to every table a view renders, again when a render fills it; opt out with class `keep-cols`). Snapshot mode: `SNAPSHOT` (parsed from `<script id="bgrl-snapshot">` in an export, else null); `api()` then answers from `SNAPSHOT.answers[snapKey(url)]`, gives an empty-state figure or a "not in this snapshot" error for anything else and refuses POSTs; `serverOnly(el)` disables a control with a tooltip |
+| `lib.js` | helpers for views: `readState` / `writeState` (hash state `#v=health&r=a,b&x=step`), `api()` (ETag revalidation via `cache: 'no-cache'`), `h()` (DOM), `emptyState({why, next, command})`, `draw(el, fig)` (`Plotly.react`; a figure with `meta.empty` becomes an empty state), `chart(url)` (lazy via IntersectionObserver; until its first figure it holds `skeleton()`: axes + gridlines in `--axis` / `--grid` and a centered spinner shown after 300 ms by CSS), `loadingView(el, title)` (a view's title + one skeleton panel on its first mount), `reloadCharts()`, `toast()`; components `info(text)` ((?) popover: hover, keyboard focus or click; `aria-describedby` names its text; `position: fixed`, placed inside the window; `"@<id>"` texts come from `/api/help`), `tip(id)` / `thx(label, help)`, `titleRow(title, help)`, `chip(label, {on})` / `chipGroup(label, chips)` (selected = filled, `aria-pressed`), `sentence()`; `hideEmptyColumns(root)` (a `table.data` column whose body cells are all empty or "–" gets class `col-empty`, hidden; a MutationObserver applies it to every table a view renders, again when a render fills it; opt out with class `keep-cols`). Snapshot mode: `SNAPSHOT` (parsed from `<script id="bgrl-snapshot">` in an export, else null); `api()` then answers from `SNAPSHOT.answers[snapKey(url)]`, gives an empty-state figure or a "not in this snapshot" error for anything else and refuses POSTs; `serverOnly(el)` disables a control with a tooltip |
 | `views/<id>.js` | one ES module per view; default export `{mount(el, state, shell), update?, refresh?}`. A view appears in the nav when its registry entry has `built=True` |
 | `views/notes.js` | not a view: the Run page's Notes and Replays cards and the saved-view calls used by `app.js` |
-| `runbar.js` | the shared run bar (one selection model for every view): `normalizeSelection(state, shell)` (known runs of `r=`, at most 4, default the 2 most recently active, written back to the hash; an old `pr=` becomes `cr=`), `focusRun(state, ids)` (`cr=` when selected, else the first), `arityOf(view)` and `renderBar(el, state, view)` (view = the registry entry; payload `runs/bar?sel=`: chips with colour swatch, name, alarm light, x; grey chips or a "+ Add run" menu (search over `search`, grouping by `rg=`) for the rest). Arity (1, 1): radio chips (`role=radio`, `aria-checked`), the focus run ◉, other selected runs `.context` (greyed); choosing an unselected run adds it (or replaces the focus when 4 are selected) and focuses it. Arity (2, 4): a hint while fewer than 2 are selected. `app.js` renders it on every view whose registry entry has an arity; the views have no run pickers of their own (`#runbar` carries `data-view` / `data-arity`) |
-| `style.css` | layout on tokens only: every colour, font size, spacing step, radius and shadow is `var(--token)` from `/theme.css` (tests grep for hex / `rgb()` outside `vendor/` and for px font sizes) |
+| `runbar.js` | the shared run bar (one selection model for every view): `normalizeSelection(state, shell)` (known runs of `r=`, at most 4, default the 2 most recently active, written back to the hash; an old `pr=` becomes `cr=`), `focusRun(state, ids)` (`cr=` when selected, else the first), `arityOf(view)` and `renderBar(el, state, view)` (view = the registry entry; payload `runs/bar?sel=`: chips with color swatch, name, alarm light, x; grey chips or a "+ Add run" menu (search over `search`, grouping by `rg=`) for the rest). Arity (1, 1): radio chips (`role=radio`, `aria-checked`), the focus run ◉, other selected runs `.context` (greyed); choosing an unselected run adds it (or replaces the focus when 4 are selected) and focuses it. Arity (2, 4): a hint while fewer than 2 are selected. `app.js` renders it on every view whose registry entry has an arity; the views have no run pickers of their own (`#runbar` carries `data-view` / `data-arity`) |
+| `style.css` | layout on tokens only: every color, font size, spacing step, radius and shadow is `var(--token)` from `/theme.css` (tests grep for hex / `rgb()` outside `vendor/` and for px font sizes) |
 | (no copy) `/static/vendor/plotly.min.js` | served from the pinned `plotly` Python package (`dash` extra, `plotly==7.2.0` -> plotly.js 4.1.1) by `vendor.py`; a test checks the plotly.js major. Upgrade: bump the pin, `pip install -U plotly`, run `pytest tests/unit/dash` and `tools/dash_smoke.py` |
 
 ### View update contract
@@ -253,7 +253,7 @@ once. `Collector.bytes_written` / `RunState.bytes_written` count what this
 process wrote; one new cycle typically writes tens of kB, and the rest
 of the cycle nothing. Each data change bumps the run's
 `version`, which the API's cache keys use. Calls for one run are
-serialised, and different runs are collected in parallel by the server's
+serialized, and different runs are collected in parallel by the server's
 refresher. With logs of a few MB, a cold collect takes under 1 s per run
 and a no-change call under 30 ms.
 
@@ -374,13 +374,13 @@ info icon whose text comes from `helptext.py`:
   are one column below 1000 px, and lib.js asks every figure and view
   payload with `narrow=1` there (`figures.multiples.NARROW`: an
   auto-column grid becomes one column; `panels.narrowed` sets it for
-  panels and payloads). `main` is centred at 1680 px.
+  panels and payloads). `main` is centered at 1680 px.
 - **Text alternatives**: a figure with `meta.alt_table`
   (`figures.base.alt_table`: the caterpillar, the anchor dot plot) gets a
   folded "Data table" after the chart (`aria-details`); the Cycling
   instability bar carries its reading in an `.sr-only` span.
 - **Charts**: `lib.js PLOT_CONFIG` shows the modebar on hover with reset +
-  PNG only; `describeChart` makes each chart a `role=figure` labelled by
+  PNG only; `describeChart` makes each chart a `role=figure` labeled by
   its card title and described by the card's subtitle lines. A figure's
   `meta.notes` (the range guard's "y scales differ per panel", a constant
   series' range) is one `.chart-note` line above the chart.
@@ -392,12 +392,12 @@ info icon whose text comes from `helptext.py`:
 
 ## Theme and figure rules
 
-- **Colours come only from `theme.py`.** Run colours are four highlight
+- **Colors come only from `theme.py`.** Run colors are four highlight
   slots: blue, brown, teal and grape. Every pair stays at least 17
-  (OKLab ΔE ×100) apart for normal vision and 11 under simulated colour
+  (OKLab ΔE ×100) apart for normal vision and 11 under simulated color
   blindness. Each sits at least 15.9 from every status hue and has at
-  least 4.1:1 contrast on white. Status colours (good, warning, serious,
-  critical) are never run colours, and status always comes with a word
+  least 4.1:1 contrast on white. Status colors (good, warning, serious,
+  critical) are never run colors, and status always comes with a word
   or shape as well. The diverging scale is blue to orange with a grey
   midpoint; the sequential scale is one blue hue.
 - **One scale per axis.** A figure records the scale id of each y axis.
@@ -407,15 +407,15 @@ info icon whose text comes from `helptext.py`:
   and IQR bands are tagged `no_smooth`. The page's optional EMA applies
   only to the other series.
 - **Runs.** At most 4 runs are highlighted. The rest are 1 px light grey.
-  Colours come from the SELECTION (`colours.assign`): a run gets
+  Colors come from the SELECTION (`colours.assign`): a run gets
   one when first selected, from the slots free in that selection, and
   keeps it as a preference (`dash.json` `run_colours`); two selected runs
   never share one. Requests pass the selection as `?hl=` (default: the
   requested runs), so Cycling's single focus run keeps its selection
-  colour; `runs/bar` and the Runs payloads take it as `?sel=` and record
+  color; `runs/bar` and the Runs payloads take it as `?sel=` and record
   first-selection preferences (`DashCore.select_colours`). Listing runs
   assigns nothing. A fork's inherited prefix is drawn in the parent's
-  colour at 40% opacity. Direct end labels (the run id only, in text ink)
+  color at 40% opacity. Direct end labels (the run id only, in text ink)
   appear when 2 to 6 runs are drawn; a 1-run figure has none. Runs NEVER
   get a legend entry, the Game tab included: the view's run bar
   and the end labels name them.
@@ -459,7 +459,7 @@ info icon whose text comes from `helptext.py`:
   plus the next column's y ticks; when that leaves a panel narrower than
   `MIN_PANEL_PX` (220 px of a `MIN_GRID_PX` = 900 px plot), `combine`
   uses fewer columns. A run ending more than 2% of
-  the x span before x max (a fork parent, a stopped run) is labelled only
+  the x span before x max (a fork parent, a stopped run) is labeled only
   when its slot is free; otherwise it goes to `meta.unlabelled` and the
   run bar is its key.
 - **Facets, not order dashes.** Split dimensions (metric, N,
@@ -467,7 +467,7 @@ info icon whose text comes from `helptext.py`:
   values must share a panel, `layout.dash_map` keys the dash by the VALUE
   in natural order (`solid`, `dash`, `dot`), so a value has the same dash
   in every run; `key_dashes` names them in `meta.encoding`. Past 3 values
-  (`needs_facets`) the caller facets instead. Colour is always the run.
+  (`needs_facets`) the caller facets instead. Color is always the run.
 - **Panel titles.** The varying part comes first
   ("3p · bot:clock"); what every panel shares goes in the card header.
   `layout.wrap_title` wraps a title that does not fit its column to 2
@@ -513,7 +513,7 @@ info icon whose text comes from `helptext.py`:
   lane, list on hover); x = games / wall / active place via a `place`
   callback (Curves' `lane_place`). `lane.add_lane` squeezes the panels'
   y domains, adds one lane axis pair per grid column (x `matches` the
-  panels'), glyphs in the run colour, the `alarms` episode spans as thin
+  panels'), glyphs in the run color, the `alarms` episode spans as thin
   bars, and guides (`GRID_GUIDE_KINDS` config_change / fork /
   rollback of highlighted runs) as dotted shapes on every panel plus an
   invisible hover point per panel naming the event and changed keys.
